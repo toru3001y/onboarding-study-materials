@@ -1,0 +1,794 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------< com.example.permit.verify:mvc-advice >----------------
+[INFO] Building mvc-advice 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ mvc-advice ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-18\mvc-advice\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ mvc-advice ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ mvc-advice ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-18\mvc-advice\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ mvc-advice ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ mvc-advice ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.verify.AdviceOrderTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 17:47:53 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@31fa1761, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@957e06, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@32502377, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@2c1b194a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@4dbb42b7, org.springframework.test.context.event.EventPublishingTestExecutionListener@66f57048] [火 11月 24 17:47:53 JST 2026]
+INFO: HV000001: Hibernate Validator 6.2.3.Final [火 11月 24 17:47:53 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/unavailable
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unavailable
+[trace] handler:EagerCatchAllAdvice.handleAny ReviewerUnavailableException
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=500
+[GET /demo/unavailable (EagerCatchAllAdvice @Order(0))] status=500, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=com.example.permit.schedule.ReviewerUnavailableException, body={"handledBy":"EagerCatchAllAdvice"}
+[GET /demo/unavailable (EagerCatchAllAdvice @Order(0))] exception message: reviewer is unavailable: sato
+[calls] GET /demo/unavailable (EagerCatchAllAdvice @Order(0)) => filter:before GET /demo/unavailable | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:unavailable | handler:EagerCatchAllAdvice.handleAny ReviewerUnavailableException | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=500
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.771 s -- in com.example.permit.verify.AdviceOrderTest
+[INFO] Running com.example.permit.verify.CallOrderTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 17:47:54 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@cf518cf, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7915bca3, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@68d651f2, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@3ad4a7d6, org.springframework.test.context.support.DirtiesContextTestExecutionListener@1e43e323, org.springframework.test.context.event.EventPublishingTestExecutionListener@4a67b4ec] [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/ok
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=403
+[GET /demo/ok X-Stop: true] status=403, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=
+[calls] GET /demo/ok X-Stop: true => filter:before GET /demo/ok | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | A.afterCompletion ex=null | filter:after status=403
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/trace
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:trace
+[stack:controller] com.example.permit.schedule.web.DemoController.trace(DemoController.java:53)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:controller] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:controller] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:controller] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:controller] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+[stack:controller] org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+[stack:controller] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+[stack:controller] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:controller] javax.servlet.http.HttpServlet.service(HttpServlet.java:645)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:controller] org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+[stack:controller] javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+[stack:controller] org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+[stack:controller] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:controller] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:controller] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:controller] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:controller] org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+[stack:controller] com.example.permit.verify.CallOrderTest.MockMvcでのスタックトレース(CallOrderTest.java:58)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:controller] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:controller] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:controller] org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+[stack:controller] org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+[stack:controller] org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+[stack:controller] org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+[stack:controller] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+[stack:controller] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+[stack:controller] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+[stack:controller] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+[stack:controller] org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+[stack:controller] org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+[stack:controller] org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+[stack:controller] org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+[stack:controller] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+[stack:controller] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+[stack:controller] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+[stack:controller] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+[stack:controller] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:controller] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:controller] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:controller] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:controller] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:controller] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:controller] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:controller] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:controller] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:controller] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:controller] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+[stack:controller] org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+[stack:controller] org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+[stack:controller] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+[stack:controller] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+[stack:controller] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+[stack:controller] org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+[stack:controller] org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+[stack:controller] org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+[stack:controller] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+[stack:controller] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+[stack:controller] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+[stack:controller] org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+[stack:controller] org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+[stack:controller] org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+[stack:controller] org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[calls] GET /demo/trace => filter:before GET /demo/trace | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:trace | B.postHandle committed=true | A.postHandle committed=true | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=200
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /plain/unexpected
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-unexpected
+[trace] A.afterCompletion ex=java.lang.IllegalArgumentException
+[trace] filter:after exception=org.springframework.web.util.NestedServletException
+[calls] GET /plain/unexpected => filter:before GET /plain/unexpected | A.preHandle handler=HandlerMethod | controller:plain-unexpected | A.afterCompletion ex=java.lang.IllegalArgumentException | filter:after exception=org.springframework.web.util.NestedServletException
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/unavailable
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unavailable
+[trace] handler:ScheduleAdvice.handleUnavailable
+[stack:handler] com.example.permit.schedule.web.ScheduleAdvice.handleUnavailable(ScheduleAdvice.java:23)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:428)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:75)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:142)
+[stack:handler] org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1327)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.processHandlerException(TestDispatcherServlet.java:144)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1138)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1084)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:645)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+[stack:handler] org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+[stack:handler] com.example.permit.verify.CallOrderTest.例外をアドバイスが処理したとき(CallOrderTest.java:34)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+[stack:handler] org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+[stack:handler] org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=409
+[calls] GET /demo/unavailable => filter:before GET /demo/unavailable | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:unavailable | handler:ScheduleAdvice.handleUnavailable | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=409
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/ok
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:ok
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[GET /demo/ok] status=200, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=null, body={"result":"ok"}
+[calls] GET /demo/ok => filter:before GET /demo/ok | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:ok | B.postHandle committed=true | A.postHandle committed=true | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=200
+[GET /demo/ok] X-Post-Handle=set-in-postHandle
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /plain/locked
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-locked
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=423
+[calls] GET /plain/locked => filter:before GET /plain/locked | A.preHandle handler=HandlerMethod | controller:plain-locked | A.afterCompletion ex=null | filter:after status=423
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.111 s -- in com.example.permit.verify.CallOrderTest
+[INFO] Running com.example.permit.verify.CorsAndEncodingTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 17:47:54 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@75ae4a1f, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@70228253, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@63c12e52, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@21bd20ee, org.springframework.test.context.support.DirtiesContextTestExecutionListener@26c47874, org.springframework.test.context.event.EventPublishingTestExecutionListener@421056e5] [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before OPTIONS /review-schedules/1
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=false
+[trace] A.postHandle committed=false
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[OPTIONS /review-schedules/1 Origin: http://localhost:8081] status=200, errorMessage=null, contentType=null, location=null, allow=GET, HEAD, POST, PUT, DELETE, TRACE, OPTIONS, PATCH, forwardedUrl=null, resolvedException=null, body=
+[OPTIONS /review-schedules/1 Origin: http://localhost:8081] Access-Control-Allow-Origin=http://localhost:8081, Access-Control-Allow-Methods=GET,POST, Vary=[Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+[calls] OPTIONS /review-schedules/1 Origin: http://localhost:8081 => filter:before OPTIONS /review-schedules/1 | A.preHandle handler=PreFlightHandler | B.preHandle handler=PreFlightHandler | B.postHandle committed=false | A.postHandle committed=false | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=200
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/ok
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:ok
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[GET /demo/ok Origin: http://localhost:8081] status=200, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=null, body={"result":"ok"}
+[GET /demo/ok Origin: http://localhost:8081] Access-Control-Allow-Origin=null, Access-Control-Allow-Methods=null, Vary=[Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+[calls] GET /demo/ok Origin: http://localhost:8081 => filter:before GET /demo/ok | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:ok | B.postHandle committed=true | A.postHandle committed=true | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=200
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before OPTIONS /review-schedules/1
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=403
+[OPTIONS /review-schedules/1 Origin: http://evil.example] status=403, errorMessage=null, contentType=null, location=null, allow=GET, HEAD, POST, PUT, DELETE, TRACE, OPTIONS, PATCH, forwardedUrl=null, resolvedException=null, body=Invalid CORS request
+[OPTIONS /review-schedules/1 Origin: http://evil.example] Access-Control-Allow-Origin=null, Access-Control-Allow-Methods=null, Vary=[Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+[calls] OPTIONS /review-schedules/1 Origin: http://evil.example => filter:before OPTIONS /review-schedules/1 | A.preHandle handler=PreFlightHandler | B.preHandle handler=PreFlightHandler | B.postHandle committed=true | A.postHandle committed=true | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=403
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /review-schedules/1
+[trace] filter:after status=403
+[GET /review-schedules/1 Origin: http://evil.example] status=403, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=Invalid CORS request
+[GET /review-schedules/1 Origin: http://evil.example] Access-Control-Allow-Origin=null, Access-Control-Allow-Methods=null, Vary=[Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+[calls] GET /review-schedules/1 Origin: http://evil.example => filter:before GET /review-schedules/1 | filter:after status=403
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before OPTIONS /review-schedules/1
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=403
+[OPTIONS /review-schedules/1 Origin: http://localhost:8081 Method: DELETE] status=403, errorMessage=null, contentType=null, location=null, allow=GET, HEAD, POST, PUT, DELETE, TRACE, OPTIONS, PATCH, forwardedUrl=null, resolvedException=null, body=Invalid CORS request
+[OPTIONS /review-schedules/1 Origin: http://localhost:8081 Method: DELETE] Access-Control-Allow-Origin=null, Access-Control-Allow-Methods=null, Vary=[Origin, Access-Control-Request-Method, Access-Control-Request-Headers]
+[calls] OPTIONS /review-schedules/1 Origin: http://localhost:8081 Method: DELETE => filter:before OPTIONS /review-schedules/1 | A.preHandle handler=PreFlightHandler | B.preHandle handler=PreFlightHandler | B.postHandle committed=true | A.postHandle committed=true | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=403
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /legacy/count-ja-utf8
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[GET /legacy/count-ja-utf8 (CharacterEncodingFilter)] status=200, errorMessage=null, contentType=text/plain;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=件数=3
+[GET /legacy/count-ja-utf8 (CharacterEncodingFilter)] bytes=e4 bb b6 e6 95 b0 3d 33, characterEncoding=UTF-8
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /legacy/count-ja
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=200
+[GET /legacy/count-ja (CharacterEncodingFilter)] status=200, errorMessage=null, contentType=text/plain;charset=ISO-8859-1, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=??=3
+[GET /legacy/count-ja (CharacterEncodingFilter)] bytes=3f 3f 3d 33, characterEncoding=ISO-8859-1
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.example.permit.verify.CorsAndEncodingTest
+[INFO] Running com.example.permit.verify.ExceptionHandlingTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 17:47:54 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@1a2bcd56, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@68d7a2df, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@59dc36d4, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@12fcc71f, org.springframework.test.context.support.DirtiesContextTestExecutionListener@5679e96b, org.springframework.test.context.event.EventPublishingTestExecutionListener@3ed7821] [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /local/unavailable
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:local-unavailable
+[trace] handler:LocalHandlerController.handleAny ReviewerUnavailableException
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=500
+[GET /local/unavailable] status=500, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=com.example.permit.schedule.ReviewerUnavailableException, body={"handledBy":"LocalHandlerController"}
+[GET /local/unavailable] exception message: reviewer is unavailable: suzuki
+[calls] GET /local/unavailable => filter:before GET /local/unavailable | A.preHandle handler=HandlerMethod | controller:local-unavailable | handler:LocalHandlerController.handleAny ReviewerUnavailableException | A.afterCompletion ex=null | filter:after status=500
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/ok
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleUnexpected IllegalStateException
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=500
+[GET /demo/ok X-Fail: pre] status=500, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=java.lang.IllegalStateException, body={"code":"UNEXPECTED"}
+[GET /demo/ok X-Fail: pre] exception message: thrown in B.preHandle
+[calls] GET /demo/ok X-Fail: pre => filter:before GET /demo/ok | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | handler:GlobalAdvice.handleUnexpected IllegalStateException | A.afterCompletion ex=null | filter:after status=500
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/filter-error
+[trace] failingFilter:throw
+[trace] filter:after exception=java.lang.IllegalStateException
+[GET /demo/filter-error] thrown=java.lang.IllegalStateException: thrown in FailingFilter
+[calls] GET /demo/filter-error => filter:before GET /demo/filter-error | failingFilter:throw | filter:after exception=java.lang.IllegalStateException
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/wrapped
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:wrapped
+[trace] handler:ScheduleAdvice.handleUnavailable
+[stack:handler] com.example.permit.schedule.web.ScheduleAdvice.handleUnavailable(ScheduleAdvice.java:23)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:428)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:75)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:142)
+[stack:handler] org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1327)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.processHandlerException(TestDispatcherServlet.java:144)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1138)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1084)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:645)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+[stack:handler] org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+[stack:handler] com.example.permit.verify.ExceptionHandlingTest.別の例外に包まれた業務例外(ExceptionHandlingTest.java:47)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+[stack:handler] org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+[stack:handler] org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=409
+[GET /demo/wrapped] status=409, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=java.lang.IllegalStateException, body={"reviewer":"sato","code":"REVIEWER_UNAVAILABLE"}
+[GET /demo/wrapped] exception message: wrapped
+[calls] GET /demo/wrapped => filter:before GET /demo/wrapped | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:wrapped | handler:ScheduleAdvice.handleUnavailable | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=409
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before POST /review-schedules
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleExceptionInternal HttpMessageNotReadableException status=400
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=400
+[POST broken json] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.http.converter.HttpMessageNotReadableException, body=
+[POST broken json] exception message: JSON parse error: Unexpected end-of-input within/between Object entries; nested exception is com.fasterxml.jackson.core.io.JsonEOFException: Unexpected end-of-input within/between Object entries
+ at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 14]
+[calls] POST broken json => filter:before POST /review-schedules | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | handler:GlobalAdvice.handleExceptionInternal HttpMessageNotReadableException status=400 | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=400
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /plain/unexpected
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-unexpected
+[trace] A.afterCompletion ex=java.lang.IllegalArgumentException
+[trace] filter:after exception=org.springframework.web.util.NestedServletException
+[GET /plain/unexpected] thrown=org.springframework.web.util.NestedServletException cause=java.lang.IllegalArgumentException
+[calls] GET /plain/unexpected => filter:before GET /plain/unexpected | A.preHandle handler=HandlerMethod | controller:plain-unexpected | A.afterCompletion ex=java.lang.IllegalArgumentException | filter:after exception=org.springframework.web.util.NestedServletException
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /no-such
+警告: No mapping for GET /no-such [火 11月 24 17:47:54 JST 2026]
+[trace] filter:after status=404
+[GET /no-such] status=404, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=
+[calls] GET /no-such => filter:before GET /no-such | filter:after status=404
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/unavailable
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unavailable
+[trace] handler:ScheduleAdvice.handleUnavailable
+[stack:handler] com.example.permit.schedule.web.ScheduleAdvice.handleUnavailable(ScheduleAdvice.java:23)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:428)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:75)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:142)
+[stack:handler] org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1327)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.processHandlerException(TestDispatcherServlet.java:144)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1138)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1084)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:645)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:handler] org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:750)
+[stack:handler] org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+[stack:handler] org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:199)
+[stack:handler] com.example.permit.verify.ExceptionHandlingTest.業務例外はScheduleAdviceが409にする(ExceptionHandlingTest.java:39)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+[stack:handler] org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+[stack:handler] org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+[stack:handler] org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+[stack:handler] org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+[stack:handler] org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+[stack:handler] org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+[stack:handler] org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+[stack:handler] org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+[stack:handler] org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+[stack:handler] org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+[stack:handler] org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+[stack:handler] org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+[stack:handler] org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+[stack:handler] org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+[stack:handler] org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+[stack:handler] org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=409
+[GET /demo/unavailable] status=409, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=com.example.permit.schedule.ReviewerUnavailableException, body={"reviewer":"sato","code":"REVIEWER_UNAVAILABLE"}
+[GET /demo/unavailable] exception message: reviewer is unavailable: sato
+[calls] GET /demo/unavailable => filter:before GET /demo/unavailable | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:unavailable | handler:ScheduleAdvice.handleUnavailable | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=409
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /review-schedules/abc
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleExceptionInternal MethodArgumentTypeMismatchException status=400
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=400
+[GET /review-schedules/abc] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /review-schedules/abc] exception message: Failed to convert value of type 'java.lang.String' to required type 'long'; nested exception is java.lang.NumberFormatException: For input string: "abc"
+[calls] GET /review-schedules/abc => filter:before GET /review-schedules/abc | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | handler:GlobalAdvice.handleExceptionInternal MethodArgumentTypeMismatchException status=400 | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=400
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /plain/locked
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-locked
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=423
+[GET /plain/locked] status=423, errorMessage=schedule is locked, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=com.example.permit.plain.web.PlainController$ScheduleLockedException, body=
+[GET /plain/locked] exception message: locked
+[calls] GET /plain/locked => filter:before GET /plain/locked | A.preHandle handler=HandlerMethod | controller:plain-locked | A.afterCompletion ex=null | filter:after status=423
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before GET /demo/unexpected
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unexpected
+[trace] handler:GlobalAdvice.handleUnexpected IllegalArgumentException
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=500
+[GET /demo/unexpected] status=500, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=java.lang.IllegalArgumentException, body={"code":"UNEXPECTED"}
+[GET /demo/unexpected] exception message: unexpected
+[calls] GET /demo/unexpected => filter:before GET /demo/unexpected | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | controller:unexpected | handler:GlobalAdvice.handleUnexpected IllegalArgumentException | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=500
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 17:47:54 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 17:47:54 JST 2026]
+[trace] filter:before POST /review-schedules
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleMethodArgumentNotValid
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+[trace] filter:after status=400
+[POST invalid] status=400, errorMessage=null, contentType=application/json;charset=UTF-8, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.bind.MethodArgumentNotValidException, body={"code":"INVALID_INPUT","errors":[{"field":"receiptNo","code":"Pattern"},{"field":"reviewDate","code":"NotNull"},{"field":"reviewer","code":"NotBlank"}]}
+[POST invalid] exception message: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.permit.schedule.ReviewSchedule> com.example.permit.schedule.web.ReviewScheduleController.register(com.example.permit.schedule.ReviewScheduleForm) with 3 errors: [Field error in object 'reviewScheduleForm' on field 'reviewer': rejected value []; codes [NotBlank.reviewScheduleForm.reviewer,NotBlank.reviewer,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewer,reviewer]; arguments []; default message [reviewer]]; default message [must not be blank]] [Field error in object 'reviewScheduleForm' on field 'reviewDate': rejected value [null]; codes [NotNull.reviewScheduleForm.reviewDate,NotNull.reviewDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewDate,reviewDate]; arguments []; default message [reviewDate]]; default message [must not be null]] [Field error in object 'reviewScheduleForm' on field 'receiptNo': rejected value [X-1]; codes [Pattern.reviewScheduleForm.receiptNo,Pattern.receiptNo,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.receiptNo,receiptNo]; arguments []; default message [receiptNo],[Ljavax.validation.constraints.Pattern$Flag;@767f6ee7,R-\d{4}]; default message [must match "R-\d{4}"]] 
+[calls] POST invalid => filter:before POST /review-schedules | A.preHandle handler=HandlerMethod | B.preHandle handler=HandlerMethod | handler:GlobalAdvice.handleMethodArgumentNotValid | B.afterCompletion ex=null | A.afterCompletion ex=null | filter:after status=400
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in com.example.permit.verify.ExceptionHandlingTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.810 s
+[INFO] Finished at: 2026-11-24T17:47:54+09:00
+[INFO] ------------------------------------------------------------------------

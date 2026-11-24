@@ -29,6 +29,8 @@
 | 11/16（月）午後 | `@Transactional` | [座学資料](materials/11-16_午後_座学資料_Transactional.md) | ― | ― |
 | 11/17（火）午前 | Spring MVC | [座学資料](materials/11-17_午前_座学資料_SpringMVC.md) | ― | ― |
 | 11/17（火）午後 | JSON と入力チェック | [座学資料](materials/11-17_午後_座学資料_JSONと入力チェック.md) | ― | ― |
+| 11/18（水）午前 | 例外処理と Interceptor・Filter | [座学資料](materials/11-18_午前_座学資料_例外処理とInterceptor・Filter.md) | ― | ― |
+| 11/18（水）午後 | リクエストの流れ | [座学資料](materials/11-18_午後_座学資料_リクエストの流れ.md) | ― | ― |
 
 11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
 
@@ -42,6 +44,7 @@
 | 11/16 | [verify/11-16/transactional](verify/11-16/transactional/) | `@EnableTransactionManagement`、ロールバックの規則、効かない典型例（Docker の PostgreSQL 14.2） |
 | 11/17 | [verify/11-17/mvc-api](verify/11-17/mvc-api/) | 引数の受け取りと型変換の失敗、`ResponseEntity`、Jackson の登録条件と `LocalDate`、`@Valid`（MockMvc と Docker の Tomcat 9） |
 | 11/17 | [verify/11-17/validator-jakarta-mistake](verify/11-17/validator-jakarta-mistake/) | Hibernate Validator 7.0.7 を誤って入れたときの振る舞い（比較用。手本にしない） |
+| 11/18 | [verify/11-18/mvc-advice](verify/11-18/mvc-advice/) | 例外の種類ごとに拾うハンドラー、Filter・Interceptor の呼び出し順、CORS、`CharacterEncodingFilter`、スタックトレース（MockMvc と Docker の Tomcat 9） |
 
 演習は、Eclipseのワークスペースにある別リポジトリのプロジェクトで行います。
 

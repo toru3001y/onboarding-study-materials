@@ -1,0 +1,191 @@
+### 正常
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:36:46.690 FINE [http-nio-8080-exec-2] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:ok
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:46.692 FINE [http-nio-8080-exec-2] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+
+### 業務例外
+[trace] filter:before GET /advice/demo/unavailable
+24-Nov-2026 08:36:47.971 FINE [http-nio-8080-exec-4] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/unavailable", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unavailable
+[trace] handler:ScheduleAdvice.handleUnavailable
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:47.975 FINE [http-nio-8080-exec-4] org.springframework.web.servlet.FrameworkServlet.logResult Completed 409 CONFLICT
+[trace] filter:after status=409
+
+### 包まれた業務例外
+[trace] filter:before GET /advice/demo/wrapped
+24-Nov-2026 08:36:49.247 FINE [http-nio-8080-exec-6] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/wrapped", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:wrapped
+[trace] handler:ScheduleAdvice.handleUnavailable
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:49.249 FINE [http-nio-8080-exec-6] org.springframework.web.servlet.FrameworkServlet.logResult Completed 409 CONFLICT
+[trace] filter:after status=409
+
+### 想定外の例外
+[trace] filter:before GET /advice/demo/unexpected
+24-Nov-2026 08:36:50.536 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/unexpected", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unexpected
+[trace] handler:GlobalAdvice.handleUnexpected IllegalArgumentException
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:50.538 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+
+### Controller の中の @ExceptionHandler
+[trace] filter:before GET /advice/local/unavailable
+24-Nov-2026 08:36:51.829 FINE [http-nio-8080-exec-9] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/local/unavailable", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:local-unavailable
+[trace] handler:LocalHandlerController.handleAny ReviewerUnavailableException
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:51.831 FINE [http-nio-8080-exec-9] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+
+### 入力エラー
+[trace] filter:before POST /advice/review-schedules
+24-Nov-2026 08:36:53.110 FINE [http-nio-8080-exec-10] org.springframework.core.log.LogFormatUtils.traceDebug POST "/advice/review-schedules", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleMethodArgumentNotValid
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:53.181 FINE [http-nio-8080-exec-10] org.springframework.web.servlet.FrameworkServlet.logResult Completed 400 BAD_REQUEST
+[trace] filter:after status=400
+
+### 型変換の失敗（ResponseEntityExceptionHandler）
+[trace] filter:before GET /advice/review-schedules/abc
+24-Nov-2026 08:36:54.501 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/review-schedules/abc", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleExceptionInternal MethodArgumentTypeMismatchException status=400
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:54.506 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 400 BAD_REQUEST
+[trace] filter:after status=400
+
+### マッピングなし
+[trace] filter:before GET /advice/no-such
+24-Nov-2026 08:36:55.794 FINE [http-nio-8080-exec-2] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/no-such", parameters={}
+24-Nov-2026 08:36:55.795 WARNING [http-nio-8080-exec-2] org.springframework.web.servlet.DispatcherServlet.noHandlerFound No mapping for GET /advice/no-such
+24-Nov-2026 08:36:55.796 FINE [http-nio-8080-exec-2] org.springframework.web.servlet.FrameworkServlet.logResult Completed 404 NOT_FOUND
+[trace] filter:after status=404
+
+### @ResponseStatus（basePackages の外）
+[trace] filter:before GET /advice/plain/locked
+24-Nov-2026 08:36:57.101 FINE [http-nio-8080-exec-4] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/plain/locked", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-locked
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:57.104 FINE [http-nio-8080-exec-4] org.springframework.web.servlet.FrameworkServlet.logResult Completed 423 LOCKED
+[trace] filter:after status=423
+
+### どのリゾルバーも拾わない例外（basePackages の外）
+[trace] filter:before GET /advice/plain/unexpected
+24-Nov-2026 08:36:58.403 FINE [http-nio-8080-exec-6] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/plain/unexpected", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-unexpected
+[trace] A.afterCompletion ex=java.lang.IllegalArgumentException
+24-Nov-2026 08:36:58.404 FINE [http-nio-8080-exec-6] org.springframework.web.servlet.FrameworkServlet.logResult Failed to complete request: java.lang.IllegalArgumentException: unexpected in plain
+[trace] filter:after exception=org.springframework.web.util.NestedServletException
+
+### preHandle で例外
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:36:59.696 FINE [http-nio-8080-exec-7] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleUnexpected IllegalStateException
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:59.698 FINE [http-nio-8080-exec-7] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+
+### preHandle が false
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:37:00.978 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:00.978 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+
+### Filter で例外
+[trace] filter:before GET /advice/demo/filter-error
+[trace] failingFilter:throw
+[trace] filter:after exception=java.lang.IllegalStateException
+
+### プリフライト（許可したオリジン）
+[trace] filter:before OPTIONS /advice/review-schedules/1
+24-Nov-2026 08:37:03.583 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug OPTIONS "/advice/review-schedules/1", parameters={}
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=false
+[trace] A.postHandle committed=false
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:03.588 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+
+### プリフライト（許可していないオリジン）
+[trace] filter:before OPTIONS /advice/review-schedules/1
+24-Nov-2026 08:37:04.891 FINE [http-nio-8080-exec-3] org.springframework.core.log.LogFormatUtils.traceDebug OPTIONS "/advice/review-schedules/1", parameters={}
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:04.892 FINE [http-nio-8080-exec-3] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+
+### 実際のリクエスト（許可していないオリジン）
+[trace] filter:before GET /advice/review-schedules/1
+24-Nov-2026 08:37:06.195 FINE [http-nio-8080-exec-5] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/review-schedules/1", parameters={}
+24-Nov-2026 08:37:06.196 FINE [http-nio-8080-exec-5] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+
+### CharacterEncodingFilter と日本語の文字列
+[trace] filter:before GET /advice/legacy/count-ja
+24-Nov-2026 08:37:07.488 FINE [http-nio-8080-exec-7] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:07.490 FINE [http-nio-8080-exec-7] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+
+### produces で charset を指定した日本語の文字列
+[trace] filter:before GET /advice/legacy/count-ja-utf8
+24-Nov-2026 08:37:08.787 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja-utf8", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:08.788 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+
+### スタックトレース（Controller）
+[trace] filter:before GET /advice/demo/trace
+24-Nov-2026 08:37:10.083 FINE [http-nio-8080-exec-9] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/trace", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:trace
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:10.085 FINE [http-nio-8080-exec-9] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+

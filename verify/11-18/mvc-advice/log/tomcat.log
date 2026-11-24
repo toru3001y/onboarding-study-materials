@@ -1,0 +1,497 @@
+NOTE: Picked up JDK_JAVA_OPTIONS:  --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+24-Nov-2026 08:36:42.163 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/9.0.124
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 9 2026 20:35:38 UTC
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 9.0.124.0
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            6.18.58.1-microsoft-standard-WSL2
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+24-Nov-2026 08:36:42.168 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /opt/java/openjdk
+24-Nov-2026 08:36:42.169 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+24-Nov-2026 08:36:42.169 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+24-Nov-2026 08:36:42.169 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+24-Nov-2026 08:36:42.169 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /usr/local/tomcat
+24-Nov-2026 08:36:42.181 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.invoke=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+24-Nov-2026 08:36:42.182 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=/usr/local/tomcat/conf/logging.properties
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dsun.io.useCanonCaches=false
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dignore.endorsed.dirs=
+24-Nov-2026 08:36:42.183 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/usr/local/tomcat
+24-Nov-2026 08:36:42.184 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/usr/local/tomcat
+24-Nov-2026 08:36:42.184 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/usr/local/tomcat/temp
+24-Nov-2026 08:36:42.211 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [1.3.10] using APR version [1.7.6].
+24-Nov-2026 08:36:42.211 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR capabilities: IPv6 [true], sendfile [true], accept filters [false], random [true], UDS [true].
+24-Nov-2026 08:36:42.211 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent APR/OpenSSL configuration: useAprConnector [false], useOpenSSL [true]
+24-Nov-2026 08:36:42.215 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.5.5 27 Jan 2026]
+24-Nov-2026 08:36:42.414 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+24-Nov-2026 08:36:42.433 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [461] milliseconds
+24-Nov-2026 08:36:42.471 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+24-Nov-2026 08:36:42.472 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/9.0.124]
+24-Nov-2026 08:36:42.477 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-reverse.xml]
+24-Nov-2026 08:36:42.488 WARNING [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-reverse.xml] with an external docBase means the directory [/usr/local/tomcat/webapps/ctx-reverse] in the appBase will be ignored
+24-Nov-2026 08:36:43.064 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Nov-2026 08:36:43.119 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext: initialization started
+[verify] ReceiptNumberService created: @69a373fd
+24-Nov-2026 08:36:43.327 WARNING [main] org.springframework.context.support.AbstractApplicationContext.refresh Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'reverseLookupService' defined in file [/usr/local/tomcat/webapps/ctx-reverse/WEB-INF/classes/com/example/permit/service/ReverseLookupService.class]: Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.web.ContextReportController' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+24-Nov-2026 08:36:43.332 SEVERE [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Context initialization failed
+	org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'reverseLookupService' defined in file [/usr/local/tomcat/webapps/ctx-reverse/WEB-INF/classes/com/example/permit/service/ReverseLookupService.class]: Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.web.ContextReportController' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+		at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:800)
+		at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:229)
+		at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1372)
+		at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1222)
+		at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582)
+		at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+		at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+		at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+		at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+		at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+		at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:953)
+		at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:918)
+		at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+		at org.springframework.web.context.ContextLoader.configureAndRefreshWebApplicationContext(ContextLoader.java:401)
+		at org.springframework.web.context.ContextLoader.initWebApplicationContext(ContextLoader.java:292)
+		at org.springframework.web.context.ContextLoaderListener.contextInitialized(ContextLoaderListener.java:103)
+		at org.apache.catalina.core.StandardContext.listenerStart(StandardContext.java:4269)
+		at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4713)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.core.ContainerBase.addChildInternal(ContainerBase.java:616)
+		at org.apache.catalina.core.ContainerBase.addChild(ContainerBase.java:588)
+		at org.apache.catalina.core.StandardHost.addChild(StandardHost.java:623)
+		at org.apache.catalina.startup.HostConfig.deployDescriptor(HostConfig.java:715)
+		at org.apache.catalina.startup.HostConfig$DeployDescriptor.run(HostConfig.java:1862)
+		at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:96)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:123)
+		at org.apache.catalina.startup.HostConfig.deployDescriptors(HostConfig.java:604)
+		at org.apache.catalina.startup.HostConfig.deployApps(HostConfig.java:495)
+		at org.apache.catalina.startup.HostConfig.start(HostConfig.java:1599)
+		at org.apache.catalina.startup.HostConfig.lifecycleEvent(HostConfig.java:333)
+		at org.apache.catalina.util.LifecycleBase.fireLifecycleEvent(LifecycleBase.java:115)
+		at org.apache.catalina.util.LifecycleBase.setStateInternal(LifecycleBase.java:395)
+		at org.apache.catalina.util.LifecycleBase.setState(LifecycleBase.java:342)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:792)
+		at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:741)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1243)
+		at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1233)
+		at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+		at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:96)
+		at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145)
+		at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:765)
+		at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:209)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:898)
+		at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170)
+		at org.apache.catalina.startup.Catalina.start(Catalina.java:899)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		at org.apache.catalina.startup.Bootstrap.start(Bootstrap.java:348)
+		at org.apache.catalina.startup.Bootstrap.main(Bootstrap.java:485)
+	Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.web.ContextReportController' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+		at org.springframework.beans.factory.support.DefaultListableBeanFactory.raiseNoMatchingBeanFound(DefaultListableBeanFactory.java:1799)
+		at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1355)
+		at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1309)
+		at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:887)
+		at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791)
+		... 56 more
+24-Nov-2026 08:36:43.333 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal One or more listeners failed to start. Full details will be found in the appropriate container log file
+24-Nov-2026 08:36:43.340 SEVERE [main] org.apache.catalina.core.StandardContext.startInternal Context [/ctx-reverse] startup failed due to previous errors
+24-Nov-2026 08:36:43.347 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-reverse.xml] has finished in [869] ms
+24-Nov-2026 08:36:43.347 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-double.xml]
+24-Nov-2026 08:36:43.348 WARNING [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-double.xml] with an external docBase means the directory [/usr/local/tomcat/webapps/ctx-double] in the appBase will be ignored
+24-Nov-2026 08:36:43.639 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Nov-2026 08:36:43.666 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext: initialization started
+[verify] ReceiptNumberService created: @2e2c9e24
+24-Nov-2026 08:36:43.841 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext initialized in 174 ms
+24-Nov-2026 08:36:43.846 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Initializing Servlet 'dispatcher'
+[verify] ReceiptNumberService created: @3a286095
+24-Nov-2026 08:36:44.063 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Completed initialization in 217 ms
+24-Nov-2026 08:36:44.069 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx-double.xml] has finished in [722] ms
+24-Nov-2026 08:36:44.069 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/mvc.xml]
+24-Nov-2026 08:36:44.070 WARNING [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/mvc.xml] with an external docBase means the directory [/usr/local/tomcat/webapps/mvc] in the appBase will be ignored
+24-Nov-2026 08:36:44.434 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Nov-2026 08:36:44.464 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext: initialization started
+24-Nov-2026 08:36:44.622 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext initialized in 158 ms
+24-Nov-2026 08:36:44.624 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Initializing Servlet 'dispatcher'
+24-Nov-2026 08:36:44.901 INFO [main] org.hibernate.validator.internal.util.Version.<clinit> HV000001: Hibernate Validator 6.2.3.Final
+24-Nov-2026 08:36:45.062 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Completed initialization in 437 ms
+24-Nov-2026 08:36:45.063 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/mvc.xml] has finished in [993] ms
+24-Nov-2026 08:36:45.063 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx.xml]
+24-Nov-2026 08:36:45.063 WARNING [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx.xml] with an external docBase means the directory [/usr/local/tomcat/webapps/ctx] in the appBase will be ignored
+24-Nov-2026 08:36:45.288 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Nov-2026 08:36:45.310 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext: initialization started
+[verify] ReceiptNumberService created: @6ae125f2
+24-Nov-2026 08:36:45.447 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext initialized in 137 ms
+24-Nov-2026 08:36:45.449 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Initializing Servlet 'dispatcher'
+24-Nov-2026 08:36:45.623 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Completed initialization in 174 ms
+24-Nov-2026 08:36:45.624 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/ctx.xml] has finished in [561] ms
+24-Nov-2026 08:36:45.624 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deploying deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/advice.xml]
+24-Nov-2026 08:36:45.625 WARNING [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/advice.xml] with an external docBase means the directory [/usr/local/tomcat/webapps/advice] in the appBase will be ignored
+24-Nov-2026 08:36:45.627 INFO [main] org.apache.catalina.startup.ExpandWar.expand An expanded directory [/usr/local/tomcat/webapps/advice] was found with a last modified time that did not match the associated WAR. It will be deleted.
+24-Nov-2026 08:36:45.913 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+24-Nov-2026 08:36:45.938 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext: initialization started
+24-Nov-2026 08:36:46.067 INFO [main] org.springframework.web.context.ContextLoader.initWebApplicationContext Root WebApplicationContext initialized in 128 ms
+24-Nov-2026 08:36:46.070 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Initializing Servlet 'dispatcher'
+24-Nov-2026 08:36:46.307 INFO [main] org.hibernate.validator.internal.util.Version.<clinit> HV000001: Hibernate Validator 6.2.3.Final
+24-Nov-2026 08:36:46.438 FINE [main] org.springframework.web.servlet.DispatcherServlet.initLocaleResolver Detected AcceptHeaderLocaleResolver
+24-Nov-2026 08:36:46.438 FINE [main] org.springframework.web.servlet.DispatcherServlet.initThemeResolver Detected FixedThemeResolver
+24-Nov-2026 08:36:46.439 FINE [main] org.springframework.web.servlet.DispatcherServlet.initRequestToViewNameTranslator Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@4e003f28
+24-Nov-2026 08:36:46.439 FINE [main] org.springframework.web.servlet.DispatcherServlet.initFlashMapManager Detected org.springframework.web.servlet.support.SessionFlashMapManager@19e6fa30
+24-Nov-2026 08:36:46.439 FINE [main] org.springframework.web.servlet.FrameworkServlet.initServletBean enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+24-Nov-2026 08:36:46.440 INFO [main] org.springframework.web.servlet.FrameworkServlet.initServletBean Completed initialization in 370 ms
+24-Nov-2026 08:36:46.440 INFO [main] org.apache.catalina.startup.HostConfig.deployDescriptor Deployment of deployment descriptor [/usr/local/tomcat/conf/Catalina/localhost/advice.xml] has finished in [816] ms
+24-Nov-2026 08:36:46.442 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+24-Nov-2026 08:36:46.448 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [4014] milliseconds
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:36:46.480 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:ok
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:46.508 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:36:46.690 FINE [http-nio-8080-exec-2] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:ok
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:46.692 FINE [http-nio-8080-exec-2] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/demo/unavailable
+24-Nov-2026 08:36:47.971 FINE [http-nio-8080-exec-4] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/unavailable", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unavailable
+[trace] handler:ScheduleAdvice.handleUnavailable
+[stack:handler] com.example.permit.schedule.web.ScheduleAdvice.handleUnavailable(ScheduleAdvice.java:23)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:428)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:75)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:142)
+[stack:handler] org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1327)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1138)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1084)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:557)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:651)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:201)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+[stack:handler] org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+[stack:handler] org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542)
+[stack:handler] org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:129)
+[stack:handler] org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+[stack:handler] org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)
+[stack:handler] org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+[stack:handler] org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:351)
+[stack:handler] org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:414)
+[stack:handler] org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+[stack:handler] org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1358)
+[stack:handler] org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2256)
+[stack:handler] org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+[stack:handler] org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1022)
+[stack:handler] org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:492)
+[stack:handler] org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:80)
+[stack:handler] java.base/java.lang.Thread.run(Thread.java:840)
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:47.975 FINE [http-nio-8080-exec-4] org.springframework.web.servlet.FrameworkServlet.logResult Completed 409 CONFLICT
+[trace] filter:after status=409
+[trace] filter:before GET /advice/demo/wrapped
+24-Nov-2026 08:36:49.247 FINE [http-nio-8080-exec-6] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/wrapped", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:wrapped
+[trace] handler:ScheduleAdvice.handleUnavailable
+[stack:handler] com.example.permit.schedule.web.ScheduleAdvice.handleUnavailable(ScheduleAdvice.java:23)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:handler] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:handler] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:handler] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:handler] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:handler] org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver.doResolveHandlerMethodException(ExceptionHandlerExceptionResolver.java:428)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerMethodExceptionResolver.doResolveException(AbstractHandlerMethodExceptionResolver.java:75)
+[stack:handler] org.springframework.web.servlet.handler.AbstractHandlerExceptionResolver.resolveException(AbstractHandlerExceptionResolver.java:142)
+[stack:handler] org.springframework.web.servlet.handler.HandlerExceptionResolverComposite.resolveException(HandlerExceptionResolverComposite.java:80)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processHandlerException(DispatcherServlet.java:1327)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1138)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1084)
+[stack:handler] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:557)
+[stack:handler] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:handler] javax.servlet.http.HttpServlet.service(HttpServlet.java:651)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:201)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:handler] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:handler] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:handler] org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+[stack:handler] org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+[stack:handler] org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542)
+[stack:handler] org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:129)
+[stack:handler] org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+[stack:handler] org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)
+[stack:handler] org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+[stack:handler] org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:351)
+[stack:handler] org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:414)
+[stack:handler] org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+[stack:handler] org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1358)
+[stack:handler] org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2256)
+[stack:handler] org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+[stack:handler] org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1022)
+[stack:handler] org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:492)
+[stack:handler] org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:80)
+[stack:handler] java.base/java.lang.Thread.run(Thread.java:840)
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:49.249 FINE [http-nio-8080-exec-6] org.springframework.web.servlet.FrameworkServlet.logResult Completed 409 CONFLICT
+[trace] filter:after status=409
+[trace] filter:before GET /advice/demo/unexpected
+24-Nov-2026 08:36:50.536 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/unexpected", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:unexpected
+[trace] handler:GlobalAdvice.handleUnexpected IllegalArgumentException
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:50.538 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+[trace] filter:before GET /advice/local/unavailable
+24-Nov-2026 08:36:51.829 FINE [http-nio-8080-exec-9] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/local/unavailable", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:local-unavailable
+[trace] handler:LocalHandlerController.handleAny ReviewerUnavailableException
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:51.831 FINE [http-nio-8080-exec-9] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+[trace] filter:before POST /advice/review-schedules
+24-Nov-2026 08:36:53.110 FINE [http-nio-8080-exec-10] org.springframework.core.log.LogFormatUtils.traceDebug POST "/advice/review-schedules", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleMethodArgumentNotValid
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:53.181 FINE [http-nio-8080-exec-10] org.springframework.web.servlet.FrameworkServlet.logResult Completed 400 BAD_REQUEST
+[trace] filter:after status=400
+[trace] filter:before GET /advice/review-schedules/abc
+24-Nov-2026 08:36:54.501 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/review-schedules/abc", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleExceptionInternal MethodArgumentTypeMismatchException status=400
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:54.506 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 400 BAD_REQUEST
+[trace] filter:after status=400
+[trace] filter:before GET /advice/no-such
+24-Nov-2026 08:36:55.794 FINE [http-nio-8080-exec-2] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/no-such", parameters={}
+24-Nov-2026 08:36:55.795 WARNING [http-nio-8080-exec-2] org.springframework.web.servlet.DispatcherServlet.noHandlerFound No mapping for GET /advice/no-such
+24-Nov-2026 08:36:55.796 FINE [http-nio-8080-exec-2] org.springframework.web.servlet.FrameworkServlet.logResult Completed 404 NOT_FOUND
+[trace] filter:after status=404
+[trace] filter:before GET /advice/plain/locked
+24-Nov-2026 08:36:57.101 FINE [http-nio-8080-exec-4] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/plain/locked", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-locked
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:57.104 FINE [http-nio-8080-exec-4] org.springframework.web.servlet.FrameworkServlet.logResult Completed 423 LOCKED
+[trace] filter:after status=423
+[trace] filter:before GET /advice/plain/unexpected
+24-Nov-2026 08:36:58.403 FINE [http-nio-8080-exec-6] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/plain/unexpected", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] controller:plain-unexpected
+[trace] A.afterCompletion ex=java.lang.IllegalArgumentException
+24-Nov-2026 08:36:58.404 FINE [http-nio-8080-exec-6] org.springframework.web.servlet.FrameworkServlet.logResult Failed to complete request: java.lang.IllegalArgumentException: unexpected in plain
+[trace] filter:after exception=org.springframework.web.util.NestedServletException
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:36:59.696 FINE [http-nio-8080-exec-7] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] handler:GlobalAdvice.handleUnexpected IllegalStateException
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:36:59.698 FINE [http-nio-8080-exec-7] org.springframework.web.servlet.FrameworkServlet.logResult Completed 500 INTERNAL_SERVER_ERROR
+[trace] filter:after status=500
+[trace] filter:before GET /advice/demo/ok
+24-Nov-2026 08:37:00.978 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/ok", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:00.978 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+[trace] filter:before GET /advice/demo/filter-error
+[trace] failingFilter:throw
+[trace] filter:after exception=java.lang.IllegalStateException
+[trace] filter:before OPTIONS /advice/review-schedules/1
+24-Nov-2026 08:37:03.583 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug OPTIONS "/advice/review-schedules/1", parameters={}
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=false
+[trace] A.postHandle committed=false
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:03.588 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before OPTIONS /advice/review-schedules/1
+24-Nov-2026 08:37:04.891 FINE [http-nio-8080-exec-3] org.springframework.core.log.LogFormatUtils.traceDebug OPTIONS "/advice/review-schedules/1", parameters={}
+[trace] A.preHandle handler=PreFlightHandler
+[trace] B.preHandle handler=PreFlightHandler
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:04.892 FINE [http-nio-8080-exec-3] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+[trace] filter:before GET /advice/review-schedules/1
+24-Nov-2026 08:37:06.195 FINE [http-nio-8080-exec-5] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/review-schedules/1", parameters={}
+24-Nov-2026 08:37:06.196 FINE [http-nio-8080-exec-5] org.springframework.web.servlet.FrameworkServlet.logResult Completed 403 FORBIDDEN
+[trace] filter:after status=403
+[trace] filter:before GET /advice/legacy/count-ja
+24-Nov-2026 08:37:07.488 FINE [http-nio-8080-exec-7] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:07.490 FINE [http-nio-8080-exec-7] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/legacy/count-ja-utf8
+24-Nov-2026 08:37:08.787 FINE [http-nio-8080-exec-8] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja-utf8", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:08.788 FINE [http-nio-8080-exec-8] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/demo/trace
+24-Nov-2026 08:37:10.083 FINE [http-nio-8080-exec-9] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/demo/trace", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] B.preHandle handler=HandlerMethod
+[trace] controller:trace
+[stack:controller] com.example.permit.schedule.web.DemoController.trace(DemoController.java:53)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[stack:controller] java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[stack:controller] java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[stack:controller] java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[stack:controller] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+[stack:controller] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+[stack:controller] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+[stack:controller] org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+[stack:controller] org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+[stack:controller] org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+[stack:controller] javax.servlet.http.HttpServlet.service(HttpServlet.java:557)
+[stack:controller] org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+[stack:controller] javax.servlet.http.HttpServlet.service(HttpServlet.java:651)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:201)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:controller] com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:controller] org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:controller] com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+[stack:controller] org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:controller] org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:170)
+[stack:controller] org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:146)
+[stack:controller] org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+[stack:controller] org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+[stack:controller] org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:542)
+[stack:controller] org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:129)
+[stack:controller] org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86)
+[stack:controller] org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:764)
+[stack:controller] org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71)
+[stack:controller] org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:351)
+[stack:controller] org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:414)
+[stack:controller] org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71)
+[stack:controller] org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1358)
+[stack:controller] org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2256)
+[stack:controller] org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74)
+[stack:controller] org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1022)
+[stack:controller] org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:492)
+[stack:controller] org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:80)
+[stack:controller] java.base/java.lang.Thread.run(Thread.java:840)
+[trace] B.postHandle committed=true
+[trace] A.postHandle committed=true
+[trace] B.afterCompletion ex=null
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:10.085 FINE [http-nio-8080-exec-9] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/legacy/count-ja
+24-Nov-2026 08:37:13.226 FINE [http-nio-8080-exec-1] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:13.227 FINE [http-nio-8080-exec-1] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200
+[trace] filter:before GET /advice/legacy/count-ja-utf8
+24-Nov-2026 08:37:13.289 FINE [http-nio-8080-exec-2] org.springframework.core.log.LogFormatUtils.traceDebug GET "/advice/legacy/count-ja-utf8", parameters={}
+[trace] A.preHandle handler=HandlerMethod
+[trace] A.postHandle committed=true
+[trace] A.afterCompletion ex=null
+24-Nov-2026 08:37:13.290 FINE [http-nio-8080-exec-2] org.springframework.web.servlet.FrameworkServlet.logResult Completed 200 OK
+[trace] filter:after status=200

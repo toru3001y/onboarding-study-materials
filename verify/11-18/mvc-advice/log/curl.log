@@ -1,0 +1,280 @@
+### 正常
+$ curl http://localhost:8080/advice/demo/ok
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:46 GMT
+
+{"result":"ok"}
+
+### 業務例外
+$ curl http://localhost:8080/advice/demo/unavailable
+HTTP/1.1 409 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:47 GMT
+
+{"reviewer":"sato","code":"REVIEWER_UNAVAILABLE"}
+
+### 包まれた業務例外
+$ curl http://localhost:8080/advice/demo/wrapped
+HTTP/1.1 409 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:49 GMT
+
+{"reviewer":"sato","code":"REVIEWER_UNAVAILABLE"}
+
+### 想定外の例外
+$ curl http://localhost:8080/advice/demo/unexpected
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:50 GMT
+Connection: close
+
+{"code":"UNEXPECTED"}
+
+### Controller の中の @ExceptionHandler
+$ curl http://localhost:8080/advice/local/unavailable
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:51 GMT
+Connection: close
+
+{"handledBy":"LocalHandlerController"}
+
+### 入力エラー
+$ curl -X POST -H Content-Type: application/json --data {"receiptNo":"X-1","reviewDate":null,"reviewer":""} http://localhost:8080/advice/review-schedules
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:53 GMT
+Connection: close
+
+{"errors":[{"field":"receiptNo","code":"Pattern"},{"field":"reviewDate","code":"NotNull"},{"field":"reviewer","code":"NotBlank"}],"code":"INVALID_INPUT"}
+
+### 型変換の失敗（ResponseEntityExceptionHandler）
+$ curl http://localhost:8080/advice/review-schedules/abc
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Length: 0
+Date: Tue, 24 Nov 2026 08:36:54 GMT
+Connection: close
+
+
+
+### マッピングなし
+$ curl http://localhost:8080/advice/no-such
+HTTP/1.1 404 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 683
+Date: Tue, 24 Nov 2026 08:36:55 GMT
+
+<!doctype html><html lang="en"><head><title>HTTP Status 404 – Not Found</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 404 – Not Found</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Description</b> The origin server did not find a current representation for the target resource or is not willing to disclose that one exists.</p><hr class="line" /><h3>Apache Tomcat/9.0.124</h3></body></html>
+
+### @ResponseStatus（basePackages の外）
+$ curl http://localhost:8080/advice/plain/locked
+HTTP/1.1 423 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 648
+Date: Tue, 24 Nov 2026 08:36:57 GMT
+
+<!doctype html><html lang="en"><head><title>HTTP Status 423 – Locked</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 423 – Locked</h1><hr class="line" /><p><b>Type</b> Status Report</p><p><b>Message</b> schedule is locked</p><p><b>Description</b> The source or destination resource of a method is locked.</p><hr class="line" /><h3>Apache Tomcat/9.0.124</h3></body></html>
+
+### どのリゾルバーも拾わない例外（basePackages の外）
+$ curl http://localhost:8080/advice/plain/unexpected
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 4550
+Date: Tue, 24 Nov 2026 08:36:58 GMT
+Connection: close
+
+<!doctype html><html lang="en"><head><title>HTTP Status 500 – Internal Server Error</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 500 – Internal Server Error</h1><hr class="line" /><p><b>Type</b> Exception Report</p><p><b>Message</b> Request processing failed; nested exception is java.lang.IllegalArgumentException: unexpected in plain</p><p><b>Description</b> The server encountered an unexpected condition that prevented it from fulfilling the request.</p><p><b>Exception</b></p><pre>org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.IllegalArgumentException: unexpected in plain
+	org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+	javax.servlet.http.HttpServlet.service(HttpServlet.java:557)
+	org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	javax.servlet.http.HttpServlet.service(HttpServlet.java:651)
+	com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+</pre><p><b>Root Cause</b></p><pre>java.lang.IllegalArgumentException: unexpected in plain
+	com.example.permit.plain.web.PlainController.unexpected(PlainController.java:34)
+	java.base&#47;jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	java.base&#47;jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	java.base&#47;jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	java.base&#47;java.lang.reflect.Method.invoke(Method.java:569)
+	org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1067)
+	org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:963)
+	org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+	javax.servlet.http.HttpServlet.service(HttpServlet.java:557)
+	org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	javax.servlet.http.HttpServlet.service(HttpServlet.java:651)
+	com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:22)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+</pre><p><b>Note</b> The full stack trace of the root cause is available in the server logs.</p><hr class="line" /><h3>Apache Tomcat/9.0.124</h3></body></html>
+
+### preHandle で例外
+$ curl -H X-Fail: pre http://localhost:8080/advice/demo/ok
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:36:59 GMT
+Connection: close
+
+{"code":"UNEXPECTED"}
+
+### preHandle が false
+$ curl -H X-Stop: true http://localhost:8080/advice/demo/ok
+HTTP/1.1 403 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Length: 0
+Date: Tue, 24 Nov 2026 08:37:00 GMT
+
+
+
+### Filter で例外
+$ curl http://localhost:8080/advice/demo/filter-error
+HTTP/1.1 500 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 1517
+Date: Tue, 24 Nov 2026 08:37:02 GMT
+Connection: close
+
+<!doctype html><html lang="en"><head><title>HTTP Status 500 – Internal Server Error</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 500 – Internal Server Error</h1><hr class="line" /><p><b>Type</b> Exception Report</p><p><b>Message</b> thrown in FailingFilter</p><p><b>Description</b> The server encountered an unexpected condition that prevented it from fulfilling the request.</p><p><b>Exception</b></p><pre>java.lang.IllegalStateException: thrown in FailingFilter
+	com.example.permit.trace.FailingFilter.doFilterInternal(FailingFilter.java:20)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	com.example.permit.trace.TraceFilter.doFilterInternal(TraceFilter.java:20)
+	org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117)
+	org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:57)
+</pre><p><b>Note</b> The full stack trace of the root cause is available in the server logs.</p><hr class="line" /><h3>Apache Tomcat/9.0.124</h3></body></html>
+
+### プリフライト（許可したオリジン）
+$ curl -X OPTIONS -H Origin: http://localhost:8081 -H Access-Control-Request-Method: GET http://localhost:8080/advice/review-schedules/1
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://localhost:8081
+Access-Control-Allow-Methods: GET,POST
+Access-Control-Max-Age: 1800
+X-Post-Handle: set-in-postHandle
+Allow: GET, HEAD, POST, PUT, DELETE, OPTIONS, PATCH
+Content-Length: 0
+Date: Tue, 24 Nov 2026 08:37:03 GMT
+
+
+
+### プリフライト（許可していないオリジン）
+$ curl -X OPTIONS -H Origin: http://evil.example -H Access-Control-Request-Method: GET http://localhost:8080/advice/review-schedules/1
+HTTP/1.1 403 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:37:04 GMT
+
+Invalid CORS request
+
+### 実際のリクエスト（許可していないオリジン）
+$ curl -H Origin: http://evil.example http://localhost:8080/advice/review-schedules/1
+HTTP/1.1 403 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:37:06 GMT
+
+Invalid CORS request
+
+### CharacterEncodingFilter と日本語の文字列
+$ curl http://localhost:8080/advice/legacy/count-ja
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=ISO-8859-1
+Content-Length: 4
+Date: Tue, 24 Nov 2026 08:37:07 GMT
+
+??=3
+
+### produces で charset を指定した日本語の文字列
+$ curl http://localhost:8080/advice/legacy/count-ja-utf8
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 8
+Date: Tue, 24 Nov 2026 08:37:08 GMT
+
+件数=3
+
+### スタックトレース（Controller）
+$ curl http://localhost:8080/advice/demo/trace
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json;charset=UTF-8
+Transfer-Encoding: chunked
+Date: Tue, 24 Nov 2026 08:37:10 GMT
+
+{"result":"traced"}
+
