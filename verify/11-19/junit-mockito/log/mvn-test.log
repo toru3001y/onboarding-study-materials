@@ -1,0 +1,276 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< com.example.permit.verify:junit-mockito >---------------
+[INFO] Building junit-mockito 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ junit-mockito ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-19\junit-mockito\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ junit-mockito ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ junit-mockito ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-19\junit-mockito\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ junit-mockito ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 17 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ junit-mockito ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.schedule.ReviewSchedulePlannerMockitoTest
+[mockito] reserve のスタブが投げた例外 -> com.example.permit.schedule.CalendarTimeoutException: 予約の登録が 3000ms を超えました
+[mockito] reserve に渡された引数 -> Reservation[reviewerId=R-02, date=2026-11-20, kind=DOCUMENT]
+[mockito] タイムアウトのスタブ -> com.example.permit.schedule.ScheduleLookupFailedException: 担当者の予定を照会できませんでした: 2026-11-20 / cause=com.example.permit.schedule.CalendarTimeoutException: 予定表の照会が 3000ms を超えました
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.517 s -- in com.example.permit.schedule.ReviewSchedulePlannerMockitoTest
+[INFO] Running com.example.permit.schedule.ReviewSchedulePlannerTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in com.example.permit.schedule.ReviewSchedulePlannerTest
+[INFO] Running com.example.permit.verify.ArgumentSourcesTest
+[args] enumSourceの全部 [1] DOCUMENT -> DOCUMENT（ReviewKind）
+[args] enumSourceの全部 [2] INTERVIEW -> INTERVIEW（ReviewKind）
+[args] enumSourceの全部 [3] ONSITE -> ONSITE（ReviewKind）
+[args] enumSourceの除外 [1] MONDAY -> MONDAY（DayOfWeek）
+[args] enumSourceの除外 [2] TUESDAY -> TUESDAY（DayOfWeek）
+[args] enumSourceの除外 [3] WEDNESDAY -> WEDNESDAY（DayOfWeek）
+[args] enumSourceの除外 [4] THURSDAY -> THURSDAY（DayOfWeek）
+[args] enumSourceの除外 [5] FRIDAY -> FRIDAY（DayOfWeek）
+[args] valueSource [1] 0 -> 0（Integer）
+[args] valueSource [2] 1 -> 1（Integer）
+[args] valueSource [3] 60 -> 60（Integer）
+[args] valueSource [4] 61 -> 61（Integer）
+[args] csvSourceのnullValues [1] apple, null -> "apple", null
+[args] csvSourceのnullValues [2] apple,  -> "apple", ""
+[args] csvSourceのtextBlockと暗黙の型変換 [1] DOCUMENT, 2026-11-20 -> DOCUMENT（ReviewKind）, 2026-11-20（LocalDate）
+[args] csvSourceのtextBlockと暗黙の型変換 [2] INTERVIEW, 2026-11-24 -> INTERVIEW（ReviewKind）, 2026-11-24（LocalDate）
+[args] 表示名を指定する 1: DOCUMENT は 2026-11-20 から -> DOCUMENT（ReviewKind）, 2026-11-20（LocalDate）
+[args] 表示名を指定する 2: INTERVIEW は 2026-11-24 から -> INTERVIEW（ReviewKind）, 2026-11-24（LocalDate）
+[args] 表示名を指定する 3: ONSITE は 2026-11-26 から -> ONSITE（ReviewKind）, 2026-11-26（LocalDate）
+[args] enumSourceの名前指定 [1] SATURDAY -> SATURDAY（DayOfWeek）
+[args] enumSourceの名前指定 [2] SUNDAY -> SUNDAY（DayOfWeek）
+[args] nullSourceとemptySource [1] null -> null
+[args] nullSourceとemptySource [2]  -> ""
+[args] nullSourceとemptySource [3]   -> " "
+[args] nullSourceとemptySource [4] 	 -> "\t"
+[args] nullAndEmptySourceでListを受け取る [1] null -> null
+[args] nullAndEmptySourceでListを受け取る [2] [] -> []（EmptyList）
+[args] methodSource [1] DOCUMENT, 2026-11-20 -> DOCUMENT（ReviewKind）, 2026-11-20（LocalDate）
+[args] methodSource [2] INTERVIEW, 2026-11-24 -> INTERVIEW（ReviewKind）, 2026-11-24（LocalDate）
+[args] methodSource [3] ONSITE, 2026-11-26 -> ONSITE（ReviewKind）, 2026-11-26（LocalDate）
+[args] csvSourceの空文字とnull [1] apple, banana -> "apple", "banana"
+[args] csvSourceの空文字とnull [2] apple,  -> "apple", ""
+[args] csvSourceの空文字とnull [3] apple, null -> "apple", null
+[args] csvSourceの空文字とnull [4]  apple , banana -> " apple ", "banana"
+[args] csvSourceの空文字とnull [5] apple, banana -> "apple", "banana"
+[args] csvSourceの空文字とnull [6] apple, banana, x -> "apple, banana", "x"
+[INFO] Tests run: 36, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in com.example.permit.verify.ArgumentSourcesTest
+[INFO] Running com.example.permit.verify.AssertionsTest
+[assert] assertAll の失敗メッセージ -> 予約 (2 failures)
+	org.opentest4j.AssertionFailedError: 担当者 ==> expected: <R-01> but was: <R-02>
+	org.opentest4j.AssertionFailedError: 種類 ==> expected: <DOCUMENT> but was: <ONSITE>
+[assert] 失敗の件数 -> 2
+[assert] try/catch で書いたテストは、例外が出なかったのに成功した。caught -> false
+[assert] assertThrows の戻り値 -> com.example.permit.schedule.InvalidReviewDateException: 審査日が早すぎます: 2026-11-19（最短 2026-11-20）
+[assert] assertEquals を並べたときの失敗メッセージ -> 担当者 ==> expected: <R-01> but was: <R-02>
+[assert] 実行された assert -> [担当者]
+[assert] 違う種類の例外だったときの失敗メッセージ -> Unexpected exception type thrown, expected: <com.example.permit.schedule.InvalidReviewDateException> but was: <java.lang.NullPointerException>
+[assert] その cause -> java.lang.NullPointerException: reviewDate
+[assert] assertThrowsExactly の失敗メッセージ -> Unexpected exception type thrown, expected: <com.example.permit.schedule.ReviewScheduleException> but was: <com.example.permit.schedule.InvalidReviewDateException>
+[assert] assertThrows(ReviewScheduleException.class) で受け取った例外のクラス -> com.example.permit.schedule.InvalidReviewDateException
+[assert] 例外が出なかったときの失敗メッセージ -> Expected com.example.permit.schedule.InvalidReviewDateException to be thrown, but nothing was thrown.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.example.permit.verify.AssertionsTest
+[INFO] Running com.example.permit.verify.InjectMocksTest
+[inject] planner.gateway は @Mock と同じか -> true
+[inject] planner.clock -> null
+[inject] plan(...) の例外 -> java.lang.NullPointerException: clock
+java.lang.NullPointerException: clock
+	at java.base/java.util.Objects.requireNonNull(Objects.java:235)
+	at java.base/java.time.LocalDate.now(LocalDate.java:230)
+	at com.example.permit.schedule.ReviewSchedulePlanner.plan(ReviewSchedulePlanner.java:34)
+	at com.example.permit.verify.InjectMocksTest.lambda$モックはコンストラクタに渡されClockはnullになる$0(InjectMocksTest.java:46)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.example.permit.verify.InjectMocksTest.モックはコンストラクタに渡されClockはnullになる(InjectMocksTest.java:45)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.example.permit.verify.InjectMocksTest
+[INFO] Running com.example.permit.verify.LifecycleOrderTest
+[lifecycle] 外側 @BeforeAll
+[lifecycle] new 外側#1
+[lifecycle] 外側 @BeforeEach（外側#1）
+[lifecycle] 外側のテスト（外側#1）
+[lifecycle] 外側 @AfterEach（外側#1）
+[lifecycle] 内側 @BeforeAll
+[lifecycle] new 外側#2
+[lifecycle] new 内側#1（外側のインスタンスは 外側#2）
+[lifecycle] 外側 @BeforeEach（外側#2）
+[lifecycle] 内側 @BeforeEach（内側#1）
+[lifecycle] 内側のテスト（内側#1）
+[lifecycle] 内側 @AfterEach（内側#1）
+[lifecycle] 外側 @AfterEach（外側#2）
+[lifecycle] new 外側#3
+[lifecycle] new 内側#2（外側のインスタンスは 外側#3）
+[lifecycle] new さらに内側#1（外側のインスタンスは 内側#2）
+[lifecycle] 外側 @BeforeEach（外側#3）
+[lifecycle] 内側 @BeforeEach（内側#2）
+[lifecycle] さらに内側 @BeforeEach（さらに内側#1）
+[lifecycle] さらに内側のテスト（さらに内側#1）
+[lifecycle] さらに内側 @AfterEach（さらに内側#1）
+[lifecycle] 内側 @AfterEach（内側#2）
+[lifecycle] 外側 @AfterEach（外側#3）
+[lifecycle] 内側 @AfterAll
+[lifecycle] 外側 @AfterAll
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.example.permit.verify.LifecycleOrderTest
+[INFO] Running com.example.permit.verify.MockitoBehaviorTest
+[mockito] 1回目 -> [R-01]
+[mockito] 2回目 -> [R-01]
+[mockito] mock(Reservation.class) の例外 -> org.mockito.exceptions.base.MockitoException
+
+Cannot mock/spy class com.example.permit.schedule.Reservation
+Mockito cannot mock/spy because :
+ - final class
+[mockito] String -> null
+[mockito] int -> 0（java.lang.Integer）
+[mockito] Integer -> 0（java.lang.Integer）
+[mockito] boolean -> false（java.lang.Boolean）
+[mockito] List -> []（java.util.LinkedList）
+[mockito] Collection -> []（java.util.LinkedList）
+[mockito] Set -> []（java.util.HashSet）
+[mockito] Map -> {}（java.util.HashMap）
+[mockito] Optional -> Optional.empty（java.util.Optional）
+[mockito] Stream -> Stream（要素数 0）
+[mockito] Duration -> PT0S（java.time.Duration）
+[mockito] LocalDate -> null
+[mockito] Reservation（record） -> null
+[mockito] String[] -> null
+[mockito] toString() -> probe
+[mockito] ReviewerCalendarGateway#findAvailableReviewers -> []（java.util.LinkedList）
+[mockito] mock(ReviewSchedulePlanner.class) のクラス -> com.example.permit.schedule.ReviewSchedulePlanner$MockitoMock$K4ClYsFS
+[mockito] そのモックの plan(...) の戻り値 -> null
+[mockito] thenThrow(new IOException(...)) の例外 -> org.mockito.exceptions.base.MockitoException
+
+Checked exception is invalid for this method!
+Invalid: java.io.IOException: 接続できません
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.example.permit.verify.MockitoBehaviorTest
+[INFO] Running com.example.permit.verify.MockitoNestedTest
+[nested-mock] 内側から見た外側の @Mock -> gateway（モックか: true）
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.example.permit.verify.MockitoNestedTest
+[INFO] Running com.example.permit.verify.MockitoWithoutExtensionTest
+[no-extension] @Mock のフィールド -> null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.example.permit.verify.MockitoWithoutExtensionTest
+[INFO] Running com.example.permit.verify.NestedForgottenTest
+[nested-forgotten] 外側のテストが動いた
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.example.permit.verify.NestedForgottenTest
+[INFO] Running com.example.permit.verify.PerClassLifecycleTest
+[instance] PER_CLASS: new（identityHashCode=1919576980）
+[instance] PER_CLASS: static でない @BeforeAll（identityHashCode=1919576980）
+[instance] PER_CLASS: テスト1 calls=1（identityHashCode=1919576980）
+[instance] PER_CLASS: テスト2 calls=2（identityHashCode=1919576980）
+[instance] PER_METHOD: new（identityHashCode=1775120226）
+[instance] PER_METHOD: テスト1 calls=1（identityHashCode=1775120226）
+[instance] PER_METHOD: new（identityHashCode=211649273）
+[instance] PER_METHOD: テスト2 calls=1（identityHashCode=211649273）
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.example.permit.verify.PerClassLifecycleTest
+[INFO] Running com.example.permit.verify.StrictnessTest
+[strict] 寛容なモックでの verifyNoMoreInteractions -> org.mockito.exceptions.verification.NoInteractionsWanted
+No interactions wanted here:
+-> at com.example.permit.verify.StrictnessTest.lambda$寛容なモックでは使われたスタブも検証済みにならない$1(StrictnessTest.java:73)
+But found this interaction on mock 'lenientGateway':
+-> at com.example.permit.schedule.ReviewSchedulePlanner.plan(ReviewSchedulePlanner.java:50)
+***
+For your reference, here is the list of all invocations ([?] - means unverified).
+1. [?]-> at com.example.permit.schedule.ReviewSchedulePlanner.plan(ReviewSchedulePlanner.java:50)
+2. -> at com.example.permit.schedule.ReviewSchedulePlanner.plan(ReviewSchedulePlanner.java:59)
+
+[strict] lenient で引数違い -> 担当できる人がいません: 2026-11-24 DOCUMENT
+[strict] テストから違う日で呼んだ戻り値 -> []、スタブした日 -> [R-01]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.example.permit.verify.StrictnessTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 82, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.410 s
+[INFO] Finished at: 2026-11-24T21:16:40+09:00
+[INFO] ------------------------------------------------------------------------
