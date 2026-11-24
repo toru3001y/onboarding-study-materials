@@ -16,6 +16,7 @@
 - 各節は「何のための仕組みか → 構文とルール → 間違えやすい点 → 確認問題」の順に並んでいます。確認問題の解答は各節の末尾にあります。
 - 根拠は、記述のすぐ後ろに次の形で示しています。
   - `[一次情報：…]`：Spring 5.3 リファレンス・Javadoc
+  - Spring のリファレンスと Javadoc は、指示書のとおり `docs/5.3.x` の URL で示しています。この URL は現在 5.3.39 の内容です。引用した節の節番号と文面は、5.3.20 版（`docs/5.3.20/…`）と同じであることを照合済みです（2026-11-24 に照合）。1節の引数名の決め方だけは、5.3.20 版の文面が違ったため、ソースを根拠に加えています。
   - `[ソース：…]`：Spring Framework 5.3.20 のソースコード（GitHub の `v5.3.20` タグ）。0節だけ Spring Boot 3.2.0 のソース
   - `[実測：verify/11-16/aop-proxy …]`：このリポジトリの `verify/` で実行した結果。ログはそこからコピーしています
 - コード例の題材は 11/14 と同じ `@ReviewerOnly`（審査担当者だけが呼べるメソッド）です。演習で書き直す `@Audit`（前後のログ）ではありません。
@@ -107,7 +108,7 @@ public class JdkConfig {
 11/14 との違い：
 
 - `InvocationTargetException` を外す処理が要りません。`pjp.proceed()` は、本物が投げた例外をそのまま投げます。APPLICANT で `approve` を呼ぶと `java.lang.SecurityException: 承認 は審査担当者だけが実行できます（role=APPLICANT）` が届き、REVIEWER なら `R-0001:APPROVED` が返りました [実測：verify/11-16/aop-proxy `AdviceTest#申請者は承認できない`、`#審査担当者なら承認できる`]。
-- `@annotation(rule)` の `rule` は、アドバイスの引数名と一致させます。Spring は引数名を、`-parameters` で付く情報か、デバッグ情報（ローカル変数表）などから調べます [一次情報：Core 5.4.4 Determining Argument Names](https://docs.spring.io/spring-framework/docs/5.3.x/reference/html/core.html#aop-ataspectj-advice-params-names)。11/13 午前の資料3節（引数名での Bean の解決）と同じ仕組みです。
+- `@annotation(rule)` の `rule` は、アドバイスの引数名と一致させます。Spring は引数名を、`-parameters` で付く情報、デバッグ情報（ローカル変数表）の順に調べ、最後にポイントカット式から推測します [ソース：v5.3.20 AbstractAspectJAdvice.java L449-461](https://github.com/spring-projects/spring-framework/blob/v5.3.20/spring-aop/src/main/java/org/springframework/aop/aspectj/AbstractAspectJAdvice.java#L449-L461)、[DefaultParameterNameDiscoverer.java L47-48](https://github.com/spring-projects/spring-framework/blob/v5.3.20/spring-core/src/main/java/org/springframework/core/DefaultParameterNameDiscoverer.java#L47-L48)。リファレンスのこの節は、5.3.20 版ではデバッグ情報（`-g:vars` 以上）だけを挙げ、`-parameters` には触れていません [一次情報：Core 5.4.4 Determining Argument Names](https://docs.spring.io/spring-framework/docs/5.3.20/reference/html/core.html#aop-ataspectj-advice-params-names)。11/13 午前の資料3節（引数名での Bean の解決）と同じ仕組みです。
 
 ### 間違えやすい点
 
@@ -401,7 +402,7 @@ CGLIB はサブクラスなので「`this` もプロキシになるのでは」�
 - Spring Framework 5.3 リファレンス Core Technologies（5.3、5.4.1、5.4.2、5.4.3、5.4.4、5.8、5.8.1）
   - https://docs.spring.io/spring-framework/docs/5.3.x/reference/html/core.html
 - Spring Framework 5.3 Javadoc：[EnableAspectJAutoProxy](https://docs.spring.io/spring-framework/docs/5.3.x/javadoc-api/org/springframework/context/annotation/EnableAspectJAutoProxy.html)、[EnableTransactionManagement](https://docs.spring.io/spring-framework/docs/5.3.x/javadoc-api/org/springframework/transaction/annotation/EnableTransactionManagement.html)
-- Spring Framework 5.3.20 ソース（GitHub `v5.3.20` タグ）：`build.gradle`、`AspectJExpressionPointcut`、`ProxyProcessorSupport`、`CglibAopProxy`
+- Spring Framework 5.3.20 ソース（GitHub `v5.3.20` タグ）：`build.gradle`、`AspectJExpressionPointcut`、`ProxyProcessorSupport`、`CglibAopProxy`、`AbstractAspectJAdvice`、`DefaultParameterNameDiscoverer`
   - https://github.com/spring-projects/spring-framework/tree/v5.3.20
 - Spring Boot 3.2.0 ソース（書籍との違いの節のみ）：`AopAutoConfiguration`
   - https://github.com/spring-projects/spring-boot/tree/v3.2.0
