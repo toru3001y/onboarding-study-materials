@@ -1,0 +1,7 @@
+$ javap -cp aspectjweaver-1.9.7.jar org.aspectj.weaver.tools.UnsupportedPointcutPrimitiveException
+Compiled from "UnsupportedPointcutPrimitiveException.java"
+public class org.aspectj.weaver.tools.UnsupportedPointcutPrimitiveException extends java.lang.RuntimeException {
+  public org.aspectj.weaver.tools.UnsupportedPointcutPrimitiveException(java.lang.String, org.aspectj.weaver.tools.PointcutPrimitive);
+  public org.aspectj.weaver.tools.PointcutPrimitive getUnsupportedPrimitive();
+  public java.lang.String getInvalidPointcutExpression();
+}

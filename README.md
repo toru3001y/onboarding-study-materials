@@ -25,6 +25,8 @@
 | 11/13（金）午前 | DI | [座学資料](materials/11-13_午前_座学資料_DI.md) | ― | ― |
 | 11/13（金）午後 | コンテキスト階層 | [座学資料](materials/11-13_午後_座学資料_コンテキスト階層.md) | ― | ― |
 | 11/14（土） | アノテーション・リフレクション・JDK プロキシ | [座学資料](materials/11-14_座学資料_アノテーション・リフレクション・JDKプロキシ.md) | ― | ― |
+| 11/16（月）午前 | Spring AOP | [座学資料](materials/11-16_午前_座学資料_SpringAOP.md) | ― | ― |
+| 11/16（月）午後 | `@Transactional` | [座学資料](materials/11-16_午後_座学資料_Transactional.md) | ― | ― |
 
 11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
 
@@ -34,6 +36,8 @@
 | 11/13 | [verify/11-13/property-profile](verify/11-13/property-profile/) | `@PropertySource`・`Environment`・`@Value`、文字コード、`@Profile` の指定方法 |
 | 11/13 | [verify/11-13/context-hierarchy](verify/11-13/context-hierarchy/) | Root と Servlet の親子、見える方向、二重スキャン（spring-test と Docker の Tomcat 9） |
 | 11/14 | [verify/11-14/jdk-proxy](verify/11-14/jdk-proxy/) | `@Retention`・`@Target`、注釈の見え方、`Proxy`・`InvocationHandler`、例外の包まれ方、インターフェースがないときの結果 |
+| 11/16 | [verify/11-16/aop-proxy](verify/11-16/aop-proxy/) | `@EnableAspectJAutoProxy`・`@Aspect`、アドバイスの順番、ポイントカットの書き間違い、JDK プロキシと CGLIB、自己呼び出し |
+| 11/16 | [verify/11-16/transactional](verify/11-16/transactional/) | `@EnableTransactionManagement`、ロールバックの規則、効かない典型例（Docker の PostgreSQL 14.2） |
 
 演習は、Eclipseのワークスペースにある別リポジトリのプロジェクトで行います。
 

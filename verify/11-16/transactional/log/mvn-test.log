@@ -1,0 +1,106 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< com.example.permit.verify:transactional >---------------
+[INFO] Building transactional 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ transactional ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-16\transactional\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ transactional ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ transactional ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-16\transactional\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ transactional ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ transactional ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.notice.NonPublicMethodTest
+----- archive public -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeArchive.archiveThenFail]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT [火 11月 24 16:22:04 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@70e0accd] for JDBC transaction [火 11月 24 16:22:04 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@70e0accd] to manual commit [火 11月 24 16:22:04 JST 2026]
+普通: Initiating transaction rollback [火 11月 24 16:22:04 JST 2026]
+普通: Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@70e0accd] [火 11月 24 16:22:04 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@70e0accd] after transaction [火 11月 24 16:22:04 JST 2026]
+archive public: class=com.example.permit.notice.NoticeArchive$$EnhancerBySpringCGLIB$$d21f922e, rows=[], probe=[archiveThenFail:tx=true]
+----- archive package-private -----
+archive package-private: rows=[R-0012], probe=[archiveThenFailPackagePrivate:tx=false]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.753 s -- in com.example.permit.notice.NonPublicMethodTest
+[INFO] Running com.example.permit.verify.HierarchyTxTest
+child-injected: com.example.permit.notice.NoticeLogServiceImpl, aopProxy=false
+parent bean: jdk.proxy2.$Proxy25, aopProxy=true
+----- child-injected service -----
+child-injected: rows=[R-0021], childProbe=[recordThenFailUnchecked:tx=false]
+----- parent service -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeLogServiceImpl.recordThenFailUnchecked]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT [火 11月 24 16:22:04 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@6034e75d] for JDBC transaction [火 11月 24 16:22:04 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@6034e75d] to manual commit [火 11月 24 16:22:04 JST 2026]
+普通: Initiating transaction rollback [火 11月 24 16:22:04 JST 2026]
+普通: Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@6034e75d] [火 11月 24 16:22:04 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@6034e75d] after transaction [火 11月 24 16:22:04 JST 2026]
+parent: rows=[R-0021], parentProbe=[recordThenFailUnchecked:tx=true]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.example.permit.verify.HierarchyTxTest
+[INFO] Running com.example.permit.verify.RollbackTest
+----- recordAllOrNothing via proxy -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeLogServiceImpl.recordAllOrNothing]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT [火 11月 24 16:22:05 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@253c1256] for JDBC transaction [火 11月 24 16:22:05 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@253c1256] to manual commit [火 11月 24 16:22:05 JST 2026]
+普通: Initiating transaction rollback [火 11月 24 16:22:05 JST 2026]
+普通: Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@253c1256] [火 11月 24 16:22:05 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@253c1256] after transaction [火 11月 24 16:22:05 JST 2026]
+recordAllOrNothing via proxy: rows=[], probe=[recordAllOrNothing:tx=true]
+----- checked with rollbackFor -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeLogServiceImpl.recordThenFailCheckedWithRollbackFor]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-com.example.permit.notice.NoticeSendException [火 11月 24 16:22:05 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@edf4f36] for JDBC transaction [火 11月 24 16:22:05 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@edf4f36] to manual commit [火 11月 24 16:22:05 JST 2026]
+普通: Initiating transaction rollback [火 11月 24 16:22:05 JST 2026]
+普通: Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@edf4f36] [火 11月 24 16:22:05 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@edf4f36] after transaction [火 11月 24 16:22:05 JST 2026]
+checked with rollbackFor: rows=[], probe=[recordThenFailCheckedWithRollbackFor:tx=true]
+----- importAll (self-invocation) -----
+importAll (self-invocation): rows=[R-0005], probe=[importAll:tx=false, recordAllOrNothing:tx=false]
+----- checked -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeLogServiceImpl.recordThenFailChecked]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT [火 11月 24 16:22:05 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@42cc13a0] for JDBC transaction [火 11月 24 16:22:05 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@42cc13a0] to manual commit [火 11月 24 16:22:05 JST 2026]
+普通: Initiating transaction commit [火 11月 24 16:22:05 JST 2026]
+普通: Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@42cc13a0] [火 11月 24 16:22:05 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@42cc13a0] after transaction [火 11月 24 16:22:05 JST 2026]
+checked: rows=[R-0002], probe=[recordThenFailChecked:tx=true]
+----- unchecked -----
+普通: Creating new transaction with name [com.example.permit.notice.NoticeLogServiceImpl.recordThenFailUnchecked]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT [火 11月 24 16:22:05 JST 2026]
+普通: Acquired Connection [org.postgresql.jdbc.PgConnection@1d2644e3] for JDBC transaction [火 11月 24 16:22:05 JST 2026]
+普通: Switching JDBC Connection [org.postgresql.jdbc.PgConnection@1d2644e3] to manual commit [火 11月 24 16:22:05 JST 2026]
+普通: Initiating transaction rollback [火 11月 24 16:22:05 JST 2026]
+普通: Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@1d2644e3] [火 11月 24 16:22:05 JST 2026]
+普通: Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@1d2644e3] after transaction [火 11月 24 16:22:05 JST 2026]
+unchecked: rows=[], probe=[recordThenFailUnchecked:tx=true]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.318 s -- in com.example.permit.verify.RollbackTest
+[INFO] Running com.example.permit.verify.TxProxyKindTest
+[proxyTargetClass=true] noticeLogService: com.example.permit.notice.NoticeLogServiceImpl$$EnhancerBySpringCGLIB$$4ea93583
+[proxyTargetClass=false] noticeLogService: jdk.proxy2.$Proxy25
+[proxyTargetClass=false] noticeArchive: com.example.permit.notice.NoticeArchive$$EnhancerBySpringCGLIB$$d21f922e
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.example.permit.verify.TxProxyKindTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.538 s
+[INFO] Finished at: 2026-11-24T16:22:05+09:00
+[INFO] ------------------------------------------------------------------------
