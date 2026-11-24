@@ -1,0 +1,51 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< com.example.permit.verify:di-resolution >---------------
+[INFO] Building di-resolution 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ di-resolution ---
+[INFO] Deleting D:\study\onboarding-study-materials\verify\11-13\di-resolution\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ di-resolution ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-13\di-resolution\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ di-resolution ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ di-resolution ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-13\di-resolution\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ di-resolution ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ di-resolution ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.notice.NameFallbackTest
+parameter names seen by Spring: null
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'namedParamNoticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender [火 11月 24 15:39:30 JST 2026]
+===== no-param-names =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'namedParamNoticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender
+Caused by: org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender
+===== end no-param-names =====
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.233 s -- in com.example.permit.notice.NameFallbackTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.712 s
+[INFO] Finished at: 2026-11-24T15:39:30+09:00
+[INFO] ------------------------------------------------------------------------

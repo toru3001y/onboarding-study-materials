@@ -1,0 +1,75 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------< com.example.permit.verify:property-profile >-------------
+[INFO] Building property-profile 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ property-profile ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ property-profile ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ property-profile ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ property-profile ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ property-profile ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.notice.ActiveProfilesTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 15:45:10 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@e15b7e8, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@1b2abca6, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@6392827e, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@2ed2d9cb, org.springframework.test.context.support.DirtiesContextTestExecutionListener@d5b810e, org.springframework.test.context.event.EventPublishingTestExecutionListener@43dac38f] [火 11月 24 15:45:10 JST 2026]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in com.example.permit.notice.ActiveProfilesTest
+[INFO] Running com.example.permit.notice.ProfileInPropertiesFileTest
+[profile-in-file] property value=postal, active profiles=[postal], senders=[postalNoticeSender]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.example.permit.notice.ProfileInPropertiesFileTest
+[INFO] Running com.example.permit.notice.ProfileTest
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {} [火 11月 24 15:45:10 JST 2026]
+===== no-profile =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+===== end no-profile =====
+active=[], default=[default]
+web property sources (search order): [StubPropertySource {name='servletConfigInitParams'}, ServletContextPropertySource {name='servletContextInitParams'}, PropertiesPropertySource {name='systemProperties'}, SystemEnvironmentPropertySource {name='systemEnvironment'}]
+[WARNING] Tests run: 7, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.081 s -- in com.example.permit.notice.ProfileTest
+[INFO] Running com.example.permit.notice.PropertySourceTest
+no encoding : length=15 \u00E7\u0094\u00B3\u00E8\u00AB\u008B\u00E7\u00AE\u00A1\u00E7\u0090\u0086\u00E4\u00BF\u0082
+getRequiredProperty: java.lang.IllegalStateException: Required key 'notice.missing' not found
+UTF-8       : length=5 \u7533\u8ACB\u7BA1\u7406\u4FC2
+property sources (search order): [PropertiesPropertySource {name='systemProperties'}, SystemEnvironmentPropertySource {name='systemEnvironment'}, ResourcePropertySource {name='class path resource [notice.properties]'}]
+情報: Properties location [classpath:nothing.properties] not resolvable: class path resource [nothing.properties] cannot be opened because it does not exist [火 11月 24 15:45:10 JST 2026]
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanDefinitionStoreException: Failed to parse configuration class [com.example.permit.notice.PropertySourceTest$MissingFile]; nested exception is java.io.FileNotFoundException: class path resource [nothing.properties] cannot be opened because it does not exist [火 11月 24 15:45:10 JST 2026]
+===== missing-file =====
+org.springframework.beans.factory.BeanDefinitionStoreException: Failed to parse configuration class [com.example.permit.notice.PropertySourceTest$MissingFile]; nested exception is java.io.FileNotFoundException: class path resource [nothing.properties] cannot be opened because it does not exist
+Caused by: java.io.FileNotFoundException: class path resource [nothing.properties] cannot be opened because it does not exist
+===== end missing-file =====
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.example.permit.notice.PropertySourceTest
+[INFO] Running com.example.permit.notice.ValueTest
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'valueTest.Holder': Injection of autowired dependencies failed; nested exception is java.lang.IllegalArgumentException: Could not resolve placeholder 'notice.missing' in value "${notice.missing}" [火 11月 24 15:45:10 JST 2026]
+===== strict =====
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'valueTest.Holder': Injection of autowired dependencies failed; nested exception is java.lang.IllegalArgumentException: Could not resolve placeholder 'notice.missing' in value "${notice.missing}"
+Caused by: java.lang.IllegalArgumentException: Could not resolve placeholder 'notice.missing' in value "${notice.missing}"
+===== end strict =====
+lenient: senderName=Permit Office, missing=${notice.missing}, missingWithDefault=none
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.example.permit.notice.ValueTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.827 s
+[INFO] Finished at: 2026-11-24T15:45:10+09:00
+[INFO] ------------------------------------------------------------------------

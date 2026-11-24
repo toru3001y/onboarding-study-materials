@@ -1,0 +1,66 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< com.example.permit.verify:di-resolution >---------------
+[INFO] Building di-resolution 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ di-resolution ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-13\di-resolution\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ di-resolution ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ di-resolution ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-13\di-resolution\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ di-resolution ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ di-resolution ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.notice.NameFallbackTest
+parameter names seen by Spring: [postalNoticeSender]
+resolved: postal
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in com.example.permit.notice.NameFallbackTest
+[INFO] Running com.example.permit.notice.ResolutionTest
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender [火 11月 24 15:39:07 JST 2026]
+===== two =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender
+Caused by: org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected single matching bean but found 2: mailNoticeSender,postalNoticeSender
+===== end two =====
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'qualifiedNoticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Qualifier("postal")} [火 11月 24 15:39:07 JST 2026]
+===== qualifier-miss =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'qualifiedNoticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Qualifier("postal")}
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Qualifier("postal")}
+===== end qualifier-miss =====
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {} [火 11月 24 15:39:07 JST 2026]
+===== none =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+===== end none =====
+警告: Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: more than one 'primary' bean found among candidates: [mailNoticeSender, postalNoticeSender] [火 11月 24 15:39:07 JST 2026]
+===== two-primaries =====
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'noticeService': Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: more than one 'primary' bean found among candidates: [mailNoticeSender, postalNoticeSender]
+Caused by: org.springframework.beans.factory.NoUniqueBeanDefinitionException: No qualifying bean of type 'com.example.permit.notice.NoticeSender' available: more than one 'primary' bean found among candidates: [mailNoticeSender, postalNoticeSender]
+===== end two-primaries =====
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.example.permit.notice.ResolutionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.297 s
+[INFO] Finished at: 2026-11-24T15:39:07+09:00
+[INFO] ------------------------------------------------------------------------
