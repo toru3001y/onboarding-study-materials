@@ -1,0 +1,83 @@
+
+> vue-options@1.0.0 test
+> node --import ./test/setup.mjs --test --test-concurrency=1 "test/*.test.mjs"
+
+✔ computed は依存する data が変わるまで再計算しない。methods は呼ぶたびに実行する (2.0703ms)
+ℹ 作った直後：computed の実行回数 0
+ℹ 3回ずつ読んだあと：computed 1 回、methods 3 回
+ℹ schedules に1件足して2回読んだあと：computed 2 回
+✔ コンポーネントの data をオブジェクトで書くと警告が出て、data は空になる (0.6694ms)
+ℹ Vue.extend のあとの警告：1 件
+ℹ 警告：The "data" option should be a function that returns a per-instance value in component definitions.
+ℹ 警告：data functions should return an object: https://vuejs.org/v2/guide/components.html#data-Must-Be-a-Function
+✔ 作ったあとで足したプロパティはリアクティブにならない（computed が追いかけない） (0.2562ms)
+ℹ memo を足したあとの label：/undefined
+ℹ status を変えたあとの label：DONE/later
+✔ watch は作った時点では呼ばれない。immediate: true なら created より前に1回呼ばれる (2.0292ms)
+ℹ watch keyword (immediate) ["","undefined"]
+ℹ created
+✔ 値を変えた直後には呼ばれず、nextTick のあとで呼ばれる。同じ tick で2回変えると1回だけ呼ばれる (0.4728ms)
+ℹ 代入した直後の呼び出し回数：0
+ℹ nextTick のあと：["DONE",""]
+✔ 親子のライフサイクルフックが呼ばれる順番 (7.5052ms)
+ℹ 親.beforeCreate
+ℹ 親.created（$el=undefined、status="SCHEDULED"）
+ℹ ---- new Vue() のあと（$mount の前）
+ℹ 親.beforeMount
+ℹ 子.beforeCreate
+ℹ 子.created（$el=undefined、status=undefined）
+ℹ 子.beforeMount
+ℹ 子.mounted
+ℹ 親.mounted
+ℹ ---- $mount() のあと
+ℹ 親.beforeDestroy
+ℹ 子.beforeDestroy
+ℹ 子.destroyed
+ℹ 親.destroyed
+✔ 子が prop を書き換えると警告が出て、親が描き直すと親の値に戻る (11.5547ms)
+ℹ 子で書き換えたあと：子の表示 DONE、親の status SCHEDULED
+ℹ 警告：Avoid mutating a prop directly since the value will be overwritten whenever the parent component re-renders. Instead, use a data or computed property based on the prop's value. Prop being mutated: "status"
+ℹ 親が描き直したあと：子の表示 SCHEDULED
+✔ prop がオブジェクトのとき、子が中身を書き換えると親の状態も変わる（このとき警告は出るか） (8.7575ms)
+ℹ 子で schedule.status を書き換えたあと：親の schedules[0].status DONE、警告 0 件
+✔ $emit の第2引数は、親の methods の第1引数に渡る (8.0713ms)
+ℹ 親が受け取った値：[7]
+✔ イベント名は変換されない：$emit('cancelSchedule') は @cancel-schedule では受け取れない (7.5855ms)
+ℹ 受け取ったリスナー：["camel 7"]
+✔ props のオブジェクト記法：type が違うと警告、required の prop がないと警告 (1.6843ms)
+ℹ 警告：Invalid prop: type check failed for prop "schedule". Expected Object, got String with value "7".
+ℹ 警告：Missing required prop: "schedule"
+✔ 画面を開く：created → load → GET /api/review-schedules (30.0375ms)
+ℹ マウント直後の表示：読み込み中…
+ℹ ReviewScheduleList.load()
+ℹ GET /api/review-schedules
+ℹ 取り消すボタンの disabled：[false,false,true]
+✔ 状態を選ぶ：v-model → watch status → load → GET ?status=… (6.4189ms)
+ℹ ReviewScheduleList.load()
+ℹ GET /api/review-schedules?status=SCHEDULED
+✔ 取り消すを押す：子の onCancelClick → $emit('cancel', id) → 親の cancelSchedule → POST → load → GET (5.2496ms)
+ℹ ReviewScheduleRow.onCancelClick(Event(click))
+ℹ ReviewScheduleList.cancelSchedule(2)
+ℹ POST /api/review-schedules/2/cancel
+ℹ ReviewScheduleList.load()
+ℹ GET /api/review-schedules
+✔ API が 500 を返す：catch で errorMessage に入り、表の代わりにメッセージが出る (2.1939ms)
+ℹ 表示：審査予定を読み込めませんでした（HTTP 500）、表の有無：false
+✔ vue-template-compiler@2.6.12 の compile は ?. をエラーにしない (5.1017ms)
+ℹ errors：[]
+ℹ render：with(this){return _c('p',[_v(_s(schedule?.reviewDate))])}
+✔ vue-loader 15 と同じ compileTemplate（@vue/component-compiler-utils）では ?. で例外になる (6.7652ms)
+ℹ && で書いたとき：errors []
+ℹ ?. で書いたとき：SyntaxError: Unexpected token (1:71)
+✔ 完全ビルド（実行時にコンパイル）では、?. が読める JavaScript エンジンならそのまま動く (8.5374ms)
+ℹ schedule が null のとき：""
+ℹ schedule を入れたあと："2026-12-05"
+ℹ Node v24.14.0、Vue 2.6.12
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6918.5384

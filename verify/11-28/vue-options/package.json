@@ -1,0 +1,16 @@
+{
+  "name": "vue-options",
+  "version": "1.0.0",
+  "private": true,
+  "description": "11/28 の座学資料（Vue 2.6 の Options API）のコード例を vue@2.6.12 で確かめる",
+  "type": "module",
+  "scripts": {
+    "test": "node --import ./test/setup.mjs --test --test-concurrency=1 \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@vue/component-compiler-utils": "3.3.0",
+    "jsdom": "29.1.1",
+    "vue": "2.6.12",
+    "vue-template-compiler": "2.6.12"
+  }
+}

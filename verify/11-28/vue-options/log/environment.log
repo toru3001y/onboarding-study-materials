@@ -1,0 +1,27 @@
+$ node --version
+v24.14.0
+$ npm --version
+11.9.0
+$ npm ls --depth=0
+vue-options@1.0.0 (verify/11-28/vue-options)
+├── @vue/component-compiler-utils@3.3.0
+├── jsdom@29.1.1
+├── vue-template-compiler@2.6.12
+└── vue@2.6.12
+
+
+$ npm audit（要約のみ）
+# npm audit report
+postcss  <=8.5.22
+Severity: high
+PostCSS line return parsing error - https://github.com/advisories/GHSA-7fh5-64p2-3v2j
+PostCSS has XSS via Unescaped </style> in its CSS Stringify Output - https://github.com/advisories/GHSA-qx2v-qp2m-jg93
+PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments - https://github.com/advisories/GHSA-6g55-p6wh-862q
+PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset - https://github.com/advisories/GHSA-fxqj-rqcc-2cmp
+PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure - https://github.com/advisories/GHSA-r28c-9q8g-f849
+vue  2.0.0-alpha.1 - 2.7.16
+ReDoS vulnerability in vue package that is exploitable through inefficient regex evaluation in the parseHTML function - https://github.com/advisories/GHSA-5j4c-8p2g-v4jx
+vue-template-compiler  >=2.0.0
+Severity: moderate
+vue-template-compiler vulnerable to client-side Cross-Site Scripting (XSS) - https://github.com/advisories/GHSA-g3ch-rx76-35fx
+4 vulnerabilities (1 low, 2 moderate, 1 high)

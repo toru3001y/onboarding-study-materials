@@ -24,3 +24,6 @@ desktop.ini
 
 # Obsidian
 .obsidian/
+
+# verify/ の Node.js プロジェクトの依存パッケージ
+node_modules/
