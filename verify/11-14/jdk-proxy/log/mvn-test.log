@@ -1,0 +1,61 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------< com.example.permit.verify:jdk-proxy >-----------------
+[INFO] Building jdk-proxy 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jdk-proxy ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-14\jdk-proxy\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jdk-proxy ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jdk-proxy ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-14\jdk-proxy\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jdk-proxy ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ jdk-proxy ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.review.AnnotationTest
+status annotations at run time: []
+javac: ERROR line 3: 注釈型はこの種類の宣言に使用できません
+approve on interface: @com.example.permit.review.ReviewerOnly("\u627f\u8a8d")
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.349 s -- in com.example.permit.review.AnnotationTest
+[INFO] Running com.example.permit.review.ProxyTest
+===== naive =====
+java.lang.reflect.UndeclaredThrowableException
+Caused by: java.lang.reflect.InvocationTargetException
+Caused by: java.lang.IllegalArgumentException: unknown receipt number: X-1
+===== end naive =====
+sealed interface: java.lang.IllegalArgumentException: com.example.permit.review.ProxyTest$NoticeChannel is a sealed interface
+proxy class: jdk.proxy2.$Proxy10, superclass: java.lang.reflect.Proxy, interfaces: [interface com.example.permit.review.ReviewService], isProxyClass: true, handler: ReviewerOnlyHandler
+reject as APPLICANT (interface method only): passed through, calls=[ReviewService#reject]
+toString(): com.example.permit.review.ReviewServiceImpl@64e7619d, calls=[Object#toString, Object#hashCode]
+cast to impl: java.lang.ClassCastException: class jdk.proxy2.$Proxy10 cannot be cast to class com.example.permit.review.ReviewServiceImpl (jdk.proxy2.$Proxy10 is in module jdk.proxy2 of loader 'app'; com.example.permit.review.ReviewServiceImpl is in unnamed module of loader 'app')
+approveAll as APPLICANT: [R-0001:APPROVED, R-0002:APPROVED], calls=[ReviewService#approveAll]
+class instead of interface: java.lang.IllegalArgumentException: com.example.permit.review.NoticeWriter is not an interface
+approve as APPLICANT: java.lang.SecurityException: 承認 は審査担当者だけが実行できます（role=APPLICANT）
+reject as APPLICANT (look at target method): java.lang.SecurityException: 却下 は審査担当者だけが実行できます（role=APPLICANT）
+status via ReviewerOnlyHandler: java.lang.IllegalArgumentException: unknown receipt number: X-1
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.example.permit.review.ProxyTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.561 s
+[INFO] Finished at: 2026-11-24T16:00:40+09:00
+[INFO] ------------------------------------------------------------------------

@@ -24,6 +24,7 @@
 | 11/12（木） | 現場構成の再現 | [座学資料](materials/11-12_座学資料_現場構成の再現.md) | [演習問題](materials/11-12_演習問題_現場構成の再現.md) | [解答例](materials/11-12_解答例_現場構成の再現.md) |
 | 11/13（金）午前 | DI | [座学資料](materials/11-13_午前_座学資料_DI.md) | ― | ― |
 | 11/13（金）午後 | コンテキスト階層 | [座学資料](materials/11-13_午後_座学資料_コンテキスト階層.md) | ― | ― |
+| 11/14（土） | アノテーション・リフレクション・JDK プロキシ | [座学資料](materials/11-14_座学資料_アノテーション・リフレクション・JDKプロキシ.md) | ― | ― |
 
 11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
 
@@ -32,6 +33,7 @@
 | 11/13 | [verify/11-13/di-resolution](verify/11-13/di-resolution/) | コンストラクタインジェクション、`NoSuchBean`・`NoUnique` のログ、`@Primary`・`@Qualifier`、引数名での解決 |
 | 11/13 | [verify/11-13/property-profile](verify/11-13/property-profile/) | `@PropertySource`・`Environment`・`@Value`、文字コード、`@Profile` の指定方法 |
 | 11/13 | [verify/11-13/context-hierarchy](verify/11-13/context-hierarchy/) | Root と Servlet の親子、見える方向、二重スキャン（spring-test と Docker の Tomcat 9） |
+| 11/14 | [verify/11-14/jdk-proxy](verify/11-14/jdk-proxy/) | `@Retention`・`@Target`、注釈の見え方、`Proxy`・`InvocationHandler`、例外の包まれ方、インターフェースがないときの結果 |
 
 演習は、Eclipseのワークスペースにある別リポジトリのプロジェクトで行います。
 

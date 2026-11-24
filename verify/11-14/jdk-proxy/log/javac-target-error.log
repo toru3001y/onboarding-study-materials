@@ -1,0 +1,13 @@
+$ cat target/fielduse/FieldUse.java
+import com.example.permit.review.ReviewerOnly;
+class FieldUse {
+    @ReviewerOnly
+    String receiptNo;
+}
+
+$ javac -J-Duser.language=en -cp target/classes -d target/fielduse target/fielduse/FieldUse.java
+target\fielduse\FieldUse.java:3: error: annotation type not applicable to this kind of declaration
+    @ReviewerOnly
+    ^
+1 error
+exit=1

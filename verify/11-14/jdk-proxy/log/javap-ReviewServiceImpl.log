@@ -1,0 +1,8 @@
+   #65 = Utf8               RuntimeVisibleAnnotations
+   #66 = Utf8               Lcom/example/permit/review/ReviewerOnly;
+   #71 = Utf8               RuntimeInvisibleAnnotations
+   #72 = Utf8               Lcom/example/permit/review/ReviewerOnlyNoRetention;
+    RuntimeVisibleAnnotations:
+        com.example.permit.review.ReviewerOnly(
+    RuntimeInvisibleAnnotations:
+        com.example.permit.review.ReviewerOnlyNoRetention
