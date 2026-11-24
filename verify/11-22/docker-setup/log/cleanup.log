@@ -1,0 +1,17 @@
+# 実測用の一時リソースの削除 2026-11-25T00:23:51+09:00
+
+$ docker stop study-tomcat-check study-postgres-check
+study-tomcat-check
+study-postgres-check
+$ docker rm study-tomcat-check study-postgres-check
+study-tomcat-check
+study-postgres-check
+$ docker volume rm study-postgres-check-data
+study-postgres-check-data
+
+$ docker ps -a --filter name=study- --format "{{.Names}} {{.Status}}"
+study-postgres Exited (0) 39 minutes ago
+study-tomcat Exited (143) 7 hours ago
+linux_study-app-1 Exited (137) 2 years ago
+$ docker volume ls --filter name=study- --format "{{.Name}}"
+(end)

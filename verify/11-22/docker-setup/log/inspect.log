@@ -1,0 +1,32 @@
+# イメージと、いまある study-postgres・study-tomcat の設定 2026-11-25T00:31:22
+
+### 1. postgres:14.2 のデータの置き場所
+PS> docker image inspect postgres:14.2 --format "Volumes={{json .Config.Volumes}}"; （Env から PGDATA・PG_VERSION だけ）
+Volumes={"/var/lib/postgresql/data":{}}
+PG_VERSION=14.2-1.pgdg110+1
+PGDATA=/var/lib/postgresql/data
+
+### 2. tomcat:9.0-jdk17-temurin の起動コマンドと作業フォルダ
+PS> docker image inspect tomcat:9.0-jdk17-temurin --format "Cmd={{json .Config.Cmd}} WorkingDir={{.Config.WorkingDir}} ExposedPorts={{json .Config.ExposedPorts}}"
+Cmd=["catalina.sh","run"] WorkingDir=/usr/local/tomcat ExposedPorts={"8080/tcp":{}}
+
+### 3. いまある study-postgres（11/16 に作成）のポートとボリューム
+PS> docker inspect study-postgres --format "Ports={{json .HostConfig.PortBindings}}"; docker inspect study-postgres --format "{{range .Mounts}}Type={{.Type}} Name={{.Name}} Destination={{.Destination}}{{end}}"
+Ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55432"}]}
+Type=volume Name=f02d0c12437907e0aa3e48178aee2553602a2d06257fd98a5b561c1f86ec0b26 Destination=/var/lib/postgresql/data
+
+
+### 4. いまある study-tomcat（11/13 に作成）のポートとボリューム
+PS> docker inspect study-tomcat --format "Ports={{json .HostConfig.PortBindings}} Mounts={{json .Mounts}}"
+Ports={"8080/tcp":[{"HostIp":"","HostPort":"8080"}]} Mounts=[]
+
+### 5. 資料 3.2 の待ち方（study-postgres を docker start した直後に実行）
+PS> docker start study-postgres; do { Start-Sleep 1; docker exec study-postgres pg_isready -h 127.0.0.1 -U postgres } until ($LASTEXITCODE -eq 0)
+study-postgres
+127.0.0.1:5432 - accepting connections
+（ループ 1 回）
+
+### 6. Docker が使える状態か
+PS> docker version --format "Client={{.Client.Version}} Server={{.Server.Version}} {{.Server.Os}}/{{.Server.Arch}}"; docker context show
+Client=29.9.3 Server=29.9.3 linux/amd64
+desktop-linux

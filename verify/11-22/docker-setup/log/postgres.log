@@ -1,0 +1,130 @@
+# study-postgres-check の実測 2026-11-25T00:19:59
+
+### 1. 起動（名前付きボリューム、127.0.0.1:55433）
+PS> docker run -d --name study-postgres-check -e POSTGRES_PASSWORD=$env:STUDY_PG_PASSWORD -e POSTGRES_DB=study -p 127.0.0.1:55433:5432 -v study-postgres-check-data:/var/lib/postgresql/data postgres:14.2
+acaa468562e3955ac787c7627ea8dec921f8b4fad08d8c2d2ced5a94c5b021bc
+
+（TCP で接続できるまで待った：2 秒、成功=True）
+
+### 2. 初期化のログ（docker logs の要点）
+PS> docker logs study-postgres-check   # 要点だけ抜き出し
+initdb: warning: enabling "trust" authentication for local connections
+--auth-local and --auth-host, the next time you run initdb.
+2026-11-24 15:20:01.674 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-24 15:20:01.674 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-24 15:20:01.679 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-24 15:20:01.693 UTC [1] LOG:  database system is ready to accept connections
+2026-11-24 15:20:01.228 UTC [54] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-24 15:20:01.243 UTC [54] LOG:  database system is ready to accept connections
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+PostgreSQL init process complete; ready for start up.
+
+### 3. コンテナの中から psql（パスワードなし）
+PS> docker exec study-postgres-check psql -U postgres -d study -c "select version()"
+                                                           version                                                           
+-----------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 14.2 (Debian 14.2-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+(1 row)
+
+
+### 4. TCP で接続（パスワードあり）
+PS> docker exec -e PGPASSWORD=$env:STUDY_PG_PASSWORD study-postgres-check psql -h 127.0.0.1 -U postgres -d study -c "select current_user, current_database()"
+ current_user | current_database 
+--------------+------------------
+ postgres     | study
+(1 row)
+
+
+### 5. TCP で接続（間違ったパスワード）
+PS> docker exec -e PGPASSWORD=wrong-password study-postgres-check psql -h 127.0.0.1 -U postgres -d study -c "select 1"
+ ?column? 
+----------
+        1
+(1 row)
+
+
+### 6. pg_hba.conf の有効な行と password_encryption
+PS> docker exec study-postgres-check sh -c "grep -v '^#' /var/lib/postgresql/data/pg_hba.conf | grep -v '^\s*$'"; docker exec study-postgres-check psql -U postgres -tAc "show password_encryption"
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            trust
+host    all             all             ::1/128                 trust
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            trust
+host    replication     all             ::1/128                 trust
+host all all all scram-sha-256
+scram-sha-256
+
+### 7. データを入れる
+PS> docker exec study-postgres-check psql -U postgres -d study -c "create table study_check(...); insert into study_check values (1, 'before recreate');"
+INSERT 0 1
+
+（注）5 は、コンテナの中の 127.0.0.1 が trust（6 の pg_hba.conf）なので、パスワードを確かめていない。パスワードの確認は 8・9 のように、ホストから接続して行う
+
+（8・9 は、ホストの psql のメッセージを英語にするため $env:LC_MESSAGES = 'C' を設定して実行した）
+
+### 8. ホストの psql（PostgreSQL 17 に付属）から 127.0.0.1:55433 に接続（正しいパスワード）
+PS> $env:PGPASSWORD = $env:STUDY_PG_PASSWORD; & 'C:\Program Files\PostgreSQL\17\bin\psql.exe' -h 127.0.0.1 -p 55433 -U postgres -d study -c "select current_user, inet_server_addr(), version()"; Remove-Item Env:PGPASSWORD
+ current_user | inet_server_addr |                                                           version                                                           
+--------------+------------------+-----------------------------------------------------------------------------------------------------------------------------
+ postgres     | 172.17.0.2       | PostgreSQL 14.2 (Debian 14.2-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+(1 row)
+
+exit code: 0
+
+### 9. ホストの psql から接続（間違ったパスワード）
+PS> $env:PGPASSWORD = 'wrong-password'; & 'C:\Program Files\PostgreSQL\17\bin\psql.exe' -h 127.0.0.1 -p 55433 -U postgres -d study -c "select 1"; Remove-Item Env:PGPASSWORD
+psql: error: connection to server at "127.0.0.1", port 55433 failed: FATAL:  password authentication failed for user "postgres"
+exit code: 2
+
+### 10. 停止と再開（コンテナはそのまま）
+PS> docker stop study-postgres-check; docker ps -a --filter name=study-postgres-check --format "{{.Names}} {{.Status}}"; docker start study-postgres-check
+study-postgres-check
+study-postgres-check Exited (0) Less than a second ago
+study-postgres-check
+（pg_isready まで 0 秒）
+
+### 11. 再開後もデータがある
+PS> docker exec study-postgres-check psql -U postgres -d study -c "select * from study_check"
+ id |      note       
+----+-----------------
+  1 | before recreate
+(1 row)
+
+
+### 12. 作り直し：コンテナを削除（-v を付けない。名前付きボリュームは残る）
+PS> docker stop study-postgres-check; docker rm study-postgres-check; docker volume ls --filter name=study-postgres-check --format "{{.Name}}"
+study-postgres-check
+study-postgres-check
+study-postgres-check-data
+
+### 13. 同じボリュームで、別の POSTGRES_PASSWORD を渡して作り直す
+PS> docker run -d --name study-postgres-check -e POSTGRES_PASSWORD=changed-password -e POSTGRES_DB=study -p 127.0.0.1:55433:5432 -v study-postgres-check-data:/var/lib/postgresql/data postgres:14.2
+54457392fededf336cefc39f07ad70580fbea8a15368272d5a72af8eb883dbab
+（pg_isready まで 0 秒）
+
+### 14. 作り直したあとの起動ログ（初期化が走ったか）
+PS> docker logs study-postgres-check   # 要点だけ抜き出し
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-11-24 15:21:02.597 UTC [1] LOG:  database system is ready to accept connections
+
+### 15. データが残っている
+PS> docker exec study-postgres-check psql -U postgres -d study -c "select * from study_check"
+ id |      note       
+----+-----------------
+  1 | before recreate
+(1 row)
+
+
+### 16. 新しく渡したパスワードで接続
+PS> $env:PGPASSWORD = 'changed-password'; & 'C:\Program Files\PostgreSQL\17\bin\psql.exe' -h 127.0.0.1 -p 55433 -U postgres -d study -c "select 1"; Remove-Item Env:PGPASSWORD
+psql: error: connection to server at "127.0.0.1", port 55433 failed: FATAL:  password authentication failed for user "postgres"
+exit code: 2
+
+### 17. 最初のパスワードで接続
+PS> $env:PGPASSWORD = $env:STUDY_PG_PASSWORD; & 'C:\Program Files\PostgreSQL\17\bin\psql.exe' -h 127.0.0.1 -p 55433 -U postgres -d study -c "select 1"; Remove-Item Env:PGPASSWORD
+ ?column? 
+----------
+        1
+(1 row)
+
+exit code: 0

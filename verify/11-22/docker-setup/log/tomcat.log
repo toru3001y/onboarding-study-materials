@@ -1,0 +1,116 @@
+# study-tomcat-check の実測 2026-11-25T00:21:23
+
+（注）「N 秒で 200」などの N は、1秒おきに curl.exe で確かめたループの回数。1回の curl.exe が応答を待って止まることがあるので、実際にかかった時間ではない。実際の時間は docker logs の時刻（7・16）で見る
+
+### 1. イメージの版（タグ 9.0-jdk17-temurin は中身が更新される）
+PS> docker image inspect tomcat:9.0-jdk17-temurin --format "{{index .RepoDigests 0}} created={{.Created}}"; docker image inspect tomcat:9.0-jdk17-temurin --format "{{range .Config.Env}}{{println .}}{{end}}"
+tomcat@sha256:3a78549294409e66975d1a02507be2dc42561877d52f8dbe62f0fca196d199d6 created=2026-11-20T18:05:34.518429158Z
+JAVA_HOME=/opt/java/openjdk
+JAVA_VERSION=jdk-17.0.21.1+2
+CATALINA_HOME=/usr/local/tomcat
+TOMCAT_VERSION=9.0.124
+
+### 2. 起動（127.0.0.1:18080）
+PS> docker run -d --name study-tomcat-check -p 127.0.0.1:18080:8080 tomcat:9.0-jdk17-temurin
+8d78836754f8999d14c9fed52d71ee316f65b2ed1a06a456863e0b3125643928
+（/ が 404 を返すまで：1 秒で 404）
+
+### 3. webapps は空、見本は webapps.dist にある
+PS> docker exec study-tomcat-check ls -la /usr/local/tomcat/webapps; docker exec study-tomcat-check ls /usr/local/tomcat/webapps.dist
+total 12
+drwxr-xr-x 2 root root 4096 Nov 20 18:05 .
+drwxr-xr-x 1 root root 4096 Nov 20 18:05 ..
+ROOT
+docs
+examples
+host-manager
+manager
+
+### 4. 何も置いていない状態で / と /permit-app/hello
+PS> curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:18080/ ; 同じく /permit-app/hello
+/ -> 404
+/permit-app/hello -> 404
+
+### 5. WAR をコンテナの webapps に写す（permit-app の target にある WAR。ビルドはしていない）
+PS> docker cp C:\pleiades\2026-09\workspace\permit-app\target\permit-app.war study-tomcat-check:/usr/local/tomcat/webapps/permit-app.war
+permit-app.war 6120197 bytes, 更新 2026-11-13T13:49:03
+（/permit-app/hello が 200 を返すまで：11 秒で 200）
+
+### 6. /permit-app/hello の応答
+PS> curl.exe -s -i http://127.0.0.1:18080/permit-app/hello
+HTTP/1.1 200 
+Content-Type: text/plain;charset=ISO-8859-1
+Content-Length: 5
+Date: Tue, 24 Nov 2026 15:21:36 GMT
+
+hello
+
+### 7. 自動配備のログ（docker logs の要点）
+PS> docker logs study-tomcat-check   # 要点だけ抜き出し
+24-Nov-2026 15:21:24.202 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/9.0.124
+24-Nov-2026 15:21:24.207 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+24-Nov-2026 15:21:24.565 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+24-Nov-2026 15:21:24.579 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [66] milliseconds
+24-Nov-2026 15:21:34.571 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/usr/local/tomcat/webapps/permit-app.war]
+24-Nov-2026 15:21:35.925 INFO [Catalina-utility-2] org.springframework.web.servlet.FrameworkServlet.initServletBean Completed initialization in 310 ms
+24-Nov-2026 15:21:35.934 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/usr/local/tomcat/webapps/permit-app.war] has finished in [1,362] ms
+
+### 8. WAR が展開された
+PS> docker exec study-tomcat-check ls /usr/local/tomcat/webapps
+permit-app
+permit-app.war
+
+### 9. 停止と再開（コンテナはそのまま）
+PS> docker stop study-tomcat-check; docker ps -a --filter name=study-tomcat-check --format "{{.Names}} {{.Status}}"; docker start study-tomcat-check
+study-tomcat-check
+study-tomcat-check Exited (143) Less than a second ago
+study-tomcat-check
+（/permit-app/hello が 200 を返すまで：1 秒で 200）
+
+### 10. 再開後も WAR は残っている
+PS> docker exec study-tomcat-check ls /usr/local/tomcat/webapps; curl.exe -s -w " (%{http_code})" http://127.0.0.1:18080/permit-app/hello
+permit-app
+permit-app.war
+hello (200)
+
+### 11. 作り直し：コンテナを削除して、同じコマンドで起動し直す
+PS> docker stop study-tomcat-check; docker rm study-tomcat-check; docker run -d --name study-tomcat-check -p 127.0.0.1:18080:8080 tomcat:9.0-jdk17-temurin
+study-tomcat-check
+study-tomcat-check
+8868c64ab84dd376441ea83be03548a0ef2207ccc6ce01daecf9c23f2cf3e63e
+（/ が 404 を返すまで：1 秒で 404。さらに自動配備の確認の間隔より長く 15 秒待った）
+
+### 12. 作り直すと WAR は消えている
+PS> docker exec study-tomcat-check ls -la /usr/local/tomcat/webapps; curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:18080/permit-app/hello
+total 12
+drwxr-xr-x 2 root root 4096 Nov 20 18:05 .
+drwxr-xr-x 1 root root 4096 Nov 20 18:05 ..
+/permit-app/hello -> 404
+
+（13〜15 は、ホストのフォルダ <ホストのフォルダ> に WAR をコピーしておき、webapps にバインドマウントした。フォルダの実際のパスは Claude Code の作業用フォルダ）
+
+### 13. 作り直し：ホストのフォルダを webapps にバインドマウントして起動
+PS> docker stop study-tomcat-check; docker rm study-tomcat-check; docker run -d --name study-tomcat-check -p 127.0.0.1:18080:8080 -v "<ホストのフォルダ>:/usr/local/tomcat/webapps" tomcat:9.0-jdk17-temurin
+study-tomcat-check
+study-tomcat-check
+55e1bfdad43c8aeeecd63945c6976300aa5e44dccb888a7bfef59350331f512f
+（/permit-app/hello が 200 を返すまで：1 秒で 200）
+
+### 14. 応答と、ホストのフォルダの中身（Tomcat が展開したフォルダがホスト側にできる）
+PS> curl.exe -s -w " (%{http_code})" http://127.0.0.1:18080/permit-app/hello; Get-ChildItem <ホストのフォルダ>
+hello (200)
+permit-app
+permit-app.war
+
+### 15. もう一度作り直しても、docker cp なしで応答する
+PS> docker stop study-tomcat-check; docker rm study-tomcat-check; docker run -d ...（13 と同じ）
+study-tomcat-check
+study-tomcat-check
+4593412d501d0e8fbcd095bd60f56dca302579911c05e226d5ded39575402783
+（/permit-app/hello が 200 を返すまで：1 秒で 200）
+
+### 16. 作り直したあとの起動ログ（展開済みのフォルダを配備した）
+PS> docker logs study-tomcat-check   # 要点だけ抜き出し
+24-Nov-2026 15:22:55.572 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/usr/local/tomcat/webapps/permit-app.war]
+24-Nov-2026 15:23:13.648 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/usr/local/tomcat/webapps/permit-app.war] has finished in [18,076] ms
+24-Nov-2026 15:23:13.659 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [18133] milliseconds

@@ -1,0 +1,35 @@
+# WAR を置き直したときの再配備 2026-11-25T00:25:35
+（N 回目は1秒おきの確認の回数。実際の時間は docker logs の時刻で見る）
+
+### 1. 起動して WAR を置く
+PS> docker run -d --name study-tomcat-check -p 127.0.0.1:18080:8080 tomcat:9.0-jdk17-temurin; docker cp <permit-app の WAR> study-tomcat-check:/usr/local/tomcat/webapps/permit-app.war
+c48bebe91846a097386af54e5703aa3ceb7ddd803605b3fa2f2f6553b25d4dc2
+（/permit-app/hello が 200：11 回目で 200）
+
+### 2. コンテナの中の WAR の更新日時（docker cp は元のファイルの更新日時を保つか）
+PS> (Get-Item <WAR>).LastWriteTimeUtc; docker exec study-tomcat-check stat -c "%y" /usr/local/tomcat/webapps/permit-app.war
+2026-11-13 04:49:03 UTC（ホストの WAR）
+2026-11-13 04:49:03.000000000 +0000（コンテナの中の WAR）
+
+### 3. 同じ WAR をもう一度 docker cp して 25 秒待つ
+PS> docker cp <同じ WAR> study-tomcat-check:/usr/local/tomcat/webapps/permit-app.war; Start-Sleep 25; docker logs study-tomcat-check | 配備のログだけ
+24-Nov-2026 15:25:46.811 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/usr/local/tomcat/webapps/permit-app.war]
+24-Nov-2026 15:25:48.384 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/usr/local/tomcat/webapps/permit-app.war] has finished in [1,572] ms
+
+### 4. 更新日時が新しい WAR（中身は同じ。コピーして更新日時を今にした）を docker cp して 25 秒待つ
+PS> Copy-Item <WAR> <コピー先>; (Get-Item <コピー先>).LastWriteTime = Get-Date; docker cp <コピー先> study-tomcat-check:/usr/local/tomcat/webapps/permit-app.war; Start-Sleep 25; docker logs study-tomcat-check | 配備のログだけ
+2026-11-24 15:26:15.000000000 +0000（コンテナの中の WAR）
+24-Nov-2026 15:25:46.811 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/usr/local/tomcat/webapps/permit-app.war]
+24-Nov-2026 15:25:48.384 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/usr/local/tomcat/webapps/permit-app.war] has finished in [1,572] ms
+24-Nov-2026 15:26:18.390 INFO [Catalina-utility-1] org.apache.catalina.startup.HostConfig.undeploy Undeploying context [/permit-app]
+24-Nov-2026 15:26:18.411 INFO [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [/usr/local/tomcat/webapps/permit-app.war]
+24-Nov-2026 15:26:19.316 INFO [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [/usr/local/tomcat/webapps/permit-app.war] has finished in [905] ms
+
+### 5. 応答
+PS> curl.exe -s -w " (%{http_code})" http://127.0.0.1:18080/permit-app/hello
+hello (200)
+
+### 6. 後片付け（実測用の一時コンテナ）
+PS> docker stop study-tomcat-check; docker rm study-tomcat-check
+study-tomcat-check
+study-tomcat-check

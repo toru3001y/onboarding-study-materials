@@ -1,0 +1,34 @@
+# Windows のシェルで詰まりやすい点 2026-11-25T00:23:29+09:00
+
+### 1. Git Bash でコンテナの中のパスを渡す（何もしない場合）
+$ docker exec study-tomcat-check ls /usr/local/tomcat/webapps
+ls: cannot access 'C:/Program Files/Git/usr/local/tomcat/webapps': No such file or directory
+exit code: 2
+
+### 2. Git Bash で MSYS_NO_PATHCONV=1 を付ける
+$ MSYS_NO_PATHCONV=1 docker exec study-tomcat-check ls /usr/local/tomcat/webapps
+permit-app
+permit-app.war
+exit code: 0
+
+### 3. Git Bash の版
+GNU bash, version 5.2.37(1)-release (x86_64-pc-msys)
+
+### 4. Windows PowerShell 5.1 と PowerShell 7 で curl が何を指すか
+PS> powershell.exe -NoProfile -Command "$PSVersionTable.PSVersion.ToString(); Get-Command curl | Format-List CommandType,Name,Definition"
+5.1.26100.9818
+CommandType : Alias
+Name        : curl
+Definition  : Invoke-WebRequest
+PS> pwsh -NoProfile -Command "$PSVersionTable.PSVersion.ToString(); Get-Command curl | Format-List CommandType,Name,Definition"
+7.6.10
+CommandType : Application
+Name        : curl.exe
+Definition  : C:\WINDOWS\system32\curl.exe
+
+### 5. 使用中のポート（このPCで LISTEN していたもの。5432 はホストに入っている PostgreSQL 17 の postgres プロセス）
+PS> Get-NetTCPConnection -State Listen | Where-Object LocalPort -in 5432,55432,55433,8080,18080
+:::5432 pid=6328 postgres
+127.0.0.1:55433 pid=12740 com.docker.backend
+127.0.0.1:18080 pid=12740 com.docker.backend
+0.0.0.0:5432 pid=6328 postgres

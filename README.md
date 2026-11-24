@@ -34,6 +34,7 @@
 | 11/19（木）午前 | JUnit 5 | [座学資料](materials/11-19_午前_座学資料_JUnit5.md) | ― | ― |
 | 11/19（木）午後 | Mockito とスタブ | [座学資料](materials/11-19_午後_座学資料_Mockitoとスタブ.md) | ― | ― |
 | 11/20（金） | Spring TestContext・MockMvc | [座学資料](materials/11-20_座学資料_TestContextとMockMvc.md) | ― | ― |
+| 11/22（日） | Docker の準備（postgres・tomcat） | [座学資料](materials/11-22_座学資料_Docker準備.md) | ― | ― |
 
 11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
 
@@ -50,6 +51,7 @@
 | 11/18 | [verify/11-18/mvc-advice](verify/11-18/mvc-advice/) | 例外の種類ごとに拾うハンドラー、Filter・Interceptor の呼び出し順、CORS、`CharacterEncodingFilter`、スタックトレース（MockMvc と Docker の Tomcat 9） |
 | 11/19 | [verify/11-19/junit-mockito](verify/11-19/junit-mockito/) | `@Nested` とライフサイクルの順、`assertThrows`、引数ソース、Mockito の既定値・厳格なスタブ・`@InjectMocks`、タイムアウトのスタブ、モックの戻り値だけを確かめるテスト（Mockito 4.5.1） |
 | 11/20 | [verify/11-20/test-context](verify/11-20/test-context/) | コンテキストのキャッシュが再利用・作り直しになる条件（ログで確認）、テストへの注入、`standaloneSetup` と `webAppContextSetup` での `@ControllerAdvice`・Interceptor・日付の設定の違い、キャッシュされたモックの Bean の状態 |
+| 11/22 | [verify/11-22/docker-setup](verify/11-22/docker-setup/) | `postgres:14.2` の環境変数が効く条件と psql の認証、`tomcat:9.0-jdk17-temurin` の WAR の置き場所と URL、起動・停止・作り直しで残るもの、WAR の置き直しと再配備、Windows のシェルの違い（Maven ではない。ログと README だけ） |
 
 演習は、Eclipseのワークスペースにある別リポジトリのプロジェクトで行います。
 
