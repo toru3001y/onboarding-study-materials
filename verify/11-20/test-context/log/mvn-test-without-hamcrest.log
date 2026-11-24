@@ -1,0 +1,52 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-context >---------------
+[INFO] Building test-context 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-context ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-20\test-context\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-context ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ test-context ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ test-context ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug release 17] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[63,28] org.hamcrest.Matcherにアクセスできません
+  org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[62,28] org.hamcrest.Matcherにアクセスできません
+  org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[62,51] org.hamcrest.Matcherにアクセスできません
+  org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.683 s
+[INFO] Finished at: 2026-11-24T23:31:25+09:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project test-context: Compilation failure: Compilation failure: 
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[63,28] org.hamcrest.Matcherにアクセスできません
+[ERROR]   org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[62,28] org.hamcrest.Matcherにアクセスできません
+[ERROR]   org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-20/test-context/src/test/java/com/example/permit/verify/mvc/StandaloneSetupTest.java:[62,51] org.hamcrest.Matcherにアクセスできません
+[ERROR]   org.hamcrest.Matcherのクラス・ファイルが見つかりません
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

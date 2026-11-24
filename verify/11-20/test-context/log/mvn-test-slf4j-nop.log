@@ -1,0 +1,120 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-context >---------------
+[INFO] Building test-context 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/2.1/hamcrest-2.1.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/2.1/hamcrest-2.1.pom (1.1 kB at 4.4 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest/2.1/hamcrest-2.1.jar (123 kB at 1.9 MB/s)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-context ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-20\test-context\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-context ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ test-context ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ test-context ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 25 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ test-context ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.verify.cache.C01RootWebATest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[bean] InMemoryReviewScheduleService を生成 2123533871
+[INFO] org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.3.Final
+[ctx] C01RootWebATest -> context=1171802656 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.887 s -- in com.example.permit.verify.cache.C01RootWebATest
+[INFO] Running com.example.permit.verify.cache.C02RootWebBTest
+[ctx] C02RootWebBTest -> context=1171802656 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.example.permit.verify.cache.C02RootWebBTest
+[INFO] Running com.example.permit.verify.cache.C03WebRootOrderTest
+[bean] InMemoryReviewScheduleService を生成 1446511153
+[ctx] C03WebRootOrderTest -> context=723689932 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.example.permit.verify.cache.C03WebRootOrderTest
+[INFO] Running com.example.permit.verify.cache.C04NonWebRootTest
+[bean] InMemoryReviewScheduleService を生成 459030111
+[ctx] C04NonWebRootTest -> context=295466076 (GenericApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.example.permit.verify.cache.C04NonWebRootTest
+[INFO] Running com.example.permit.verify.cache.C05WebRootOnlyTest
+[bean] InMemoryReviewScheduleService を生成 639690519
+[ctx] C05WebRootOnlyTest -> context=663119869 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.example.permit.verify.cache.C05WebRootOnlyTest
+[INFO] Running com.example.permit.verify.cache.C06ProfileTest
+[bean] InMemoryReviewScheduleService を生成 580965610
+[ctx] C06ProfileTest -> context=1744032146 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.example.permit.verify.cache.C06ProfileTest
+[INFO] Running com.example.permit.verify.cache.C07PropertyTest
+[bean] InMemoryReviewScheduleService を生成 2130520253
+[ctx] C07PropertyTest -> context=1758876146 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in com.example.permit.verify.cache.C07PropertyTest
+[INFO] Running com.example.permit.verify.cache.C08DirtiesTest
+[ctx] C08DirtiesTest -> context=1171802656 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.example.permit.verify.cache.C08DirtiesTest
+[INFO] Running com.example.permit.verify.cache.C09AfterDirtiesTest
+[bean] InMemoryReviewScheduleService を生成 1626800713
+[ctx] C09AfterDirtiesTest -> context=1857126088 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.example.permit.verify.cache.C09AfterDirtiesTest
+[INFO] Running com.example.permit.verify.cache.C10HierarchyATest
+[ctx] C10HierarchyATest -> context=790432700 (GenericWebApplicationContext), parent=663119869
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.example.permit.verify.cache.C10HierarchyATest
+[INFO] Running com.example.permit.verify.cache.C11HierarchyBTest
+[ctx] C11HierarchyBTest -> context=790432700 (GenericWebApplicationContext), parent=663119869
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.example.permit.verify.cache.C11HierarchyBTest
+[INFO] Running com.example.permit.verify.cache.C12InheritedTest
+[ctx] C12InheritedTest -> context=1857126088 (GenericWebApplicationContext), parent=null
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.example.permit.verify.cache.C12InheritedTest
+[INFO] Running com.example.permit.verify.inject.InjectionStylesTest
+[inject] 三つの方法で同じBeanが渡る(ReviewScheduleService) context=295466076
+[inject] field=459030111, constructor=459030111, parameter=459030111
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.example.permit.verify.inject.InjectionStylesTest
+[INFO] Running com.example.permit.verify.mock.M01StubTest
+[bean] モックの ReviewScheduleService を生成 1287658623
+[M01 GET] status=200, X-Trace=interceptor, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":"2026-11-20","reviewer":"sato"}
+[mock] M01 のモック=1287658623
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.574 s -- in com.example.permit.verify.mock.M01StubTest
+[INFO] Running com.example.permit.verify.mock.M02NoStubTest
+[mock] M02 のモック=1287658623、M02 が何もしないうちに記録されている呼び出し=[reviewScheduleService.find(1L);]
+[M02 GET（スタブなし）] status=200, X-Trace=interceptor, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":"2026-11-20","reviewer":"sato"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.example.permit.verify.mock.M02NoStubTest
+[INFO] Running com.example.permit.verify.mock.M03ResetTest
+[M03 GET（reset 後）] status=404, X-Trace=interceptor, resolvedException=null, body=
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.example.permit.verify.mock.M03ResetTest
+[INFO] Running com.example.permit.verify.mvc.StandaloneSetupTest
+[standalone+advice 入力エラー] status=400, X-Trace=null, resolvedException=MethodArgumentNotValidException, body={"code":"INVALID_INPUT","errors":[{"code":"Pattern","field":"receiptNo"},{"code":"NotNull","field":"reviewDate"},{"code":"NotBlank","field":"reviewer"}]}
+[standalone 業務例外] perform が投げた例外=NestedServletException, cause=ReviewerUnavailableException
+[standalone GET] status=200, X-Trace=null, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"}
+[standalone+interceptor+converter GET] status=200, X-Trace=interceptor, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":"2026-11-20","reviewer":"sato"}
+[standalone+advice 業務例外] status=409, X-Trace=null, resolvedException=ReviewerUnavailableException, body={"code":"REVIEWER_UNAVAILABLE","reviewer":"tanaka"}
+[standalone 入力エラー] status=400, X-Trace=null, resolvedException=MethodArgumentNotValidException, body=
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.228 s -- in com.example.permit.verify.mvc.StandaloneSetupTest
+[INFO] Running com.example.permit.verify.mvc.WebAppContextSetupTest
+[webAppContext GET] status=200, X-Trace=interceptor, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":"2026-11-20","reviewer":"sato"}
+[webAppContext 入力エラー] status=400, X-Trace=interceptor, resolvedException=MethodArgumentNotValidException, body={"code":"INVALID_INPUT","errors":[{"code":"Pattern","field":"receiptNo"},{"code":"NotNull","field":"reviewDate"},{"code":"NotBlank","field":"reviewer"}]}
+[webAppContext GET 2] status=404, X-Trace=interceptor, resolvedException=null, body=
+[webAppContext 業務例外] status=409, X-Trace=interceptor, resolvedException=ReviewerUnavailableException, body={"code":"REVIEWER_UNAVAILABLE","reviewer":"tanaka"}
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.example.permit.verify.mvc.WebAppContextSetupTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.593 s
+[INFO] Finished at: 2026-11-24T23:31:41+09:00
+[INFO] ------------------------------------------------------------------------
