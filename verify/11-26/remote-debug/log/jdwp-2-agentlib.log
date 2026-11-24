@@ -1,0 +1,33 @@
+## 1. -agentlib:jdwp で、待ち受けるアドレスを *:8000 にする（JAVA_OPTS で渡す）
+removed study-tomcat（1 の形）
+$ docker run -d --name study-tomcat -p 127.0.0.1:8080:8080 -p 127.0.0.1:8000:8000 -v <target>:/opt/wars:ro -e JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000" tomcat:9.0-jdk17-temurin
+
+## 2. docker logs のうち JDWP に関わる行
+2:Listening for transport dt_socket at address: 8000
+23:24-Nov-2026 17:40:20.339 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000
+
+## 3. コンテナの中で待ち受けているアドレス（1F40 = 8000、0A = LISTEN）
+/proc/net/tcp6:   1: 00000000000000000000000000000000:1F40 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2018270 1 0000000000000000 100 0 0 10 0
+
+## 4. ホストの jdb で -attach 127.0.0.1:8000（Windows なので共有メモリになる）
+java.io.IOException: shmemBase_attach failed: ?w?????t?@?C
+	at jdk.jdi/com.sun.tools.jdi.SharedMemoryTransportService.attach0(Native Method)
+
+## 5. ホストの jdb で、ソケットのコネクタを名指しする
+$ jdb -connect com.sun.jdi.SocketAttach:hostname=127.0.0.1,port=8000
+（ホストの jdb の出力は CP932 なので、iconv で UTF-8 に変換して取り直した）
+捕捉されないjava.lang.Throwableの設定
+遅延した捕捉されないjava.lang.Throwableの設定
+jdbの初期化中...
+> グループsystem:
+  (java.lang.ref.Reference$ReferenceHandler)4936  Reference Handler           は実行中です
+  (java.lang.ref.Finalizer$FinalizerThread)4937   Finalizer                   は条件を待機中です
+  (java.lang.Thread)4938                          Signal Dispatcher           は実行中です
+  (java.lang.Thread)4939                          Notification Thread         は実行中です
+グループmain:
+  (java.lang.Thread)4942                          main                        は実行中です
+  (java.lang.Thread)4943                          FileHandlerLogFilesCleaner-1は条件を待機中です
+  (java.lang.Thread)4944                          AsyncFileHandlerWriter-1    は条件を待機中です
+
+## 6. quit のあとも Tomcat は動いているか
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]

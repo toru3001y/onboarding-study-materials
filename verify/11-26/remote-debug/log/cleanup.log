@@ -1,0 +1,25 @@
+## 起動エラー用の Context を外す（study-tomcat は 3 の形のまま残す）
+removed conf/Catalina/localhost/debug-missing.xml
+removed conf/Catalina/localhost/debug-duplicate.xml
+removed conf/Catalina/localhost/debug-ctor.xml
+24-Nov-2026 17:43:56.056 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.undeploy Undeploying context [/debug-duplicate]
+24-Nov-2026 17:43:56.559 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.undeploy Undeploying context [/debug-ctor]
+24-Nov-2026 17:43:57.063 INFO [Catalina-utility-2] org.apache.catalina.startup.HostConfig.undeploy Undeploying context [/debug-missing]
+/usr/local/tomcat/conf/Catalina/localhost:
+debug.xml
+
+/usr/local/tomcat/webapps:
+debug
+
+## 最後の状態
+study-tomcat Up 2 minutes 127.0.0.1:8000->8000/tcp, 127.0.0.1:8080->8080/tcp
+study-postgres Exited (0) About an hour ago 
+linux_study-app-1 Exited (137) 2 years ago 
+
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]
+Cmd=["catalina.sh","jpda","run"] JPDA_ADDRESS=*:8000
+
+## 追記：このあと PowerShell 7 から 3 の形で作り直した（log/jdwp-3-catalina-jpda.log の10）
+study-tomcat Up 20 seconds 127.0.0.1:8000->8000/tcp, 127.0.0.1:8080->8080/tcp
+study-postgres Exited (0) About an hour ago 
+linux_study-app-1 Exited (137) 2 years ago 

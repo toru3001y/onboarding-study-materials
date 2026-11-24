@@ -1,0 +1,104 @@
+## 1. catalina.sh jpda run（JPDA_ADDRESS で待ち受けるアドレスを *:8000 にする）
+removed study-tomcat（2 の形）
+$ docker run -d --name study-tomcat -p 127.0.0.1:8080:8080 -p 127.0.0.1:8000:8000 -v <target>:/opt/wars:ro -e JPDA_ADDRESS="*:8000" tomcat:9.0-jdk17-temurin catalina.sh jpda run
+
+## 2. docker inspect（主プロセスのコマンドと、公開しているポート）
+Cmd=["catalina.sh","jpda","run"] ports={"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"8000"}],"8080/tcp":[{"HostIp":"127.0.0.1","HostPort":"8080"}]}
+
+## 3. docker logs のうち JDWP に関わる行
+2:Listening for transport dt_socket at address: 8000
+27:24-Nov-2026 17:41:12.978 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -agentlib:jdwp=transport=dt_socket,address=*:8000,server=y,suspend=n
+
+## 4. コンテナの中で待ち受けているアドレス（1F40 = 8000、0A = LISTEN）
+/proc/net/tcp6:   0: 00000000000000000000000000000000:1F40 00000000000000000000000000000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2027358 1 0000000000000000 100 0 0 10 0
+
+## 5. jdb でブレークポイントを置いて、curl で呼ぶ（ホストの jdb。出力は iconv で UTF-8 に変換）
+jdb に流したコマンド（時間差で1行ずつ）: stop at com.example.permit.service.ReviewScheduleService:26 / (curl を別に実行) / where / locals / print reviewDate.getDayOfWeek() / cont / clear com.example.permit.service.ReviewScheduleService:26 / quit
+捕捉されないjava.lang.Throwableの設定
+遅延した捕捉されないjava.lang.Throwableの設定
+jdbの初期化中...
+> ブレークポイントcom.example.permit.service.ReviewScheduleService:26の設定
+> 
+ヒットしたブレークポイント: "スレッド=http-nio-8080-exec-1", com.example.permit.service.ReviewScheduleService.describe()、行=26 bci=78
+
+http-nio-8080-exec-1[1]   [1] com.example.permit.service.ReviewScheduleService.describe (ReviewScheduleService.java:26)
+  [2] com.example.permit.web.ReviewScheduleController.describe (ReviewScheduleController.java:22)
+  [3] jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (nativeメソッド)
+  [4] jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+  [5] jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+  [6] java.lang.reflect.Method.invoke (Method.java:569)
+  [7] org.springframework.web.method.support.InvocableHandlerMethod.doInvoke (InvocableHandlerMethod.java:205)
+  [8] org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest (InvocableHandlerMethod.java:150)
+  [9] org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle (ServletInvocableHandlerMethod.java:117)
+  [10] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod (RequestMappingHandlerAdapter.java:895)
+  [11] org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal (RequestMappingHandlerAdapter.java:808)
+  [12] org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle (AbstractHandlerMethodAdapter.java:87)
+  [13] org.springframework.web.servlet.DispatcherServlet.doDispatch (DispatcherServlet.java:1,067)
+  [14] org.springframework.web.servlet.DispatcherServlet.doService (DispatcherServlet.java:963)
+  [15] org.springframework.web.servlet.FrameworkServlet.processRequest (FrameworkServlet.java:1,006)
+  [16] org.springframework.web.servlet.FrameworkServlet.doGet (FrameworkServlet.java:898)
+  [17] javax.servlet.http.HttpServlet.service (HttpServlet.java:557)
+  [18] org.springframework.web.servlet.FrameworkServlet.service (FrameworkServlet.java:883)
+  [19] javax.servlet.http.HttpServlet.service (HttpServlet.java:651)
+  [20] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter (ApplicationFilterChain.java:201)
+  [21] org.apache.catalina.core.ApplicationFilterChain.doFilter (ApplicationFilterChain.java:146)
+  [22] org.apache.tomcat.websocket.server.WsFilter.doFilter (WsFilter.java:57)
+  [23] org.apache.catalina.core.ApplicationFilterChain.internalDoFilter (ApplicationFilterChain.java:170)
+  [24] org.apache.catalina.core.ApplicationFilterChain.doFilter (ApplicationFilterChain.java:146)
+  [25] org.apache.catalina.core.StandardWrapperValve.invoke (StandardWrapperValve.java:165)
+  [26] org.apache.catalina.core.StandardContextValve.invoke (StandardContextValve.java:88)
+  [27] org.apache.catalina.authenticator.AuthenticatorBase.invoke (AuthenticatorBase.java:542)
+  [28] org.apache.catalina.core.StandardHostValve.invoke (StandardHostValve.java:129)
+  [29] org.apache.catalina.valves.ErrorReportValve.invoke (ErrorReportValve.java:86)
+  [30] org.apache.catalina.valves.AbstractAccessLogValve.invoke (AbstractAccessLogValve.java:764)
+  [31] org.apache.catalina.core.StandardEngineValve.invoke (StandardEngineValve.java:71)
+  [32] org.apache.catalina.connector.CoyoteAdapter.service (CoyoteAdapter.java:351)
+  [33] org.apache.coyote.http11.Http11Processor.service (Http11Processor.java:414)
+  [34] org.apache.coyote.AbstractProcessorLight.process (AbstractProcessorLight.java:71)
+  [35] org.apache.coyote.AbstractProtocol$ConnectionHandler.process (AbstractProtocol.java:1,358)
+  [36] org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun (NioEndpoint.java:2,256)
+  [37] org.apache.tomcat.util.net.SocketProcessorBase.run (SocketProcessorBase.java:74)
+  [38] org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker (ThreadPoolExecutor.java:1,022)
+  [39] org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run (ThreadPoolExecutor.java:492)
+  [40] org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run (TaskThread.java:80)
+  [41] java.lang.Thread.run (Thread.java:840)
+http-nio-8080-exec-1[1] メソッド引数:
+id = 7
+daysAhead = 12
+ローカル変数:
+today = instance of java.time.LocalDate(id=4890)
+reviewDate = instance of java.time.LocalDate(id=4891)
+dayOfWeek = instance of java.time.DayOfWeek(id=4892)
+weekend = false
+label = "schedule 7: 2026-12-07 MONDAY"
+http-nio-8080-exec-1[1]  reviewDate.getDayOfWeek() = "MONDAY"
+http-nio-8080-exec-1[1] > ブレークポイントcom.example.permit.service.ReviewScheduleService:26は削除されました
+> 
+## 6. curl の結果（ブレークポイントで止まっている間は、応答が返らない）
+schedule 7: 2026-12-07 MONDAY  [200]  （curl を呼んでから返るまで 9 秒）
+
+## 7. quit のあとも Tomcat は動いているか（ブレークポイントは clear 済み）
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]
+
+## 8. ホスト名に localhost を使う（ホストの jdb と curl）
+$ jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8000
+捕捉されないjava.lang.Throwableの設定
+遅延した捕捉されないjava.lang.Throwableの設定
+jdbの初期化中...
+> グループsystem:
+  (java.lang.ref.Reference$ReferenceHandler)7204  Reference Handler           は実行中です
+$ curl http://localhost:8080/debug/review-schedules/1
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]
+
+## 9. localhost の名前解決（Windows）
+::1
+127.0.0.1
+
+## 10. 同じ 3 の形を、PowerShell 7 から作り直す（資料に載せるコマンドの確認）
+removed study-tomcat
+> docker run -d --name study-tomcat -p 127.0.0.1:8080:8080 -p 127.0.0.1:8000:8000 -v <target>:/opt/wars:ro -e JPDA_ADDRESS="*:8000" tomcat:9.0-jdk17-temurin catalina.sh jpda run
+["catalina.sh","jpda","run"] JPDA_ADDRESS=*:8000
+Listening for transport dt_socket at address: 8000
+24-Nov-2026 17:46:44.483 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -agentlib:jdwp=transport=dt_socket,address=*:8000,server=y,suspend=n
+/proc/net/tcp6:   2: 00000000000000000000000000000000:1F40 0000000000000000000000000000000
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]

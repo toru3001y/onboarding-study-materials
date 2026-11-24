@@ -1,0 +1,67 @@
+## 0. 作り直す前の study-tomcat
+/study-tomcat tomcat:9.0-jdk17-temurin ports={"8080/tcp":[{"HostIp":"","HostPort":"8080"}]} JAVA で始まる環境変数（JAVA_OPTS はない）: JAVA_HOME=/opt/java/openjdk JAVA_VERSION=jdk-17.0.21.1+2 
+removed study-tomcat
+
+## 1. Tomcat Wiki の書き方そのまま（JAVA_OPTS で渡す）
+$ docker run -d --name study-tomcat -p 127.0.0.1:8080:8080 -p 127.0.0.1:8000:8000 -v <target>:/opt/wars:ro -e JAVA_OPTS="-Xdebug -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n" tomcat:9.0-jdk17-temurin
+
+## 2. docker logs の先頭（JVM の起動直後）
+NOTE: Picked up JDK_JAVA_OPTIONS:  --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+Listening for transport dt_socket at address: 8000
+24-Nov-2026 17:39:14.181 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/9.0.124
+24-Nov-2026 17:39:14.187 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Nov 9 2026 20:35:38 UTC
+24-Nov-2026 17:39:14.187 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 9.0.124.0
+24-Nov-2026 17:39:14.187 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Linux
+24-Nov-2026 17:39:14.188 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            6.18.58.1-microsoft-standard-WSL2
+24-Nov-2026 17:39:14.188 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+24-Nov-2026 17:39:14.188 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             /opt/java/openjdk
+24-Nov-2026 17:39:14.188 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.21.1+2
+24-Nov-2026 17:39:14.188 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Eclipse Adoptium
+24-Nov-2026 17:39:14.189 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         /usr/local/tomcat
+
+## 3. docker logs のうち JDWP・Command line argument・警告に関わる行
+2:Listening for transport dt_socket at address: 8000
+23:24-Nov-2026 17:39:14.204 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xdebug
+24:24-Nov-2026 17:39:14.204 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n
+
+## 4. コンテナの中で待ち受けているアドレス（/proc/net/tcp と tcp6。1F40 = 8000、0A = LISTEN）
+/proc/net/tcp:   0: 0100007F:1F40 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 2029097 1 0000000000000000 100 0 0 10 0                   
+
+## 5. アプリが動いているか
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]
+
+## 6. ホストの jdb（JDK 17.0.20.1、Windows）で -attach 127.0.0.1:8000
+$ jdb -attach 127.0.0.1:8000
+java.io.IOException: shmemBase_attach failed: ?w?????t?@?C
+	at jdk.jdi/com.sun.tools.jdi.SharedMemoryTransportService.attach0(Native Method)
+	at jdk.jdi/com.sun.tools.jdi.SharedMemoryTransportService.attach(SharedMemoryTransportService.java:108)
+	at jdk.jdi/com.sun.tools.jdi.GenericAttachingConnector.attach(GenericAttachingConnector.java:119)
+	at jdk.jdi/com.sun.tools.jdi.SharedMemoryAttachingConnector.attach(SharedMemoryAttachingConnector.java:63)
+	at jdk.jdi/com.sun.tools.example.debug.tty.VMConnection.attachTarget(VMConnection.java:557)
+	at jdk.jdi/com.sun.tools.example.debug.tty.VMConnection.open(VMConnection.java:367)
+	at jdk.jdi/com.sun.tools.example.debug.tty.Env.init(Env.java:63)
+(終了コード 0)
+
+## 7. ホストの jdb で、ソケットのコネクタを名指しする
+$ jdb -connect com.sun.jdi.SocketAttach:hostname=127.0.0.1,port=8000
+java.io.IOException: handshake failed - connection prematurally closed
+	at jdk.jdi/com.sun.tools.jdi.SocketTransportService.handshake(SocketTransportService.java:137)
+	at jdk.jdi/com.sun.tools.jdi.SocketTransportService.attach(SocketTransportService.java:271)
+	at jdk.jdi/com.sun.tools.jdi.GenericAttachingConnector.attach(GenericAttachingConnector.java:119)
+	at jdk.jdi/com.sun.tools.jdi.SocketAttachingConnector.attach(SocketAttachingConnector.java:83)
+	at jdk.jdi/com.sun.tools.example.debug.tty.VMConnection.attachTarget(VMConnection.java:557)
+	at jdk.jdi/com.sun.tools.example.debug.tty.VMConnection.open(VMConnection.java:367)
+	at jdk.jdi/com.sun.tools.example.debug.tty.Env.init(Env.java:63)
+(終了コード 0)
+
+## 8. コンテナの中の jdb（Linux）で -attach 8000
+$ docker exec -i study-tomcat jdb -attach 8000
+Set uncaught java.lang.Throwable
+Set deferred uncaught java.lang.Throwable
+Initializing jdb ...
+> (終了コード 0)
+
+## 9. jdb の quit のあとも Tomcat は動いているか
+schedule 1: 2026-12-05 SATURDAY (weekend)  [200]
+
+（6 のメッセージの後半は、Windows のエラーメッセージが文字化けしたもの。-J-Dsun.stderr.encoding=MS932 を付けても同じだった。読めるのは「shmemBase_attach failed」と、スタックトレースの SharedMemoryTransportService まで）
