@@ -1,0 +1,26 @@
+# verify/ の Maven プロジェクトのビルド成果物
+target/
+bin/
+*.class
+
+# 機密情報
+.env
+.env.*
+
+# Eclipse のメタデータ
+.project
+.classpath
+.settings/
+
+# エディタ・OS の一時ファイル
+.vscode/
+.idea/
+*.iml
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Obsidian
+.obsidian/
