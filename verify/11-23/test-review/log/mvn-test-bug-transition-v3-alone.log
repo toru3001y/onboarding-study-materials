@@ -1,0 +1,67 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-review >----------------
+[INFO] Building test-review 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-source (add-impl-source) @ test-review ---
+[INFO] Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\bug-transition\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-review ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-23\test-review\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-review ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 19 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-test-source (add-extra-test-source) @ test-review ---
+[INFO] Test Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\test\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ test-review ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ test-review ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ test-review ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.review.v3.BadSharedStateTest
+[結果] 失敗 v3 BadSharedStateTest#完了した予定は取消できない() ← AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.072 s <<< FAILURE! -- in com.example.permit.review.v3.BadSharedStateTest
+[ERROR] com.example.permit.review.v3.BadSharedStateTest.完了した予定は取消できない -- Time elapsed: 0.041 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.example.permit.review.v3.BadSharedStateTest.完了した予定は取消できない(BadSharedStateTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   BadSharedStateTest.完了した予定は取消できない:53 Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See D:\study\onboarding-study-materials\verify\11-23\test-review\target\surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.710 s
+[INFO] Finished at: 2026-11-25T01:31:06+09:00
+[INFO] ------------------------------------------------------------------------

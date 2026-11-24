@@ -1,0 +1,17 @@
+# バリデーションの API の jar に入っているパッケージ
+
+$ unzip -l ~/.m2/repository/jakarta/validation/jakarta.validation-api/2.0.2/jakarta.validation-api-2.0.2.jar | grep constraints/NotNull.class
+     1056  2019-08-10 21:44   javax/validation/constraints/NotNull.class
+
+$ unzip -l ~/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar | grep constraints/NotNull.class
+     1068  2022-05-26 18:01   jakarta/validation/constraints/NotNull.class
+
+$ unzip -l ~/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar | grep constraints/NotNull.class
+     1056  2017-12-19 16:23   javax/validation/constraints/NotNull.class
+
+# Hibernate Validator 6.2.3.Final の pom の依存（API）
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+        <dependency>
+119:        <version.jakarta.validation-api>2.0.2</version.jakarta.validation-api>

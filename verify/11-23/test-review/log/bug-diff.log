@@ -1,0 +1,49 @@
+### src/correct/java と src/bug-boundary/java の差分
+diff --git a/src/correct/java/com/example/permit/schedule/ReviewSchedulePlanner.java b/src/bug-boundary/java/com/example/permit/schedule/ReviewSchedulePlanner.java
+index 3b7b3bc..3c4d235 100644
+--- a/src/correct/java/com/example/permit/schedule/ReviewSchedulePlanner.java
++++ b/src/bug-boundary/java/com/example/permit/schedule/ReviewSchedulePlanner.java
+@@ -63,7 +63,7 @@ public class ReviewSchedulePlanner {
+         if (reviewDate.isBefore(earliest)) {
+             throw new InvalidReviewDateException(reviewDate, InvalidReviewDateException.Reason.TOO_EARLY, earliest);
+         }
+-        if (reviewDate.isAfter(latest)) {
++        if (reviewDate.isAfter(latest.plusDays(1))) { // 仕込んだバグ（境界値のずれ）：61日後も受け付ける
+             throw new InvalidReviewDateException(reviewDate, InvalidReviewDateException.Reason.TOO_LATE, latest);
+         }
+         DayOfWeek dow = reviewDate.getDayOfWeek();
+
+### src/correct/java と src/bug-transition/java の差分
+diff --git a/src/correct/java/com/example/permit/schedule/ReviewStatus.java b/src/bug-transition/java/com/example/permit/schedule/ReviewStatus.java
+index 41384c7..c0dd638 100644
+--- a/src/correct/java/com/example/permit/schedule/ReviewStatus.java
++++ b/src/bug-transition/java/com/example/permit/schedule/ReviewStatus.java
+@@ -17,8 +17,8 @@ public enum ReviewStatus {
+     public boolean canChangeTo(ReviewStatus next) {
+         return switch (this) {
+         case RESERVED -> next == CONFIRMED || next == CANCELLED;
+-        case CONFIRMED -> next == DONE || next == CANCELLED;
+-        case DONE, CANCELLED -> false;
++        case CONFIRMED, DONE -> next == DONE || next == CANCELLED; // 仕込んだバグ（状態遷移の漏れ）：完了を確定と同じ扱いにした
++        case CANCELLED -> false;
+         };
+     }
+ }
+
+### src/correct/java と src/bug-swallow/java の差分
+diff --git a/src/correct/java/com/example/permit/schedule/ReviewSchedulePlanner.java b/src/bug-swallow/java/com/example/permit/schedule/ReviewSchedulePlanner.java
+index 3b7b3bc..b490d02 100644
+--- a/src/correct/java/com/example/permit/schedule/ReviewSchedulePlanner.java
++++ b/src/bug-swallow/java/com/example/permit/schedule/ReviewSchedulePlanner.java
+@@ -50,7 +50,9 @@ public class ReviewSchedulePlanner {
+         try {
+             gateway.reserve(reservation);
+         } catch (CalendarTimeoutException e) {
+-            throw new ReservationFailedException(reservation, e);
++            // 仕込んだバグ（例外の握りつぶし）：ログに出すだけで、予約できたものとして続ける
++            java.util.logging.Logger.getLogger(ReviewSchedulePlanner.class.getName())
++                    .warning("予定表に予約を入れられませんでした: " + reservation + " " + e.getMessage());
+         }
+         return repository.save(ReviewSchedule.reserved(reservation));
+     }
+

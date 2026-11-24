@@ -1,0 +1,151 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-review >----------------
+[INFO] Building test-review 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-source (add-impl-source) @ test-review ---
+[INFO] Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\bug-transition\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-review ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-23\test-review\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-review ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 19 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-test-source (add-extra-test-source) @ test-review ---
+[INFO] Test Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\test\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ test-review ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ test-review ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 15 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ test-review ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.review.v1.BadAssertionTest
+[結果] 成功 v1 BadAssertionTest#取消すると取消済みになる()
+[結果] 成功 v1 BadAssertionTest#六十一日後は予約できない()
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.459 s -- in com.example.permit.review.v1.BadAssertionTest
+[INFO] Running com.example.permit.review.v1.GoodAssertionTest
+[結果] 成功 v1 GoodAssertionTest#六十一日後は先すぎるとして断られ予定表も見ない()
+[結果] 失敗 v1 GoodAssertionTest#完了した予定は取消せず保存もしない() ← AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[結果] 成功 v1 GoodAssertionTest#取消すると取消済みとして保存される()
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.026 s <<< FAILURE! -- in com.example.permit.review.v1.GoodAssertionTest
+[ERROR] com.example.permit.review.v1.GoodAssertionTest.完了した予定は取消せず保存もしない -- Time elapsed: 0.012 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.example.permit.review.v1.GoodAssertionTest.完了した予定は取消せず保存もしない(GoodAssertionTest.java:69)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running com.example.permit.review.v2.BadControllerOnlyTest
+INFO: HV000001: Hibernate Validator 6.2.3.Final [水 11月 25 01:30:26 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [水 11月 25 01:30:27 JST 2026]
+情報: Initializing Servlet '' [水 11月 25 01:30:27 JST 2026]
+情報: Completed initialization in 1 ms [水 11月 25 01:30:27 JST 2026]
+[結果] 成功 v2 BadControllerOnlyTest#予約に失敗したら503()
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.655 s -- in com.example.permit.review.v2.BadControllerOnlyTest
+[INFO] Running com.example.permit.review.v2.BadOverMockingTest
+[結果] 成功 v2 BadOverMockingTest#完了した予定は取消せない_審査予定をモックにする()
+[結果] 成功 v2 BadOverMockingTest#六十一日後は先すぎる_spyで期間チェックを差し替え()
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.example.permit.review.v2.BadOverMockingTest
+[INFO] Running com.example.permit.review.v2.GoodControllerTest
+情報: Initializing Spring TestDispatcherServlet '' [水 11月 25 01:30:27 JST 2026]
+情報: Initializing Servlet '' [水 11月 25 01:30:27 JST 2026]
+情報: Completed initialization in 0 ms [水 11月 25 01:30:27 JST 2026]
+[結果] 成功 v2 GoodControllerTest#予定表の予約に失敗したら503で保存もしない()
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.example.permit.review.v2.GoodControllerTest
+[INFO] Running com.example.permit.review.v2.GoodRealLogicTest
+[結果] 失敗 v2 GoodRealLogicTest#完了した予定は取消せない() ← AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[結果] 成功 v2 GoodRealLogicTest#六十一日後は先すぎる()
+[結果] 成功 v2 GoodRealLogicTest#六十日後は予約できる()
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.006 s <<< FAILURE! -- in com.example.permit.review.v2.GoodRealLogicTest
+[ERROR] com.example.permit.review.v2.GoodRealLogicTest.完了した予定は取消せない -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.example.permit.review.v2.GoodRealLogicTest.完了した予定は取消せない(GoodRealLogicTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running com.example.permit.review.v3.BadSharedStateTest
+[結果] 成功 v3 BadSharedStateTest#予約済みの予定は取消できる()
+[結果] 成功 v3 BadSharedStateTest#完了した予定は取消できない()
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.example.permit.review.v3.BadSharedStateTest
+[INFO] Running com.example.permit.review.v3.GoodIsolatedTest
+[結果] 失敗 v3 GoodIsolatedTest#完了した予定は取消できない() ← AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[結果] 成功 v3 GoodIsolatedTest#予約済みの予定は取消できる()
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.004 s <<< FAILURE! -- in com.example.permit.review.v3.GoodIsolatedTest
+[ERROR] com.example.permit.review.v3.GoodIsolatedTest.完了した予定は取消できない -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at com.example.permit.review.v3.GoodIsolatedTest.完了した予定は取消できない(GoodIsolatedTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] Running com.example.permit.review.v4.BadCoverageTest
+[結果] 成功 v4 BadCoverageTest#15 日後は予約できる
+[結果] 成功 v4 BadCoverageTest#予約に失敗したら例外()
+[結果] 成功 v4 BadCoverageTest#90 日後は TOO_LATE
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.example.permit.review.v4.BadCoverageTest
+[INFO] Running com.example.permit.review.v4.GoodCoverageTest
+[結果] 成功 v4 GoodCoverageTest#DOCUMENT の 1 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#DOCUMENT の 60 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#INTERVIEW の 5 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#INTERVIEW の 60 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#ONSITE の 7 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#ONSITE の 60 日後は予約できる
+[結果] 成功 v4 GoodCoverageTest#DOCUMENT の 0 日後は TOO_EARLY
+[結果] 成功 v4 GoodCoverageTest#DOCUMENT の 61 日後は TOO_LATE
+[結果] 成功 v4 GoodCoverageTest#INTERVIEW の 4 日後は TOO_EARLY
+[結果] 成功 v4 GoodCoverageTest#INTERVIEW の 61 日後は TOO_LATE
+[結果] 成功 v4 GoodCoverageTest#ONSITE の 6 日後は TOO_EARLY
+[結果] 成功 v4 GoodCoverageTest#ONSITE の 61 日後は TOO_LATE
+[結果] 成功 v4 GoodCoverageTest#予約に失敗したら例外で保存もしない()
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.example.permit.review.v4.GoodCoverageTest
+[INFO] Running com.example.permit.review.v5.JavaxFormTest
+[結果] 成功 v5 JavaxFormTest#種類が空なら違反1件()
+[結果] 成功 v5 JavaxFormTest#正しい入力は違反なし()
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.example.permit.review.v5.JavaxFormTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   GoodAssertionTest.完了した予定は取消せず保存もしない:69 Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[ERROR]   GoodRealLogicTest.完了した予定は取消せない:46 Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[ERROR]   GoodIsolatedTest.完了した予定は取消できない:46 Expected com.example.permit.schedule.InvalidStatusTransitionException to be thrown, but nothing was thrown.
+[INFO] 
+[ERROR] Tests run: 34, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+See D:\study\onboarding-study-materials\verify\11-23\test-review\target\surefire-reports for the individual test results.
+See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.066 s
+[INFO] Finished at: 2026-11-25T01:30:27+09:00
+[INFO] ------------------------------------------------------------------------

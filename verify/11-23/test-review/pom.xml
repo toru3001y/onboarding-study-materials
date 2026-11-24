@@ -1,0 +1,250 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.permit.verify</groupId>
+  <artifactId>test-review</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- 本体の実装のフォルダ。既定は正しい実装。bug-* のプロファイルで、バグを仕込んだ実装に差し替える -->
+    <impl.dir>src/correct/java</impl.dir>
+    <!-- 観点5で足すテストのフォルダ。既定では何も足さない（同じフォルダを2回足しても1回分になる） -->
+    <extra.test.dir>src/test/java</extra.test.dir>
+    <test.groups></test.groups>
+    <test.excludedGroups></test.excludedGroups>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-framework-bom</artifactId>
+        <version>5.3.20</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- Spring 5.3.20 自身のビルドで使っている版（build.gradle L30） -->
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>2.12.6</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>5.10.2</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>4.0.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.datatype</groupId>
+      <artifactId>jackson-datatype-jsr310</artifactId>
+    </dependency>
+    <!-- 11/17〜11/20 と同じ。Spring 5.3.20 自身のビルドで使っている版（build.gradle L127） -->
+    <dependency>
+      <groupId>org.hibernate.validator</groupId>
+      <artifactId>hibernate-validator</artifactId>
+      <version>6.2.3.Final</version>
+    </dependency>
+    <!-- 11/17〜11/20 と同じ。Hibernate Validator 6.2 リファレンス 1.1.1 の例のとおり -->
+    <dependency>
+      <groupId>org.glassfish</groupId>
+      <artifactId>jakarta.el</artifactId>
+      <version>3.0.4</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- 11/19 と同じ。Spring 5.3.20 自身のビルドで使っている版（build.gradle L201-205） -->
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-core</artifactId>
+      <version>4.5.1</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-junit-jupiter</artifactId>
+      <version>4.5.1</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- 11/20 と同じ。MockMvc の jsonPath(...) で使う。Spring 5.3.20 自身のビルドで使っている版（build.gradle L220・L192） -->
+    <dependency>
+      <groupId>com.jayway.jsonpath</groupId>
+      <artifactId>json-path</artifactId>
+      <version>2.6.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.hamcrest</groupId>
+      <artifactId>hamcrest</artifactId>
+      <version>2.1</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- 11/20 と同じ。json-path が連れてくる slf4j-api 1.7.30 の出力を JUL に流す -->
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-jdk14</artifactId>
+      <version>1.7.30</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.16.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.6.1</version>
+        <configuration>
+          <groups>${test.groups}</groups>
+          <excludedGroups>${test.excludedGroups}</excludedGroups>
+        </configuration>
+      </plugin>
+      <!-- 本体の実装のフォルダ（${impl.dir}）と、観点5のテストのフォルダ（${extra.test.dir}）を足す。
+           Maven Central の公開日 2026-11-09（2週間以上前）の 3.8.0 -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <id>add-impl-source</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>add-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <source>${impl.dir}</source>
+              </sources>
+            </configuration>
+          </execution>
+          <execution>
+            <id>add-extra-test-source</id>
+            <phase>generate-test-sources</phase>
+            <goals>
+              <goal>add-test-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <source>${extra.test.dir}</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- 3つのバグ。直したテストが落ちることを見せるので、テストの失敗でビルドを止めない -->
+    <profile>
+      <id>bug-boundary</id>
+      <properties>
+        <impl.dir>src/bug-boundary/java</impl.dir>
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+      </properties>
+    </profile>
+    <profile>
+      <id>bug-transition</id>
+      <properties>
+        <impl.dir>src/bug-transition/java</impl.dir>
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+      </properties>
+    </profile>
+    <profile>
+      <id>bug-swallow</id>
+      <properties>
+        <impl.dir>src/bug-swallow/java</impl.dir>
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+      </properties>
+    </profile>
+    <!-- 観点5：Boot のアノテーションと、JUnit 5.11 以降の API を使ったテストを足す（コンパイルエラーになる） -->
+    <profile>
+      <id>version-mix</id>
+      <properties>
+        <extra.test.dir>src/test-version-mix/java</extra.test.dir>
+      </properties>
+    </profile>
+    <!-- 観点5：コンパイルを通すために jakarta.validation-api を足してしまった場合 -->
+    <profile>
+      <id>jakarta-mix</id>
+      <properties>
+        <extra.test.dir>src/test-jakarta-mix/java</extra.test.dir>
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+      </properties>
+      <dependencies>
+        <!-- 間違いの例。Jakarta Validation 3.0（jakarta 名前空間）。2022-05-26 公開。
+             Hibernate Validator 6.2.3 が使う jakarta.validation-api 2.0.2（中身は javax.validation）と同じ成果物なので、
+             2.0.2 が外れて javax.validation がなくなる（log/mvn-dependency-tree-jakarta-mix.log） -->
+        <dependency>
+          <groupId>jakarta.validation</groupId>
+          <artifactId>jakarta.validation-api</artifactId>
+          <version>3.0.2</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+    <!-- 観点5：jakarta-mix と同じ間違い。ただし javax の API を javax.validation:validation-api（別の成果物）で入れている場合。
+         2.0.1.Final は Spring 5.3.20 自身のビルドで使っている版（build.gradle L272） -->
+    <profile>
+      <id>jakarta-mix-javax-api</id>
+      <properties>
+        <extra.test.dir>src/test-jakarta-mix/java</extra.test.dir>
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+      </properties>
+      <dependencies>
+        <dependency>
+          <groupId>javax.validation</groupId>
+          <artifactId>validation-api</artifactId>
+          <version>2.0.1.Final</version>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.validation</groupId>
+          <artifactId>jakarta.validation-api</artifactId>
+          <version>3.0.2</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

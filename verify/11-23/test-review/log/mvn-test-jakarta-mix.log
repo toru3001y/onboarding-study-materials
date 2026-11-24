@@ -1,0 +1,117 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-review >----------------
+[INFO] Building test-review 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-source (add-impl-source) @ test-review ---
+[INFO] Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\correct\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ test-review ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-23\test-review\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ test-review ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 19 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- build-helper:3.8.0:add-test-source (add-extra-test-source) @ test-review ---
+[INFO] Test Source directory: D:\study\onboarding-study-materials\verify\11-23\test-review\src\test-jakarta-mix\java added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ test-review ---
+[INFO] Copying 2 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ test-review ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug release 17] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[7,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[8,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[9,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[36,12] シンボルを見つけられません
+  シンボル:   クラス ValidatorFactory
+  場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[37,12] シンボルを見つけられません
+  シンボル:   クラス Validator
+  場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[8,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[9,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[10,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[11,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[12,36] パッケージjavax.validation.constraintsは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[35,12] シンボルを見つけられません
+  シンボル:   クラス ValidatorFactory
+  場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[36,12] シンボルを見つけられません
+  シンボル:   クラス Validator
+  場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[24,10] シンボルを見つけられません
+  シンボル:   クラス NotNull
+  場所: クラス com.example.permit.review.v5.JavaxFormTest.Form
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[26,10] シンボルを見つけられません
+  シンボル:   クラス NotNull
+  場所: クラス com.example.permit.review.v5.JavaxFormTest.Form
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[41,19] シンボルを見つけられません
+  シンボル:   変数 Validation
+  場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[40,19] シンボルを見つけられません
+  シンボル:   変数 Validation
+  場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[56,13] シンボルを見つけられません
+  シンボル:   クラス ConstraintViolation
+  場所: クラス com.example.permit.review.v5.JavaxFormTest
+[INFO] 17 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.652 s
+[INFO] Finished at: 2026-11-25T01:30:40+09:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project test-review: Compilation failure: Compilation failure: 
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[7,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[8,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[9,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[36,12] シンボルを見つけられません
+[ERROR]   シンボル:   クラス ValidatorFactory
+[ERROR]   場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[37,12] シンボルを見つけられません
+[ERROR]   シンボル:   クラス Validator
+[ERROR]   場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[8,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[9,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[10,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[11,24] パッケージjavax.validationは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[12,36] パッケージjavax.validation.constraintsは存在しません
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[35,12] シンボルを見つけられません
+[ERROR]   シンボル:   クラス ValidatorFactory
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[36,12] シンボルを見つけられません
+[ERROR]   シンボル:   クラス Validator
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[24,10] シンボルを見つけられません
+[ERROR]   シンボル:   クラス NotNull
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest.Form
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[26,10] シンボルを見つけられません
+[ERROR]   シンボル:   クラス NotNull
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest.Form
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test-jakarta-mix/java/com/example/permit/review/v5/JakartaFormTest.java:[41,19] シンボルを見つけられません
+[ERROR]   シンボル:   変数 Validation
+[ERROR]   場所: クラス com.example.permit.review.v5.JakartaFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[40,19] シンボルを見つけられません
+[ERROR]   シンボル:   変数 Validation
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] /D:/study/onboarding-study-materials/verify/11-23/test-review/src/test/java/com/example/permit/review/v5/JavaxFormTest.java:[56,13] シンボルを見つけられません
+[ERROR]   シンボル:   クラス ConstraintViolation
+[ERROR]   場所: クラス com.example.permit.review.v5.JavaxFormTest
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

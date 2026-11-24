@@ -1,0 +1,19 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ---------------< com.example.permit.verify:test-review >----------------
+[INFO] Building test-review 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- dependency:3.11.0:tree (default-cli) @ test-review ---
+[INFO] com.example.permit.verify:test-review:jar:0.0.1-SNAPSHOT
+[INFO] \- org.hibernate.validator:hibernate-validator:jar:6.2.3.Final:compile
+[INFO]    \- jakarta.validation:jakarta.validation-api:jar:2.0.2:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.800 s
+[INFO] Finished at: 2026-11-25T01:28:29+09:00
+[INFO] ------------------------------------------------------------------------
