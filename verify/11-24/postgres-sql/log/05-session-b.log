@@ -1,0 +1,60 @@
+-- 5 セッション B：A が更新してコミットする前に、同じ行を読む・更新する
+SET search_path TO verify_1124;
+SET
+SHOW transaction_isolation;
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+SELECT pg_sleep(1);  -- A の UPDATE が先に走るのを待つ
+ pg_sleep 
+----------
+ 
+(1 row)
+
+BEGIN;
+BEGIN
+-- 5-1 A が未コミットの間に SELECT：待たずに、コミット済みの値を読む
+SELECT 'B ' || to_char(clock_timestamp(), 'HH24:MI:SS.MS') || ' SELECT' AS step;
+         step          
+-----------------------
+ B 20:23:00.749 SELECT
+(1 row)
+
+SELECT id, status AS b_sees FROM review_schedule WHERE id = 104;
+ id  |  b_sees   
+-----+-----------
+ 104 | SCHEDULED
+(1 row)
+
+-- 5-2 同じ行を「SCHEDULED なら CANCELLED にする」UPDATE：A のコミットまで待つ。
+--     待ったあと、更新後の行で WHERE を評価し直す
+SELECT 'B ' || to_char(clock_timestamp(), 'HH24:MI:SS.MS') || ' UPDATE start' AS step;
+            step             
+-----------------------------
+ B 20:23:00.750 UPDATE start
+(1 row)
+
+UPDATE review_schedule SET status = 'CANCELLED' WHERE id = 104 AND status = 'SCHEDULED'
+RETURNING id, status;
+ id | status 
+----+--------
+(0 rows)
+
+UPDATE 0
+SELECT 'B ' || to_char(clock_timestamp(), 'HH24:MI:SS.MS') || ' UPDATE end' AS step;
+           step            
+---------------------------
+ B 20:23:03.754 UPDATE end
+(1 row)
+
+-- 5-3 同じトランザクションの中でも、次の SELECT は A のコミット後の値を読む
+SELECT id, status AS b_sees_after FROM review_schedule WHERE id = 104;
+ id  | b_sees_after 
+-----+--------------
+ 104 | DONE
+(1 row)
+
+COMMIT;
+COMMIT

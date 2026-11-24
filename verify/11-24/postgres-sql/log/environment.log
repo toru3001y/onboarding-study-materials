@@ -1,0 +1,24 @@
+SELECT version();
+                                                           version                                                           
+-----------------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 14.2 (Debian 14.2-1.pgdg110+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 10.2.1-6) 10.2.1 20210110, 64-bit
+(1 row)
+
+SHOW default_transaction_isolation;
+ default_transaction_isolation 
+-------------------------------
+ read committed
+(1 row)
+
+SHOW TimeZone;
+ TimeZone 
+----------
+ Etc/UTC
+(1 row)
+
+SELECT current_database(), current_user;
+ current_database | current_user 
+------------------+--------------
+ study            | postgres
+(1 row)
+

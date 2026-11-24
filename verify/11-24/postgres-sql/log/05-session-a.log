@@ -1,0 +1,39 @@
+-- 5 セッション A：104 を更新し、コミットせずに 4 秒待ってからコミットする
+SET search_path TO verify_1124;
+SET
+SHOW transaction_isolation;
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+BEGIN;
+BEGIN
+SELECT 'A ' || to_char(clock_timestamp(), 'HH24:MI:SS.MS') || ' UPDATE 104 -> DONE (not committed)' AS step;
+                       step                        
+---------------------------------------------------
+ A 20:22:59.748 UPDATE 104 -> DONE (not committed)
+(1 row)
+
+UPDATE review_schedule SET status = 'DONE' WHERE id = 104;
+UPDATE 1
+SELECT status AS a_sees_own_update FROM review_schedule WHERE id = 104;
+ a_sees_own_update 
+-------------------
+ DONE
+(1 row)
+
+SELECT pg_sleep(4);
+ pg_sleep 
+----------
+ 
+(1 row)
+
+SELECT 'A ' || to_char(clock_timestamp(), 'HH24:MI:SS.MS') || ' COMMIT' AS step;
+         step          
+-----------------------
+ A 20:23:03.752 COMMIT
+(1 row)
+
+COMMIT;
+COMMIT
