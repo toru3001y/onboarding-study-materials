@@ -37,6 +37,7 @@
 | 11/22（日） | Docker の準備（postgres・tomcat） | [座学資料](materials/11-22_座学資料_Docker準備.md) | ― | ― |
 | 11/23（月・祝） | AI 生成テストのレビュー観点 | [座学資料](materials/11-23_座学資料_AI生成テストのレビュー観点.md) | ― | ― |
 | 11/24（火）午前 | PostgreSQL 14 の SQL | [座学資料](materials/11-24_午前_座学資料_PostgreSQL14.md) | ― | ― |
+| 11/24（火）午後 | JdbcTemplate と `@Sql` | [座学資料](materials/11-24_午後_座学資料_JdbcTemplateとSql.md) | ― | ― |
 | 11/26（木） | 不具合調査とリモートデバッグ | [座学資料](materials/11-26_座学資料_不具合調査とリモートデバッグ.md) | ― | ― |
 | 11/28（土） | Vue 2.6 の Options API | [座学資料](materials/11-28_座学資料_Vue2.6のOptionsAPI.md) | ― | ― |
 | 11/29（日） | DevTools での切り分け | [座学資料](materials/11-29_座学資料_DevToolsでの切り分け.md) | ― | ― |
@@ -59,6 +60,7 @@
 | 11/22 | [verify/11-22/docker-setup](verify/11-22/docker-setup/) | `postgres:14.2` の環境変数が効く条件と psql の認証、`tomcat:9.0-jdk17-temurin` の WAR の置き場所と URL、起動・停止・作り直しで残るもの、WAR の置き直しと再配備、Windows のシェルの違い（Maven ではない。ログと README だけ） |
 | 11/23 | [verify/11-23/test-review](verify/11-23/test-review/) | 5つのレビュー観点ごとのダメなテストと直したテスト。わざと仕込んだ3つのバグ（境界値のずれ・状態遷移の漏れ・例外の握りつぶし）をプロファイルで差し替え、ダメなテストが見逃し、直したテストが検出することを確認。Boot・JUnit 5.11 の API・jakarta.validation-api が混ざったときの振る舞い |
 | 11/24 | [verify/11-24/postgres-sql](verify/11-24/postgres-sql/) | 資料の SQL を `study-postgres` のスキーマ `verify_1124` ですべて実行。LEFT JOIN の条件を `ON` と `WHERE` に書いたときの違い、`count(*)` と `count(列)`、`DISTINCT ON` と `row_number()` での最新行と同着、`RETURNING` と `WITH` での更新前後、Read Committed で同じ行を2つのセッションから読む・更新したときの待ちと `WHERE` の再評価（Maven ではない。SQL とログ） |
+| 11/24 | [verify/11-24/jdbc-template](verify/11-24/jdbc-template/) | 20件。`queryForObject` の0件・2件の例外、`IN (:ids)` の展開と空のリスト、`@Transactional` で2つのテーブルをまとめたときの途中の失敗・検査例外・`rollbackFor`、REQUIRED の内側の失敗を catch したときの `UnexpectedRollbackException`、REQUIRES_NEW、テストの `@Transactional` と `@Sql` のロールバックとその落とし穴（`@Commit`、REQUIRES_NEW、テストの中ではロールバックがまだ起きていない、SQL の失敗のあとの `25P02`） |
 | 11/26 | [verify/11-26/remote-debug](verify/11-26/remote-debug/) | `study-tomcat` を JDWP の3つの書き方で作り直し、Tomcat Wiki の `-Xdebug -Xrunjdwp:…address=8000…` が JDK 17 で起動するがホストから接続できないこと、`*:8000` なら接続できることを確認。Windows の `jdb -attach` が共有メモリになること、ブレークポイントでの `where`・`locals`。起動時の Bean のエラー3種のログの出る場所と `Caused by:` の連鎖 |
 | 11/28 | [verify/11-28/vue-options](verify/11-28/vue-options/) | 資料のコード例を `vue@2.6.12` で動かして確認。`computed` のキャッシュ、`watch` が呼ばれる時点と `immediate`、親子のライフサイクルフックの順、prop の書き換えと警告、`$emit` とイベント名、画面の操作ごとの `methods` と API の呼び出し順、テンプレートの `?.` が vue-loader 15 の経路で止まること（Maven ではない。Node.js と jsdom で `npm test`） |
 

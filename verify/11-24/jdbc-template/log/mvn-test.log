@@ -1,0 +1,726 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------------< com.example.permit.verify:jdbc-template >---------------
+[INFO] Building jdbc-template 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ jdbc-template ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-24\jdbc-template\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ jdbc-template ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ jdbc-template ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ jdbc-template ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ jdbc-template ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.verify.JdbcTemplateBasicsTest
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@4b45a2f5, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@f09733f, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@e350b40, org.springframework.test.context.support.DirtiesContextTestExecutionListener@41a0aa7d, org.springframework.test.context.transaction.TransactionalTestExecutionListener@2794eab6, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@6340e5f0, org.springframework.test.context.event.EventPublishingTestExecutionListener@45099dd3]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [schema.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DROP SCHEMA IF EXISTS verify_1124_jdbc CASCADE
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - SQLWarning ignored: SQL state '00000', error code '0', message [drop cascades to 3 other objects]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: CREATE SCHEMA verify_1124_jdbc
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: CREATE TABLE verify_1124_jdbc.review_schedule ( id integer PRIMARY KEY, reviewer text NOT NULL, review_date date NOT NULL, status text NOT NULL )
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: CREATE TABLE verify_1124_jdbc.review_schedule_event ( id serial PRIMARY KEY, schedule_id integer NOT NULL REFERENCES verify_1124_jdbc.review_schedule (id), status text NOT NULL, note varchar(20) )
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: CREATE TABLE verify_1124_jdbc.review_operation_log ( id serial PRIMARY KEY, schedule_id integer NOT NULL, operation text NOT NULL )
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [schema.sql] in 41 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.IN句に空のリストを渡すとSQLの構文エラーになる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@4c7a078] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@4c7a078] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@a68df9, testMethod = IN句に空のリストを渡すとSQLの構文エラーになる@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 3 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id IN () ORDER BY id]
+[2-2] org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id IN () ORDER BY id]; nested exception is org.postgresql.util.PSQLException: ERROR: syntax error at or near ")"
+  位置: 76
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@4c7a078]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@4c7a078] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@a68df9, testMethod = IN句に空のリストを渡すとSQLの構文エラーになる@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.IN句にリストを渡すと要素の数だけプレースホルダに展開される]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@715fb77] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@715fb77] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@1b9c1b51, testMethod = IN句にリストを渡すと要素の数だけプレースホルダに展開される@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id IN (?, ?) ORDER BY id]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [203], value class [java.lang.Integer], SQL type unknown
+[2-1] findByIds([201, 203]) = [ReviewSchedule[id=201, reviewer=Sato, reviewDate=2026-12-07, status=SCHEDULED], ReviewSchedule[id=203, reviewer=Suzuki, reviewDate=2026-12-14, status=SCHEDULED]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@715fb77]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@715fb77] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@1b9c1b51, testMethod = IN句にリストを渡すと要素の数だけプレースホルダに展開される@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.queryForObjectは2件以上だとIncorrectResultSizeDataAccessException]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@6872f9c8] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@6872f9c8] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@6d2d99fc, testMethod = queryForObjectは2件以上だとIncorrectResultSizeDataAccessException@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id FROM review_schedule WHERE reviewer = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [Sato], value class [java.lang.String], SQL type unknown
+[1-3] org.springframework.dao.IncorrectResultSizeDataAccessException: Incorrect result size: expected 1, actual 2 (expected=1, actual=2)
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@6872f9c8]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@6872f9c8] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@6d2d99fc, testMethod = queryForObjectは2件以上だとIncorrectResultSizeDataAccessException@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.RowMapperで1行をrecordにする_0件なら空のOptional]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@2787de58] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@2787de58] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@659a2455, testMethod = RowMapperで1行をrecordにする_0件なら空のOptional@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 3 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [999], value class [java.lang.Integer], SQL type unknown
+[1-1] findById(201) = Optional[ReviewSchedule[id=201, reviewer=Sato, reviewDate=2026-12-07, status=SCHEDULED]], findById(999) = Optional.empty
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@2787de58]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@2787de58] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@659a2455, testMethod = RowMapperで1行をrecordにする_0件なら空のOptional@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.updateは更新した行数を返す]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@aa004a0] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@aa004a0] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@4c98a6d5, testMethod = updateは更新した行数を返す@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [999], value class [java.lang.Integer], SQL type unknown
+[1-5] updateStatus(201) = 1, updateStatus(999) = 0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@aa004a0]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@aa004a0] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@4c98a6d5, testMethod = updateは更新した行数を返す@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.queryForObjectは0件だとEmptyResultDataAccessException]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@53692008] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@53692008] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@7b2a3ff8, testMethod = queryForObjectは0件だとEmptyResultDataAccessException@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT status FROM review_schedule WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [999], value class [java.lang.Integer], SQL type unknown
+[1-2] org.springframework.dao.EmptyResultDataAccessException: Incorrect result size: expected 1, actual 0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@53692008]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@53692008] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@7b2a3ff8, testMethod = queryForObjectは0件だとEmptyResultDataAccessException@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.JdbcTemplateBasicsTest.queryForObjectは集計の1行なら値を返す]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@30331109] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@30331109] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@2571066a, testMethod = queryForObjectは集計の1行なら値を返す@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT count(*) FROM review_schedule WHERE status = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [NO_SUCH_STATUS], value class [java.lang.String], SQL type unknown
+[1-4] count(*) = 0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@30331109]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@30331109] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@710b30ef testClass = JdbcTemplateBasicsTest, testInstance = com.example.permit.verify.JdbcTemplateBasicsTest@2571066a, testMethod = queryForObjectは集計の1行なら値を返す@JdbcTemplateBasicsTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@28b576a9 testClass = JdbcTemplateBasicsTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.971 s -- in com.example.permit.verify.JdbcTemplateBasicsTest
+[INFO] Running com.example.permit.verify.PropagationTest
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@64030b91, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@2032e725, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@4d23015c, org.springframework.test.context.support.DirtiesContextTestExecutionListener@383f1975, org.springframework.test.context.transaction.TransactionalTestExecutionListener@441cc260, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@73a00e09, org.springframework.test.context.event.EventPublishingTestExecutionListener@26dcd8c0]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIREDの内側の例外をcatchしても外側のコミットでUnexpectedRollbackExceptionになる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@1a5f7e7c] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@1a5f7e7c] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@1a5f7e7c]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@1a5f7e7c] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatusIgnoringRuleViolation]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@6f667ad1] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@6f667ad1] to manual commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating transaction failed - marking existing transaction as rollback-only
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Setting JDBC transaction [org.postgresql.jdbc.PgConnection@6f667ad1] rollback-only
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [null], value class [null], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Global transaction is marked as rollback-only but transactional code requested commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@6f667ad1]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@6f667ad1] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[4-1] org.springframework.transaction.UnexpectedRollbackException: Transaction rolled back because it has been marked as rollback-only
+[4-1] after = 201=SCHEDULED, 202=DONE, 203=SCHEDULED / event=0 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIREDの内側の例外をcatchしても外側のコミットでUnexpectedRollbackExceptionになる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@51ec2df1] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@51ec2df1] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 4 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@51ec2df1]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@51ec2df1] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIRES_NEWの記録は外側がロールバックしても残る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@15fa55a6] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@15fa55a6] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 4 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@15fa55a6]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@15fa55a6] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatusWithOperationLog]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@41c204a0] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@41c204a0] to manual commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Suspending current transaction, creating new transaction with name [com.example.permit.review.OperationLogService.record]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@49dbaaf3] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@49dbaaf3] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_operation_log (schedule_id, operation) VALUES (?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CHANGE_STATUS CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@49dbaaf3]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@49dbaaf3] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Resuming suspended transaction after completion of inner transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [xxxxxxxxxxxxxxxxxxxxx], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@41c204a0]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@41c204a0] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[4-2] org.springframework.dao.DataIntegrityViolationException
+[4-2] after = 201=SCHEDULED, 202=DONE, 203=SCHEDULED / event=0 / log=1
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIRES_NEWの記録は外側がロールバックしても残る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@79ab34c1] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@79ab34c1] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 1 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@79ab34c1]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@79ab34c1] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIRES_NEWの内側の例外をcatchすれば外側はコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@281f23f2] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@281f23f2] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@281f23f2]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@281f23f2] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatusIgnoringRuleViolationInNewTransaction]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@28d79cba] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@28d79cba] to manual commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Suspending current transaction, creating new transaction with name [com.example.permit.review.StatusRule.verifyChangeableInNewTransaction]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@782168b7] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@782168b7] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL query
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [SELECT id, reviewer, review_date, status FROM review_schedule WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@782168b7]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@782168b7] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Resuming suspended transaction after completion of inner transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [202], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [null], value class [null], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@28d79cba]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@28d79cba] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[4-3] no exception, after = 201=SCHEDULED, 202=CANCELLED, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.PropagationTest.REQUIRES_NEWの内側の例外をcatchすれば外側はコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@6093d508] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@6093d508] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 1 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@6093d508]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@6093d508] after transaction
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in com.example.permit.verify.PropagationTest
+[INFO] Running com.example.permit.verify.ServiceRollbackTest
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@49601f82, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@23e44287, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@2b8d084, org.springframework.test.context.support.DirtiesContextTestExecutionListener@6daf2337, org.springframework.test.context.transaction.TransactionalTestExecutionListener@24fabd0f, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@250b236d, org.springframework.test.context.event.EventPublishingTestExecutionListener@61f3fbb8]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.正常に終われば両方のテーブルがコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@60e5272] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@60e5272] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@60e5272]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@60e5272] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatus]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@69c93ca4] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@69c93ca4] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@69c93ca4]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@69c93ca4] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[3-1] after = 201=CANCELLED, 202=DONE, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.正常に終われば両方のテーブルがコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@16a9a4f1] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@16a9a4f1] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 1 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@16a9a4f1]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@16a9a4f1] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.履歴のINSERTが失敗すると状態のUPDATEも戻る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@6e1f8469] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@6e1f8469] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@6e1f8469]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@6e1f8469] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatus]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@1eaf1e62] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@1eaf1e62] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [xxxxxxxxxxxxxxxxxxxxx], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@1eaf1e62]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@1eaf1e62] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[3-2] org.springframework.dao.DataIntegrityViolationException: ERROR: value too long for type character varying(20)
+[3-2] after = 201=SCHEDULED, 202=DONE, 203=SCHEDULED / event=0 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.履歴のINSERTが失敗すると状態のUPDATEも戻る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@62e6a3ec] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@62e6a3ec] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@62e6a3ec]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@62e6a3ec] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.検査例外では既定でロールバックされず両方ともコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@31ee96f4] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@31ee96f4] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@31ee96f4]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@31ee96f4] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatusAndNotify]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@14fc5d40] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@14fc5d40] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@14fc5d40]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@14fc5d40] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[3-3] com.example.permit.review.NotifyException: 通知に失敗: 201
+[3-3] after = 201=CANCELLED, 202=DONE, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.検査例外では既定でロールバックされず両方ともコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@770b3be0] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@770b3be0] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 1 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 2 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@770b3be0]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@770b3be0] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.rollbackForを指定すれば検査例外でも両方とも戻る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@51dbd6e4] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@51dbd6e4] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 2 ms.
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@51dbd6e4]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@51dbd6e4] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.review.ReviewScheduleService.changeStatusAndNotifyRollbackFor]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT,-com.example.permit.review.NotifyException
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@25a73de1] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@25a73de1] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@25a73de1]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@25a73de1] after transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[3-4] com.example.permit.review.NotifyException: 通知に失敗: 201
+[3-4] after = 201=SCHEDULED, 202=DONE, 203=SCHEDULED / event=0 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.ServiceRollbackTest.rollbackForを指定すれば検査例外でも両方とも戻る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@771db12c] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@771db12c] to manual commit
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/cleanup.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_operation_log
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 0 returned as update count for SQL: DELETE FROM review_schedule_event
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: DELETE FROM review_schedule
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/cleanup.sql] in 3 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@771db12c]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@771db12c] after transaction
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in com.example.permit.verify.ServiceRollbackTest
+[INFO] Running com.example.permit.verify.TestRollbackTest
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@3be4f71, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@5c645b43, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@6bd16207, org.springframework.test.context.support.DirtiesContextTestExecutionListener@298d9a05, org.springframework.test.context.transaction.TransactionalTestExecutionListener@58399d82, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@26f96b85, org.springframework.test.context.event.EventPublishingTestExecutionListener@46d8f407]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-0] before transaction = (none) / event=0 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestRollbackTest.テストの中ではSqlで入れたデータとServiceの変更が見える_1]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@7ac9af2a] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@7ac9af2a] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@7bb004b8 testClass = TestRollbackTest, testInstance = com.example.permit.verify.TestRollbackTest@78e89bfe, testMethod = テストの中ではSqlで入れたデータとServiceの変更が見える_1@TestRollbackTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@652ce654 testClass = TestRollbackTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-1] in test = 201=CANCELLED, 202=DONE, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@7ac9af2a]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@7ac9af2a] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@7bb004b8 testClass = TestRollbackTest, testInstance = com.example.permit.verify.TestRollbackTest@78e89bfe, testMethod = テストの中ではSqlで入れたデータとServiceの変更が見える_1@TestRollbackTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@652ce654 testClass = TestRollbackTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-0] after transaction = (none) / event=0 / log=0
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-0] before transaction = (none) / event=0 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestRollbackTest.テストの中ではSqlで入れたデータとServiceの変更が見える_2]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@29c5ee1d] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@29c5ee1d] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@7bb004b8 testClass = TestRollbackTest, testInstance = com.example.permit.verify.TestRollbackTest@15cea7b0, testMethod = テストの中ではSqlで入れたデータとServiceの変更が見える_2@TestRollbackTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@652ce654 testClass = TestRollbackTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [DONE], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [203], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [203], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [DONE], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [null], value class [null], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-2] in test = 201=SCHEDULED, 202=DONE, 203=DONE / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@29c5ee1d]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@29c5ee1d] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@7bb004b8 testClass = TestRollbackTest, testInstance = com.example.permit.verify.TestRollbackTest@15cea7b0, testMethod = テストの中ではSqlで入れたデータとServiceの変更が見える_2@TestRollbackTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@652ce654 testClass = TestRollbackTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-0] after transaction = (none) / event=0 / log=0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in com.example.permit.verify.TestRollbackTest
+[INFO] Running com.example.permit.verify.TestTransactionPitfallTest
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+[jul] org.springframework.test.context.support.DefaultTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@185f7840, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@1e6cc850, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@7e7f0f0a, org.springframework.test.context.support.DirtiesContextTestExecutionListener@7ec58feb, org.springframework.test.context.transaction.TransactionalTestExecutionListener@1dbb650b, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@656d10a4, org.springframework.test.context.event.EventPublishingTestExecutionListener@63ec445c]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestTransactionPitfallTest.Commitを付けるとSqlのデータもテストの変更もコミットされる]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@108531c2] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@108531c2] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@6a9d5dff, testMethod = Commitを付けるとSqlのデータもテストの変更もコミットされる@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [false]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@108531c2]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@108531c2] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Committed transaction for test: [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@6a9d5dff, testMethod = Commitを付けるとSqlのデータもテストの変更もコミットされる@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-3] committed = 201=CANCELLED, 202=DONE, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_operation_log]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestTransactionPitfallTest.REQUIRES_NEWで書いた行はテストのロールバックのあとも残る]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@4c03a37] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@4c03a37] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@2e140e59, testMethod = REQUIRES_NEWで書いた行はテストのロールバックのあとも残る@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Suspending current transaction, creating new transaction with name [com.example.permit.review.OperationLogService.record]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@49a71302] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@49a71302] to manual commit
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_operation_log (schedule_id, operation) VALUES (?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CHANGE_STATUS CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction commit
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Committing JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@49a71302]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@49a71302] after transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Resuming suspended transaction after completion of inner transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@4c03a37]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@4c03a37] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@2e140e59, testMethod = REQUIRES_NEWで書いた行はテストのロールバックのあとも残る@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-4] committed = (none) / event=0 / log=1
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_operation_log]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestTransactionPitfallTest.テストのトランザクションの中ではServiceのロールバックがまだ起きていない]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@57aa341b] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@57aa341b] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@26e412ef, testMethod = テストのトランザクションの中ではServiceのロールバックがまだ起きていない@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 1 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [reviewer unavailable], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating transaction failed - marking existing transaction as rollback-only
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Setting JDBC transaction [org.postgresql.jdbc.PgConnection@57aa341b] rollback-only
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-5] in test = 201=CANCELLED, 202=DONE, 203=SCHEDULED / event=1 / log=0
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@57aa341b]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@57aa341b] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@26e412ef, testMethod = テストのトランザクションの中ではServiceのロールバックがまだ起きていない@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT count(*) FROM review_operation_log]
+[5-5] committed = (none) / event=0 / log=0
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_operation_log]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Creating new transaction with name [com.example.permit.verify.TestTransactionPitfallTest.テストのトランザクションの中でSQLが失敗するとそのあとのSQLも失敗する]: PROPAGATION_REQUIRED,ISOLATION_DEFAULT
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Acquired Connection [org.postgresql.jdbc.PgConnection@19ccca5] for JDBC transaction
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Switching JDBC Connection [org.postgresql.jdbc.PgConnection@19ccca5] to manual commit
+[jul] org.springframework.test.context.transaction.TransactionContext - Began transaction (1) for test context [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@769d513, testMethod = テストのトランザクションの中でSQLが失敗するとそのあとのSQLも失敗する@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]; transaction manager [org.springframework.jdbc.datasource.DataSourceTransactionManager@7cf7aee]; rollback [true]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executing SQL script from class path resource [com/example/permit/verify/data.sql]
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - 3 returned as update count for SQL: INSERT INTO review_schedule (id, reviewer, review_date, status) VALUES (201, 'Sato', '2026-12-07', 'SCHEDULED'), (202, 'Sato', '2026-11-10', 'DONE'), (203, 'Suzuki', '2026-12-14', 'SCHEDULED')
+[jul] org.springframework.jdbc.datasource.init.ScriptUtils - Executed SQL script from class path resource [com/example/permit/verify/data.sql] in 2 ms.
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating in existing transaction
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [UPDATE review_schedule SET status = ? WHERE id = ?]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL update
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing prepared SQL statement [INSERT INTO review_schedule_event (schedule_id, status, note) VALUES (?, ?, ?)]
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 1, parameter value [201], value class [java.lang.Integer], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 2, parameter value [CANCELLED], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.core.StatementCreatorUtils - Setting SQL statement parameter value: column index 3, parameter value [xxxxxxxxxxxxxxxxxxxxx], value class [java.lang.String], SQL type unknown
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Participating transaction failed - marking existing transaction as rollback-only
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Setting JDBC transaction [org.postgresql.jdbc.PgConnection@19ccca5] rollback-only
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL query [SELECT id || '=' || status FROM review_schedule ORDER BY id]
+[5-6] org.springframework.jdbc.UncategorizedSQLException: StatementCallback; uncategorized SQLException for SQL [SELECT id || '=' || status FROM review_schedule ORDER BY id]; SQL state [25P02]; error code [0]; ERROR: current transaction is aborted, commands ignored until end of transaction block; nested exception is org.postgresql.util.PSQLException: ERROR: current transaction is aborted, commands ignored until end of transaction block
+[5-6]   cause org.postgresql.util.PSQLException (SQLState 25P02): ERROR: current transaction is aborted, commands ignored until end of transaction block
+[5-6]   cause org.postgresql.util.PSQLException (SQLState 22001): ERROR: value too long for type character varying(20)
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Initiating transaction rollback
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Rolling back JDBC transaction on Connection [org.postgresql.jdbc.PgConnection@19ccca5]
+[jul] org.springframework.jdbc.datasource.DataSourceTransactionManager - Releasing JDBC Connection [org.postgresql.jdbc.PgConnection@19ccca5] after transaction
+[jul] org.springframework.test.context.transaction.TransactionContext - Rolled back transaction for test: [DefaultTestContext@48b22fd4 testClass = TestTransactionPitfallTest, testInstance = com.example.permit.verify.TestTransactionPitfallTest@769d513, testMethod = テストのトランザクションの中でSQLが失敗するとそのあとのSQLも失敗する@TestTransactionPitfallTest, testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3b08f438 testClass = TestTransactionPitfallTest, locations = '{}', classes = '{class com.example.permit.verify.TestConfig}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{}', contextCustomizers = set[[empty]], contextLoader = 'org.springframework.test.context.support.DelegatingSmartContextLoader', parent = [null]], attributes = map['org.springframework.test.context.event.ApplicationEventsTestExecutionListener.recordApplicationEvents' -> false]]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_operation_log]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule_event]
+[jul] org.springframework.jdbc.core.JdbcTemplate - Executing SQL update [DELETE FROM review_schedule]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.230 s -- in com.example.permit.verify.TestTransactionPitfallTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.497 s
+[INFO] Finished at: 2026-11-25T05:46:27+09:00
+[INFO] ------------------------------------------------------------------------
