@@ -1,0 +1,8 @@
+$ docker cp study-tomcat:/usr/local/tomcat/lib - | tar -t | grep -i -E "el|jasper"
+lib/el-api.jar
+lib/jasper-el.jar
+lib/jasper.jar
+
+$ docker image inspect tomcat:9.0-jdk17-temurin (Config.Env の TOMCAT_VERSION)
+JAVA_VERSION=jdk-17.0.21.1+2
+TOMCAT_VERSION=9.0.124

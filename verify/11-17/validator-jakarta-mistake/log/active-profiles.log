@@ -1,0 +1,10 @@
+$ mvn -B help:active-profiles 
+Active Profiles for Project 'com.example.permit.verify:validator-jakarta-mistake:jar:0.0.1-SNAPSHOT':
+ - keep-javax-api (source: com.example.permit.verify:validator-jakarta-mistake:0.0.1-SNAPSHOT)
+[INFO] BUILD SUCCESS
+
+$ mvn -B help:active-profiles -P bump-only
+Active Profiles for Project 'com.example.permit.verify:validator-jakarta-mistake:jar:0.0.1-SNAPSHOT':
+ - bump-only (source: com.example.permit.verify:validator-jakarta-mistake:0.0.1-SNAPSHOT)
+[INFO] BUILD SUCCESS
+

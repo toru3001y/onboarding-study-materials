@@ -1,0 +1,203 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------< com.example.permit.verify:mvc-api >------------------
+[INFO] Building mvc-api 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ mvc-api ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-17\mvc-api\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ mvc-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ mvc-api ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-17\mvc-api\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ mvc-api ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ mvc-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.verify.ArgumentTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:58:51 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@7b36aa0c, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@5824a83d, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@537f60bf, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@5677323c, org.springframework.test.context.support.DirtiesContextTestExecutionListener@18df8434, org.springframework.test.context.event.EventPublishingTestExecutionListener@65c7a252] [火 11月 24 16:58:51 JST 2026]
+INFO: HV000001: Hibernate Validator 6.2.3.Final [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 16:58:52 JST 2026]
+警告: Resolved [org.springframework.web.bind.MissingServletRequestParameterException: Required request parameter 'date' for method parameter type LocalDate is not present] [火 11月 24 16:58:52 JST 2026]
+[GET /review-schedules (no date)] status=400, errorMessage=Required request parameter 'date' for method parameter type LocalDate is not present, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.bind.MissingServletRequestParameterException, body=
+[GET /review-schedules (no date)] exception message: Required request parameter 'date' for method parameter type LocalDate is not present
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value '2026/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026/11/20]] [火 11月 24 16:58:52 JST 2026]
+[GET ?date=2026/11/20] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET ?date=2026/11/20] exception message: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam @org.springframework.format.annotation.DateTimeFormat java.time.LocalDate] for value '2026/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026/11/20]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 16:58:52 JST 2026]
+[GET /review-schedules/999] status=404, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'long'; nested exception is java.lang.NumberFormatException: For input string: "abc"] [火 11月 24 16:58:52 JST 2026]
+[GET /review-schedules/abc] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /review-schedules/abc] exception message: Failed to convert value of type 'java.lang.String' to required type 'long'; nested exception is java.lang.NumberFormatException: For input string: "abc"
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 16:58:52 JST 2026]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '2026-11-20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026-11-20]] [火 11月 24 16:58:52 JST 2026]
+[GET /plain-date?date=2026-11-20] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /plain-date?date=2026-11-20] exception message: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '2026-11-20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026-11-20]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '2026/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026/11/20]] [火 11月 24 16:58:52 JST 2026]
+[GET /plain-date?date=2026/11/20] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /plain-date?date=2026/11/20] exception message: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '2026/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [2026/11/20]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '26/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [26/11/20]] [火 11月 24 16:58:52 JST 2026]
+[GET /plain-date?date=26/11/20] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /plain-date?date=26/11/20] exception message: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '26/11/20'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [26/11/20]
+[GET /plain-date?date=11/20/26] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=[{"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"},{"id":2,"receiptNo":"R-0002","reviewDate":[2026,11,20],"reviewer":"suzuki"}]
+[GET /plain-date?date=2026/11/20 (locale ja_JP)] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=[{"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"},{"id":2,"receiptNo":"R-0002","reviewDate":[2026,11,20],"reviewer":"suzuki"}]
+警告: Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '11/20/26'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [11/20/26]] [火 11月 24 16:58:52 JST 2026]
+[GET /plain-date?date=11/20/26 (locale ja_JP)] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.method.annotation.MethodArgumentTypeMismatchException, body=
+[GET /plain-date?date=11/20/26 (locale ja_JP)] exception message: Failed to convert value of type 'java.lang.String' to required type 'java.time.LocalDate'; nested exception is org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam java.time.LocalDate] for value '11/20/26'; nested exception is java.lang.IllegalArgumentException: Parse attempt failed for value [11/20/26]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+[GET ?date=2026-11-20] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=[{"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"},{"id":2,"receiptNo":"R-0002","reviewDate":[2026,11,20],"reviewer":"suzuki"}]
+[GET ?date=2026-11-20&reviewer=sato] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=[{"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"}]
+[GET ?date=2026-11-20&limit=1] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=[{"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"}]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+[GET /review-schedules/1] status=200, errorMessage=null, contentType=application/json, location=null, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"}
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.073 s -- in com.example.permit.verify.ArgumentTest
+[INFO] Running com.example.permit.verify.IsoDateJsonTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:58:52 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@619f2afc, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@df921b1, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@4db60246, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@2152ab30, org.springframework.test.context.support.DirtiesContextTestExecutionListener@3902bd2c, org.springframework.test.context.event.EventPublishingTestExecutionListener@7d32e714] [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+[POST valid (IsoDateWebConfig)] status=201, errorMessage=null, contentType=application/json, location=/review-schedules/1, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":"2026-11-20","reviewer":"sato"}
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.example.permit.verify.IsoDateJsonTest
+[INFO] Running com.example.permit.verify.JsonTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:58:52 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@463561c5, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@659feb22, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@3468ee6e, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@2f4b98f6, org.springframework.test.context.support.DirtiesContextTestExecutionListener@421def93, org.springframework.test.context.event.EventPublishingTestExecutionListener@58c1da09] [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+警告: Resolved [org.springframework.web.HttpMediaTypeNotAcceptableException: Could not find acceptable representation] [火 11月 24 16:58:52 JST 2026]
+[GET Accept: application/xml] status=406, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.HttpMediaTypeNotAcceptableException, body=
+[GET Accept: application/xml] exception message: Could not find acceptable representation
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:52 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:52 JST 2026]
+[POST valid] status=201, errorMessage=null, contentType=application/json, location=/review-schedules/1, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"sato"}
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+警告: Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type `java.time.LocalDate` from String "2026/11/20": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '2026/11/20' could not be parsed at index 4; nested exception is com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `java.time.LocalDate` from String "2026/11/20": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '2026/11/20' could not be parsed at index 4<EOL> at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 36] (through reference chain: com.example.permit.schedule.ReviewScheduleForm["reviewDate"])] [火 11月 24 16:58:53 JST 2026]
+[POST reviewDate=2026/11/20] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.http.converter.HttpMessageNotReadableException, body=
+[POST reviewDate=2026/11/20] exception message: JSON parse error: Cannot deserialize value of type `java.time.LocalDate` from String "2026/11/20": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '2026/11/20' could not be parsed at index 4; nested exception is com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `java.time.LocalDate` from String "2026/11/20": Failed to deserialize java.time.LocalDate: (java.time.format.DateTimeParseException) Text '2026/11/20' could not be parsed at index 4
+ at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 36] (through reference chain: com.example.permit.schedule.ReviewScheduleForm["reviewDate"])
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+警告: Resolved [org.springframework.web.HttpMediaTypeNotSupportedException: Content type 'text/plain' not supported] [火 11月 24 16:58:53 JST 2026]
+[POST text/plain] status=415, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.HttpMediaTypeNotSupportedException, body=
+[POST text/plain] exception message: Content type 'text/plain' not supported
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[POST reviewer=佐藤] status=201, errorMessage=null, contentType=application/json, location=/review-schedules/1, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"R-0001","reviewDate":[2026,11,20],"reviewer":"佐藤"}
+[POST reviewer=佐藤] reviewer bytes=e4 bd 90 e8 97 a4
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+警告: Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Unexpected end-of-input within/between Object entries; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected end-of-input within/between Object entries<EOL> at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 23]] [火 11月 24 16:58:53 JST 2026]
+[POST broken json] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.http.converter.HttpMessageNotReadableException, body=
+[POST broken json] exception message: JSON parse error: Unexpected end-of-input within/between Object entries; nested exception is com.fasterxml.jackson.core.JsonParseException: Unexpected end-of-input within/between Object entries
+ at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 23]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[converters] org.springframework.http.converter.ByteArrayHttpMessageConverter
+[converters] org.springframework.http.converter.StringHttpMessageConverter
+[converters] org.springframework.http.converter.ResourceHttpMessageConverter
+[converters] org.springframework.http.converter.ResourceRegionHttpMessageConverter
+[converters] org.springframework.http.converter.xml.SourceHttpMessageConverter
+[converters] org.springframework.http.converter.support.AllEncompassingFormHttpMessageConverter
+[converters] org.springframework.http.converter.json.MappingJackson2HttpMessageConverter
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in com.example.permit.verify.JsonTest
+[INFO] Running com.example.permit.verify.MappingTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:58:53 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@3e8799f, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@3b353651, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@270d43a7, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@1280682, org.springframework.test.context.support.DirtiesContextTestExecutionListener@41ccb3b9, org.springframework.test.context.event.EventPublishingTestExecutionListener@53d9826f] [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[GET /legacy/count-ja] status=200, errorMessage=null, contentType=text/plain;charset=ISO-8859-1, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=??=3
+[GET /legacy/count-ja] bytes=3f 3f 3d 33
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 16:58:53 JST 2026]
+[GET /legacy/count-body] status=200, errorMessage=null, contentType=text/plain;charset=ISO-8859-1, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=count=3
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[GET /legacy/count] status=200, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=count=3, resolvedException=null, body=
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+警告: Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' not supported] [火 11月 24 16:58:53 JST 2026]
+[DELETE /review-schedules/1] status=405, errorMessage=Request method 'DELETE' not supported, contentType=null, location=null, allow=GET, forwardedUrl=null, resolvedException=org.springframework.web.HttpRequestMethodNotSupportedException, body=
+[DELETE /review-schedules/1] exception message: Request method 'DELETE' not supported
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 1 ms [火 11月 24 16:58:53 JST 2026]
+警告: No mapping for GET /no-such [火 11月 24 16:58:53 JST 2026]
+[GET /no-such] status=404, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=null, body=
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in com.example.permit.verify.MappingTest
+[INFO] Running com.example.permit.verify.ValidationTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:58:53 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@28e0e464, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@1d98daa0, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@70a898b0, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@7bdf61ad, org.springframework.test.context.support.DirtiesContextTestExecutionListener@54336976, org.springframework.test.context.event.EventPublishingTestExecutionListener@f25f48a] [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[POST invalid without @Valid] status=201, errorMessage=null, contentType=application/json, location=/review-schedules/1, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"X-1","reviewDate":null,"reviewer":""}
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+[mvcValidator] org.springframework.validation.beanvalidation.OptionalValidatorFactoryBean
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:58:53 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:58:53 JST 2026]
+警告: Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.permit.schedule.ReviewSchedule> com.example.permit.schedule.web.ReviewScheduleController.register(com.example.permit.schedule.ReviewScheduleForm) with 3 errors: [Field error in object 'reviewScheduleForm' on field 'reviewDate': rejected value [null]; codes [NotNull.reviewScheduleForm.reviewDate,NotNull.reviewDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewDate,reviewDate]; arguments []; default message [reviewDate]]; default message [must not be null]] [Field error in object 'reviewScheduleForm' on field 'reviewer': rejected value []; codes [NotBlank.reviewScheduleForm.reviewer,NotBlank.reviewer,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewer,reviewer]; arguments []; default message [reviewer]]; default message [must not be blank]] [Field error in object 'reviewScheduleForm' on field 'receiptNo': rejected value [X-1]; codes [Pattern.reviewScheduleForm.receiptNo,Pattern.receiptNo,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.receiptNo,receiptNo]; arguments []; default message [receiptNo],[Ljavax.validation.constraints.Pattern$Flag;@41b64020,R-\d{4}]; default message [must match "R-\d{4}"]] ] [火 11月 24 16:58:53 JST 2026]
+[POST invalid] status=400, errorMessage=null, contentType=null, location=null, allow=null, forwardedUrl=null, resolvedException=org.springframework.web.bind.MethodArgumentNotValidException, body=
+[POST invalid] exception message: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.example.permit.schedule.ReviewSchedule> com.example.permit.schedule.web.ReviewScheduleController.register(com.example.permit.schedule.ReviewScheduleForm) with 3 errors: [Field error in object 'reviewScheduleForm' on field 'reviewDate': rejected value [null]; codes [NotNull.reviewScheduleForm.reviewDate,NotNull.reviewDate,NotNull.java.time.LocalDate,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewDate,reviewDate]; arguments []; default message [reviewDate]]; default message [must not be null]] [Field error in object 'reviewScheduleForm' on field 'reviewer': rejected value []; codes [NotBlank.reviewScheduleForm.reviewer,NotBlank.reviewer,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.reviewer,reviewer]; arguments []; default message [reviewer]]; default message [must not be blank]] [Field error in object 'reviewScheduleForm' on field 'receiptNo': rejected value [X-1]; codes [Pattern.reviewScheduleForm.receiptNo,Pattern.receiptNo,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [reviewScheduleForm.receiptNo,receiptNo]; arguments []; default message [receiptNo],[Ljavax.validation.constraints.Pattern$Flag;@41b64020,R-\d{4}]; default message [must match "R-\d{4}"]] 
+[field error] receiptNo Pattern rejected=X-1 message=must match "R-\d{4}"
+[field error] reviewDate NotNull rejected=null message=must not be null
+[field error] reviewer NotBlank rejected= message=must not be blank
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.example.permit.verify.ValidationTest
+[INFO] Running com.example.permit.verify.WithoutJacksonTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.example.permit.verify.WithoutJacksonTest
+[INFO] Running com.example.permit.verify.WithoutJsr310Test
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.example.permit.verify.WithoutJsr310Test
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 2
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.220 s
+[INFO] Finished at: 2026-11-24T16:58:53+09:00
+[INFO] ------------------------------------------------------------------------

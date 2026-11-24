@@ -1,0 +1,57 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------< com.example.permit.verify:validator-jakarta-mistake >---------
+[INFO] Building validator-jakarta-mistake 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ validator-jakarta-mistake ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-17\validator-jakarta-mistake\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ validator-jakarta-mistake ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ validator-jakarta-mistake ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-17\validator-jakarta-mistake\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ validator-jakarta-mistake ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ validator-jakarta-mistake ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.verify.MistakeTest
+情報: Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener] [火 11月 24 16:48:33 JST 2026]
+情報: Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@25fb8912, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@7c24b813, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@2c35e847, org.springframework.test.context.support.DependencyInjectionTestExecutionListener@7bd4937b, org.springframework.test.context.support.DirtiesContextTestExecutionListener@21e360a, org.springframework.test.context.event.EventPublishingTestExecutionListener@5ba3f27a] [火 11月 24 16:48:33 JST 2026]
+普通: Failed to set up a Bean Validation provider [火 11月 24 16:48:33 JST 2026]
+[javax Validation] javax.validation.NoProviderFoundException: Unable to create a Configuration, because no Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+INFO: HV000001: Hibernate Validator 7.0.7.Final [火 11月 24 16:48:33 JST 2026]
+[jakarta Validation] jakarta.validation.ValidationException: HV000183: Unable to initialize 'jakarta.el.ExpressionFactory'. Check that you have the EL dependencies on the classpath, or use ParameterMessageInterpolator instead
+[classpath] javax.el.ExpressionFactory = true
+[classpath] jakarta.el.ExpressionFactory = false
+[classpath] javax.validation.Validator = true
+[classpath] jakarta.validation.Validator = true
+[classpath] org.hibernate.validator.HibernateValidator = true
+[mvcValidator] org.springframework.validation.beanvalidation.OptionalValidatorFactoryBean
+情報: Initializing Spring TestDispatcherServlet '' [火 11月 24 16:48:33 JST 2026]
+情報: Initializing Servlet '' [火 11月 24 16:48:33 JST 2026]
+情報: Completed initialization in 0 ms [火 11月 24 16:48:33 JST 2026]
+[POST invalid (HV 7.0.7 + javax annotations)] status=201, errorMessage=null, contentType=application/json, location=/review-schedules/1, allow=null, forwardedUrl=null, resolvedException=null, body={"id":1,"receiptNo":"X-1","reviewDate":null,"reviewer":""}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.697 s -- in com.example.permit.verify.MistakeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.075 s
+[INFO] Finished at: 2026-11-24T16:48:34+09:00
+[INFO] ------------------------------------------------------------------------

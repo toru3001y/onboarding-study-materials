@@ -1,0 +1,80 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24605 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] --------< com.example.permit.verify:validator-jakarta-mistake >---------
+[INFO] Building validator-jakarta-mistake 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ validator-jakarta-mistake ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-17\validator-jakarta-mistake\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ validator-jakarta-mistake ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 6 source files with javac [debug release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[5,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[6,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[7,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[8,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/web/ReviewScheduleController.java:[7,24] package javax.validation does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[13,6] cannot find symbol
+  symbol:   class NotBlank
+  location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[14,6] cannot find symbol
+  symbol:   class Pattern
+  location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[17,6] cannot find symbol
+  symbol:   class NotNull
+  location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[20,6] cannot find symbol
+  symbol:   class NotBlank
+  location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[21,6] cannot find symbol
+  symbol:   class Size
+  location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/web/ReviewScheduleController.java:[35,53] cannot find symbol
+  symbol:   class Valid
+  location: class com.example.permit.schedule.web.ReviewScheduleController
+[INFO] 11 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.502 s
+[INFO] Finished at: 2026-11-24T16:47:54+09:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project validator-jakarta-mistake: Compilation failure: Compilation failure: 
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[5,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[6,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[7,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[8,36] package javax.validation.constraints does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/web/ReviewScheduleController.java:[7,24] package javax.validation does not exist
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[13,6] cannot find symbol
+[ERROR]   symbol:   class NotBlank
+[ERROR]   location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[14,6] cannot find symbol
+[ERROR]   symbol:   class Pattern
+[ERROR]   location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[17,6] cannot find symbol
+[ERROR]   symbol:   class NotNull
+[ERROR]   location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[20,6] cannot find symbol
+[ERROR]   symbol:   class NotBlank
+[ERROR]   location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/ReviewScheduleForm.java:[21,6] cannot find symbol
+[ERROR]   symbol:   class Size
+[ERROR]   location: class com.example.permit.schedule.ReviewScheduleForm
+[ERROR] /D:/study/onboarding-study-materials/verify/11-17/validator-jakarta-mistake/src/main/java/com/example/permit/schedule/web/ReviewScheduleController.java:[35,53] cannot find symbol
+[ERROR]   symbol:   class Valid
+[ERROR]   location: class com.example.permit.schedule.web.ReviewScheduleController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
