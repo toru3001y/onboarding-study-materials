@@ -1,0 +1,18 @@
+==== scenario/UnreportedChecked.java
+scenario\UnreportedChecked.java:6: エラー: 例外SQLExceptionは報告されません。スローするには、捕捉または宣言する必要があります
+        return new LoanRepository().findBorrower(loanId);
+                                                ^
+エラー1個
+javac exit: 1
+==== scenario/CheckedInLambda.java
+scenario\CheckedInLambda.java:11: エラー: 例外SQLExceptionは報告されません。スローするには、捕捉または宣言する必要があります
+        return ids.stream().map(id -> repository.findBorrower(id)).collect(Collectors.toList());
+                                                             ^
+エラー1個
+javac exit: 1
+==== scenario/CatchNeverThrown.java
+scenario\CatchNeverThrown.java:8: エラー: 例外SQLExceptionは対応するtry文の本体ではスローされません
+        } catch (SQLException e) {
+          ^
+エラー1個
+javac exit: 1
