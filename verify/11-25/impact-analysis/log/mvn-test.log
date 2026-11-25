@@ -1,0 +1,64 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -------------< com.example.permit.verify:impact-analysis >--------------
+[INFO] Building impact-analysis 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ impact-analysis ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ impact-analysis ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ impact-analysis ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-25\impact-analysis\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ impact-analysis ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ impact-analysis ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.permit.schedule.ReviewScheduleServiceTest
+情報: 審査予定の状態を変えました: id=1, PLANNED -> CONFIRMED [水 11月 25 13:42:46 JST 2026]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.example.permit.schedule.ReviewScheduleServiceTest
+[INFO] Running com.example.permit.schedule.ScheduleLabelCoverageTest
+[label] PLANNED=予定
+[label] CONFIRMED=確定
+[label] DONE=完了
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.example.permit.schedule.ScheduleLabelCoverageTest
+[INFO] Running com.example.permit.schedule.ScheduleStatusRuleTest
+[rule] PLANNED: next=[CONFIRMED], order=1, color=blue, reviewerChangeable=true
+[rule] CONFIRMED: next=[DONE], order=0, color=green, reviewerChangeable=false
+[rule] DONE: next=[], order=9, color=gray, reviewerChangeable=false
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.example.permit.schedule.ScheduleStatusRuleTest
+[INFO] Running com.example.permit.schedule.web.ReviewScheduleControllerTest
+情報: Initializing Spring TestDispatcherServlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Initializing Servlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Completed initialization in 1 ms [水 11月 25 13:42:46 JST 2026]
+[json] GET /schedules/1 -> {"id":1,"reviewer":"審査員A","status":"CONFIRMED","statusLabel":"確定"}
+情報: Initializing Spring TestDispatcherServlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Initializing Servlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Completed initialization in 0 ms [水 11月 25 13:42:46 JST 2026]
+[json] POST /schedules/2/complete -> 409 {"code":"error.schedule.state","message":"審査予定（id=2）は、PLANNED から DONE に変えられません"}
+情報: Initializing Spring TestDispatcherServlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Initializing Servlet '' [水 11月 25 13:42:46 JST 2026]
+情報: Completed initialization in 0 ms [水 11月 25 13:42:46 JST 2026]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.379 s -- in com.example.permit.schedule.web.ReviewScheduleControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.105 s
+[INFO] Finished at: 2026-11-25T13:42:46+09:00
+[INFO] ------------------------------------------------------------------------

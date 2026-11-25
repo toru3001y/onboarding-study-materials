@@ -1,0 +1,29 @@
+$ git grep --untracked -n -w CONFIRMED -- src frontend
+frontend/ScheduleBadge.vue:15:        'badge-confirmed': this.schedule.status === 'CONFIRMED',
+src/main/java/com/example/permit/schedule/JdbcReviewScheduleRepository.java:42:                 WHERE status IN ('PLANNED', 'CONFIRMED')
+src/main/java/com/example/permit/schedule/ReviewScheduleService.java:25:        changeStatus(id, ScheduleStatus.CONFIRMED);
+src/main/java/com/example/permit/schedule/ScheduleStatus.java:8:    CONFIRMED,
+src/main/java/com/example/permit/schedule/ScheduleStatusRule.java:18:            case PLANNED -> EnumSet.of(ScheduleStatus.CONFIRMED);
+src/main/java/com/example/permit/schedule/ScheduleStatusRule.java:19:            case CONFIRMED -> EnumSet.of(ScheduleStatus.DONE);
+src/main/java/com/example/permit/schedule/ScheduleStatusRule.java:27:            case CONFIRMED -> 0;
+src/main/java/com/example/permit/schedule/ScheduleStatusRule.java:40:            case CONFIRMED:
+src/main/resources/db/schema.sql:7:                CHECK (status IN ('PLANNED', 'CONFIRMED', 'DONE'))
+src/main/resources/db/schema.sql:13: WHERE status IN ('PLANNED', 'CONFIRMED');
+src/main/resources/messages.properties:3:schedule.status.CONFIRMED=確定
+src/test/java/com/example/permit/schedule/InMemoryReviewScheduleRepository.java:28:                .filter(s -> s.status() == ScheduleStatus.PLANNED || s.status() == ScheduleStatus.CONFIRMED)
+src/test/java/com/example/permit/schedule/ReviewScheduleServiceTest.java:20:        assertEquals(ScheduleStatus.CONFIRMED, schedules.findById(1).orElseThrow().status());
+src/test/java/com/example/permit/schedule/ScheduleStatusRuleTest.java:17:        assertEquals(EnumSet.of(ScheduleStatus.CONFIRMED), rule.nextStatuses(ScheduleStatus.PLANNED));
+src/test/java/com/example/permit/schedule/ScheduleStatusRuleTest.java:18:        assertEquals(EnumSet.of(ScheduleStatus.DONE), rule.nextStatuses(ScheduleStatus.CONFIRMED));
+src/test/java/com/example/permit/schedule/ScheduleStatusRuleTest.java:24:        assertEquals(0, rule.displayOrder(ScheduleStatus.CONFIRMED));
+src/test/java/com/example/permit/schedule/ScheduleStatusRuleTest.java:32:        assertEquals("green", rule.badgeColor(ScheduleStatus.CONFIRMED));
+src/test/java/com/example/permit/schedule/ScheduleStatusRuleTest.java:39:        assertFalse(rule.isReviewerChangeable(ScheduleStatus.CONFIRMED));
+src/test/java/com/example/permit/schedule/web/ReviewScheduleControllerTest.java:33:                .add(new ReviewSchedule(1, "審査員A", LocalDate.of(2026, 12, 1), ScheduleStatus.CONFIRMED))
+src/test/java/com/example/permit/schedule/web/ReviewScheduleControllerTest.java:50:        assertTrue(body.contains("\"status\":\"CONFIRMED\""), body);
+
+$ git grep --untracked -n -F "schedule.status." -- src
+src/main/java/com/example/permit/schedule/ScheduleLabels.java:8:/** 状態の表示名。キーは "schedule.status." + 定数名（messages.properties）。 */
+src/main/java/com/example/permit/schedule/ScheduleLabels.java:19:        return messages.getMessage("schedule.status." + status.name(), null, Locale.JAPAN);
+src/main/resources/messages.properties:1:# 状態の表示名（ScheduleLabels が "schedule.status." + 定数名 で引く）
+src/main/resources/messages.properties:2:schedule.status.PLANNED=予定
+src/main/resources/messages.properties:3:schedule.status.CONFIRMED=確定
+src/main/resources/messages.properties:4:schedule.status.DONE=完了

@@ -1,0 +1,10 @@
+openjdk version "17.0.20.1" 2026-08-18
+OpenJDK Runtime Environment Temurin-17.0.20.1+1 (build 17.0.20.1+1)
+OpenJDK 64-Bit Server VM Temurin-17.0.20.1+1 (build 17.0.20.1+1, mixed mode, sharing)
+Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+Maven home: C:\tools\apache-maven-3.10.0
+Java version: 17.0.20.1, vendor: Eclipse Adoptium, runtime: C:\pleiades\2026-09\java\17
+Default locale: ja_JP, platform encoding: UTF-8, time zone: Asia/Tokyo
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+git version 2.50.0.windows.2
+Eclipse Compiler for Java(TM) v20260915-1555, 3.46.150, Copyright IBM Corp 2000, 2020. All rights reserved.

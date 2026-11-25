@@ -1,0 +1,32 @@
+----------
+1. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 26)
+	return switch (status) {
+	               ^^^^^^
+The enum constant CANCELLED should have a corresponding case label in this enum switch on ScheduleStatus. To suppress this problem, add a comment //$CASES-OMITTED$ on the line above the 'default:'
+----------
+2. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 26)
+	return switch (status) {
+	               ^^^^^^
+The enum constant DONE should have a corresponding case label in this enum switch on ScheduleStatus. To suppress this problem, add a comment //$CASES-OMITTED$ on the line above the 'default:'
+----------
+3. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 36)
+	switch (status) {
+	        ^^^^^^
+The enum constant CANCELLED needs a corresponding case label in this enum switch on ScheduleStatus
+----------
+4. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 52)
+	switch (status) {
+	        ^^^^^^
+The enum constant CONFIRMED should have a corresponding case label in this enum switch on ScheduleStatus. To suppress this problem, add a comment //$CASES-OMITTED$ on the line above the 'default:'
+----------
+5. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 52)
+	switch (status) {
+	        ^^^^^^
+The enum constant CANCELLED should have a corresponding case label in this enum switch on ScheduleStatus. To suppress this problem, add a comment //$CASES-OMITTED$ on the line above the 'default:'
+----------
+6. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 52)
+	switch (status) {
+	        ^^^^^^
+The enum constant DONE should have a corresponding case label in this enum switch on ScheduleStatus. To suppress this problem, add a comment //$CASES-OMITTED$ on the line above the 'default:'
+----------
+6 problems (6 warnings)

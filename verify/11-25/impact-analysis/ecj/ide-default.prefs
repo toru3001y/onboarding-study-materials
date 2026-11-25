@@ -1,0 +1,3 @@
+# Eclipse の既定（Errors/Warnings の「Incomplete 'switch' cases on enum」= Warning、「Signal even if 'default' case exists」= Off）
+org.eclipse.jdt.core.compiler.problem.incompleteEnumSwitch=warning
+org.eclipse.jdt.core.compiler.problem.missingEnumCaseDespiteDefault=disabled

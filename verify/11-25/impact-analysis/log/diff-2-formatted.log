@@ -1,0 +1,31 @@
+$ git diff --stat
+ ScheduleStatusRule.java | 82 ++++++++++++++++++++++++-------------------------
+ 1 file changed, 41 insertions(+), 41 deletions(-)
+
+$ git diff -w --stat
+ ScheduleStatusRule.java | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+$ git diff -w
+diff --git a/ScheduleStatusRule.java b/ScheduleStatusRule.java
+index 05259b1..b2e63ea 100644
+--- a/ScheduleStatusRule.java
++++ b/ScheduleStatusRule.java
+@@ -15,9 +15,9 @@ public class ScheduleStatusRule {
+ 	/** 次に移れる状態。[A] switch 式・default なし。 */
+ 	public Set<ScheduleStatus> nextStatuses(ScheduleStatus current) {
+ 		return switch (current) {
+-            case PLANNED -> EnumSet.of(ScheduleStatus.CONFIRMED);
+-            case CONFIRMED -> EnumSet.of(ScheduleStatus.DONE);
+-            case DONE -> EnumSet.noneOf(ScheduleStatus.class);
++		case PLANNED -> EnumSet.of(ScheduleStatus.CONFIRMED, ScheduleStatus.CANCELLED);
++		case CONFIRMED -> EnumSet.of(ScheduleStatus.DONE, ScheduleStatus.CANCELLED);
++		case DONE, CANCELLED -> EnumSet.noneOf(ScheduleStatus.class);
+ 		};
+ 	}
+ 
+
+$ git diff --check
+ScheduleStatusRule.java:47: trailing whitespace.
++		return color; 
+(exit 2)

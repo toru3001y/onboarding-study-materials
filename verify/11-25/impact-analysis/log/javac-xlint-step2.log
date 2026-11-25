@@ -1,0 +1,2 @@
+$ javac --release 17 -Xlint:all ... target/scenario/step2/src/main/java/**/*.java
+(exit 0)

@@ -1,0 +1,6 @@
+formatter keys from prefs: 394
+org.eclipse.jdt.core.formatter.tabulation.char=tab (Eclipse default: tab)
+org.eclipse.jdt.core.formatter.tabulation.size=4 (Eclipse default: 4)
+org.eclipse.jdt.core.formatter.indentation.size=4 (Eclipse default: 4)
+org.eclipse.jdt.core.formatter.lineSplit=120 (Eclipse default: 120)
+formatted: target/diff-demo/ScheduleStatusRule.java -> target/diff-demo/ScheduleStatusRule.java

@@ -1,0 +1,7 @@
+----------
+1. WARNING in D:\study\onboarding-study-materials\verify\11-25\impact-analysis\target\scenario\step2\src\main\java\com\example\permit\schedule\ScheduleStatusRule.java (at line 36)
+	switch (status) {
+	        ^^^^^^
+The enum constant CANCELLED needs a corresponding case label in this enum switch on ScheduleStatus
+----------
+1 problem (1 warning)
