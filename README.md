@@ -21,6 +21,8 @@
 | --- | --- | --- | --- | --- |
 | 11/9（月）午前 | Java 17の言語機能 | [座学資料](materials/11-09_午前_座学資料_Java17言語機能.md) | [演習問題](materials/11-09_午前_演習問題_Java17言語機能.md) | [解答例](materials/11-09_午前_解答例_Java17言語機能.md) |
 | 11/9（月）午後 | OOPとジェネリクス | [座学資料](materials/11-09_午後_座学資料_OOPとジェネリクス.md) | ― | ― |
+| 11/10（火）午前 | Stream | [座学資料](materials/11-10_午前_座学資料_Stream.md) | ― | ― |
+| 11/10（火）午後 | Collector | [座学資料](materials/11-10_午後_座学資料_Collector.md) | ― | ― |
 | 11/12（木） | 現場構成の再現 | [座学資料](materials/11-12_座学資料_現場構成の再現.md) | [演習問題](materials/11-12_演習問題_現場構成の再現.md) | [解答例](materials/11-12_解答例_現場構成の再現.md) |
 | 11/13（金）午前 | DI | [座学資料](materials/11-13_午前_座学資料_DI.md) | ― | ― |
 | 11/13（金）午後 | コンテキスト階層 | [座学資料](materials/11-13_午後_座学資料_コンテキスト階層.md) | ― | ― |
@@ -44,10 +46,12 @@
 | 11/28（土） | Vue 2.6 の Options API | [座学資料](materials/11-28_座学資料_Vue2.6のOptionsAPI.md) | ― | ― |
 | 11/29（日） | DevTools での切り分け | [座学資料](materials/11-29_座学資料_DevToolsでの切り分け.md) | ― | ― |
 
-11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
+11/10 と 11/13以降は、座学資料と、その記述を確かめた `verify/` のプロジェクトを作っています。演習はスケジュールの「課題」に沿って `permit-app` で行います。
 
 | 日付 | verify/ のプロジェクト | 確かめたこと |
 | --- | --- | --- |
+| 11/10 | [verify/11-10/stream](verify/11-10/stream/) | 終端操作の前後、要素ごとに最後まで流れる順番と `sorted` での変化、`findFirst`・`anyMatch`・`allMatch`・`noneMatch`・無限のストリームと `limit` で評価される回数、空のストリームの `allMatch`、ストリームの再利用、`count()` で `peek` が呼ばれない場合（JDK・JUnit だけ） |
+| 11/10 | [verify/11-10/collector](verify/11-10/collector/) | `Stream.toList()`・`Collectors.toList()`・`toUnmodifiableList()` の違い、`groupingBy` + `counting` の型と順番と0件のキー、null のキー、`partitioningBy`、`toMap` のキーの重複・マージ関数・値が null、`Optional` の例外と `orElse` の評価、`findFirst` と null（JDK・JUnit だけ） |
 | 11/13 | [verify/11-13/di-resolution](verify/11-13/di-resolution/) | コンストラクタインジェクション、`NoSuchBean`・`NoUnique` のログ、`@Primary`・`@Qualifier`、引数名での解決 |
 | 11/13 | [verify/11-13/property-profile](verify/11-13/property-profile/) | `@PropertySource`・`Environment`・`@Value`、文字コード、`@Profile` の指定方法 |
 | 11/13 | [verify/11-13/context-hierarchy](verify/11-13/context-hierarchy/) | Root と Servlet の親子、見える方向、二重スキャン（spring-test と Docker の Tomcat 9） |

@@ -1,0 +1,10 @@
+scenario\IntegerCount.java:10: エラー: 不適合な型: 推論変数Dには、不適合な等価制約Integer,Longがあります
+        return loans.stream().collect(Collectors.groupingBy(Loan::dept, Collectors.counting()));
+                                     ^
+  D,T,K,Aが型変数の場合:
+    メソッド <T,K,A,D>groupingBy(Function<? super T,? extends K>,Collector<? super T,A,D>)で宣言されているD extends Object
+    メソッド <T,K,A,D>groupingBy(Function<? super T,? extends K>,Collector<? super T,A,D>)で宣言されているT extends Object
+    メソッド <T,K,A,D>groupingBy(Function<? super T,? extends K>,Collector<? super T,A,D>)で宣言されているK extends Object
+    メソッド <T,K,A,D>groupingBy(Function<? super T,? extends K>,Collector<? super T,A,D>)で宣言されているA extends Object
+エラー1個
+javac exit: 1

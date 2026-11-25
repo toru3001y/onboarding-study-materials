@@ -1,0 +1,95 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24608 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------< com.example.loan.verify:collector >------------------
+[INFO] Building collector 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ collector ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-10\collector\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ collector ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ collector ---
+[INFO] skip non existing resourceDirectory D:\study\onboarding-study-materials\verify\11-10\collector\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ collector ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ collector ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.loan.verify.CollectorTest
+[1-3] Stream.toList() -> [null, 電球交換済み, null, null, 返却時に傷あり, null]
+[1-3] Collectors.toList() -> [null, 電球交換済み, null, null, 返却時に傷あり, null]
+[1-3] Collectors.toUnmodifiableList() -> java.lang.NullPointerException: null
+        at java.base/java.util.Objects.requireNonNull(Objects.java:209)
+        at java.base/java.util.ImmutableCollections.listFromTrustedArray(ImmutableCollections.java:213)
+        at java.base/java.util.ImmutableCollections$Access$1.listFromTrustedArray(ImmutableCollections.java:124)
+[Q3-1] partitioningBy(紛失か, counting()) = {false=6, true=0}, get(true)=0
+[1-2] Stream.toList(): class=java.util.ImmutableCollections$ListN, add -> java.lang.UnsupportedOperationException
+[1-2] Collectors.toList(): class=java.util.ArrayList, add -> OK, size=7
+[4-2] (a, b) -> a = {CM-01=高橋, PC-02=佐藤, PJ-01=鈴木, PC-01=山田} (java.util.HashMap)
+[4-2] (a, b) -> a + "," + b, LinkedHashMap::new = {PC-01=山田,伊藤, PJ-01=鈴木,渡辺, PC-02=佐藤, CM-01=高橋}
+[4-2] 貸出日が新しいほう = CM-01=4, PC-02=3, PJ-01=6, PC-01=1
+[Q2-1] long lost = byStatus.get(LOST) -> java.lang.NullPointerException: Cannot invoke "java.lang.Long.longValue()" because the return value of "java.util.Map.get(Object)" is null
+        at com.example.loan.verify.CollectorTest.lambda$確認問題Q2_1_0件の状態をlongで受ける$10(CollectorTest.java:143)
+[Q2-1] getOrDefault(LOST, 0L) -> 0
+[5-1] 値があるとき：orElse=PC-01, orElseGet=PC-01, 呼ばれた代わりの値の計算=[orElse]
+[4-3] toMap(id, note) -> java.lang.NullPointerException: null
+        at java.base/java.util.Objects.requireNonNull(Objects.java:209)
+        at java.base/java.util.stream.Collectors.lambda$uniqKeysMapAccumulator$1(Collectors.java:180)
+        at java.base/java.util.stream.ReduceOps$3ReducingSink.accept(ReduceOps.java:169)
+[4-3] toMap(id, note, merge) -> java.lang.NullPointerException: null
+        at java.base/java.util.HashMap.merge(HashMap.java:1355)
+        at java.base/java.util.stream.Collectors.lambda$toMap$68(Collectors.java:1673)
+        at java.base/java.util.stream.ReduceOps$3ReducingSink.accept(ReduceOps.java:169)
+[4-1] toMap(equipmentCode, borrower) -> java.lang.IllegalStateException: Duplicate key PC-01 (attempted merging values 山田 and 伊藤)
+        at java.base/java.util.stream.Collectors.duplicateKeyException(Collectors.java:135)
+        at java.base/java.util.stream.Collectors.lambda$uniqKeysMapAccumulator$1(Collectors.java:182)
+        at java.base/java.util.stream.ReduceOps$3ReducingSink.accept(ReduceOps.java:169)
+[2-2] groupingBy(status, EnumMap, counting()) = {REQUESTED=1, LENT=3, RETURNED=2}, containsKey(LOST)=false, get(LOST)=null
+[2-2] 0件の状態を足したもの = {REQUESTED=1, LENT=3, RETURNED=2, LOST=0}
+[1-1] LoanRow[id=1, equipmentCode=PC-01, borrower=山田, statusLabel=貸出中]
+[1-1] LoanRow[id=3, equipmentCode=PC-02, borrower=佐藤, statusLabel=貸出中]
+[1-1] LoanRow[id=6, equipmentCode=PJ-01, borrower=渡辺, statusLabel=貸出中]
+[5-2] Optional.of(null) -> java.lang.NullPointerException: null
+[5-2] Optional.ofNullable(null) -> Optional.empty
+[5-2] empty.get() -> java.util.NoSuchElementException: No value present
+[5-2] empty.orElseThrow() -> java.util.NoSuchElementException: No value present
+[5-3] map(note).findFirst() -> java.lang.NullPointerException: null
+        at java.base/java.util.Objects.requireNonNull(Objects.java:209)
+        at java.base/java.util.Optional.of(Optional.java:113)
+        at java.base/java.util.stream.FindOps$FindSink$OfRef.get(FindOps.java:194)
+[5-3] map(note).filter(n -> n != null).findFirst() -> Optional[電球交換済み]
+[5-4] 空：groupingBy={}, counting=0, max=Optional.empty
+[2-3] groupingBy(note) -> java.lang.NullPointerException: element cannot be mapped to a null key
+        at java.base/java.util.Objects.requireNonNull(Objects.java:235)
+        at java.base/java.util.stream.Collectors.lambda$groupingBy$53(Collectors.java:1142)
+        at java.base/java.util.stream.ReduceOps$3ReducingSink.accept(ReduceOps.java:169)
+        at java.base/java.util.AbstractList$RandomAccessSpliterator.forEachRemaining(AbstractList.java:720)
+[2-1] groupingBy(dept, counting()) = {広報=1, 総務=2, 開発=1, 営業=2} (java.util.HashMap, 値の型=java.lang.Long)
+[2-1] groupingBy(dept, TreeMap::new, counting()) = {営業=2, 広報=1, 総務=2, 開発=1}
+[2-1] groupingBy(dept, mapping(id, toList())) = {広報=[4], 総務=[1, 6], 開発=[5], 営業=[2, 3]}
+[3-1] partitioningBy(紛失) = {false=[1, 2, 3, 4, 5, 6], true=[]}
+[3-1] partitioningBy(貸出中, counting()) = {false=3, true=3}
+[3-1] 比較：groupingBy(紛失か, counting()) = {false=6}
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in com.example.loan.verify.CollectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.514 s
+[INFO] Finished at: 2026-11-25T15:13:44+09:00
+[INFO] ------------------------------------------------------------------------
