@@ -40,6 +40,7 @@
 | 11/24（火）午後 | JdbcTemplate と `@Sql` | [座学資料](materials/11-24_午後_座学資料_JdbcTemplateとSql.md) | ― | ― |
 | 11/25（水） | 機能追加の進め方 | [座学資料](materials/11-25_座学資料_機能追加の進め方.md) | ― | ― |
 | 11/26（木） | 不具合調査とリモートデバッグ | [座学資料](materials/11-26_座学資料_不具合調査とリモートデバッグ.md) | ― | ― |
+| 11/27（金） | 動的SQLとページング | [座学資料](materials/11-27_座学資料_動的SQLとページング.md) | ― | ― |
 | 11/28（土） | Vue 2.6 の Options API | [座学資料](materials/11-28_座学資料_Vue2.6のOptionsAPI.md) | ― | ― |
 | 11/29（日） | DevTools での切り分け | [座学資料](materials/11-29_座学資料_DevToolsでの切り分け.md) | ― | ― |
 
@@ -63,6 +64,7 @@
 | 11/24 | [verify/11-24/postgres-sql](verify/11-24/postgres-sql/) | 資料の SQL を `study-postgres` のスキーマ `verify_1124` ですべて実行。LEFT JOIN の条件を `ON` と `WHERE` に書いたときの違い、`count(*)` と `count(列)`、`DISTINCT ON` と `row_number()` での最新行と同着、`RETURNING` と `WITH` での更新前後、Read Committed で同じ行を2つのセッションから読む・更新したときの待ちと `WHERE` の再評価（Maven ではない。SQL とログ） |
 | 11/24 | [verify/11-24/jdbc-template](verify/11-24/jdbc-template/) | 20件。`queryForObject` の0件・2件の例外、`IN (:ids)` の展開と空のリスト、`@Transactional` で2つのテーブルをまとめたときの途中の失敗・検査例外・`rollbackFor`、REQUIRED の内側の失敗を catch したときの `UnexpectedRollbackException`、REQUIRES_NEW、テストの `@Transactional` と `@Sql` のロールバックとその落とし穴（`@Commit`、REQUIRES_NEW、テストの中ではロールバックがまだ起きていない、SQL の失敗のあとの `25P02`） |
 | 11/25 | [verify/11-25/impact-analysis](verify/11-25/impact-analysis/) | enum に定数を足したとき、Java のコードの参照と文字列の中だけにある箇所（SQL・properties・JSON・画面）の違い（`git grep`）、switch の4つの形でのコンパイラの反応（javac 17 と、Eclipse のコンパイラ ECJ の既定の設定・「default があっても警告」）、テストで見つかる書き漏れ、Eclipse のフォーマッタでファイル全体を整形したときの差分と `git diff -w`・`--check`（DB・Docker は使わない） |
+| 11/27 | [verify/11-27/dynamic-sql](verify/11-27/dynamic-sql/) | 26件。条件のある項目だけで WHERE を組み立てたときに流れる SQL（条件なし・全条件・0件、ログで確認）、日付の境界と `timestamp` の列、文字列の連結での条件の書き換え、`(:x IS NULL OR …)` に型を指定しない null を渡したときの失敗（トランザクションの外と中）、`LIKE` の `%`・`_`・`\` のエスケープ、`LIMIT`/`OFFSET` の最終ページと範囲外、`count(*) OVER ()` の総件数、`ORDER BY` がない・一意でないときの順番の変化、`@Sql` のスクリプトの文字コード（Docker の PostgreSQL 14.2） |
 | 11/26 | [verify/11-26/remote-debug](verify/11-26/remote-debug/) | `study-tomcat` を JDWP の3つの書き方で作り直し、Tomcat Wiki の `-Xdebug -Xrunjdwp:…address=8000…` が JDK 17 で起動するがホストから接続できないこと、`*:8000` なら接続できることを確認。Windows の `jdb -attach` が共有メモリになること、ブレークポイントでの `where`・`locals`。起動時の Bean のエラー3種のログの出る場所と `Caused by:` の連鎖 |
 | 11/28 | [verify/11-28/vue-options](verify/11-28/vue-options/) | 資料のコード例を `vue@2.6.12` で動かして確認。`computed` のキャッシュ、`watch` が呼ばれる時点と `immediate`、親子のライフサイクルフックの順、prop の書き換えと警告、`$emit` とイベント名、画面の操作ごとの `methods` と API の呼び出し順、テンプレートの `?.` が vue-loader 15 の経路で止まること（Maven ではない。Node.js と jsdom で `npm test`） |
 
